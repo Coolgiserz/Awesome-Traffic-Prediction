@@ -12,11 +12,23 @@ export interface GoatCounterConfig {
 }
 
 const SITE_CODE_RE = /^[a-z0-9][a-z0-9-]{0,61}$/i;
+const BARE_GC_DOMAIN_RE = /^[a-z0-9][a-z0-9-]{0,61}\.goatcounter\.com(\/.*)?$/i;
+const SCRIPT_ATTR_RE = /data-goatcounter=(["'])([^"']+)\1/i;
 
-/** Resolve either a GoatCounter site code or an HTTPS custom/self-hosted base URL. */
+/** Resolve a GoatCounter site code, bare domain, snippet, or HTTPS base URL. */
 export function resolveGoatCounter(raw?: string | null): GoatCounterConfig | null {
-  const val = (raw ?? '').trim();
+  let val = (raw ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
   if (!val) return null;
+
+  const attrMatch = val.match(SCRIPT_ATTR_RE);
+  if (attrMatch) {
+    val = attrMatch[2].trim();
+  }
+  if (val.startsWith('//')) {
+    val = `https:${val}`;
+  } else if (BARE_GC_DOMAIN_RE.test(val)) {
+    val = `https://${val}`;
+  }
 
   let baseUrl: string | null = null;
   if (SITE_CODE_RE.test(val)) {

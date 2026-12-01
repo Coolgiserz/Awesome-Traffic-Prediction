@@ -97,6 +97,11 @@ jobs:
           du -sh dist | awk '{print "- total: " $1}' >> "$GITHUB_STEP_SUMMARY"
           echo "- pages: $(find dist -name 'index.html' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
           echo "- search index: $(du -sh dist/pagefind | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          if grep -q 'data-goatcounter=' dist/index.html; then
+            echo "- analytics: enabled" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- analytics: disabled" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
