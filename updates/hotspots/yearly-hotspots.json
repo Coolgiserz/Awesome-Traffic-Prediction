@@ -1,19 +1,19 @@
 {
-  "generated_utc": "2026-11-01T09:01:12.130656+00:00",
+  "generated_utc": "2026-12-01T19:01:25.300283+00:00",
   "topk": 12,
   "years": {
     "2015": [
       {
         "term": "flow",
-        "count": 1
+        "count": 2
       },
       {
         "term": "big",
-        "count": 1
+        "count": 2
       },
       {
         "term": "traffic flow",
-        "count": 1
+        "count": 2
       },
       {
         "term": "convolutional",
@@ -98,11 +98,7 @@
     ],
     "2018": [
       {
-        "term": "series",
-        "count": 2
-      },
-      {
-        "term": "multi-view",
+        "term": "convolutional",
         "count": 2
       },
       {
@@ -114,35 +110,39 @@
         "count": 2
       },
       {
-        "term": "convolutional",
+        "term": "multi-view",
         "count": 2
       },
       {
-        "term": "missing",
-        "count": 1
+        "term": "series",
+        "count": 2
       },
       {
-        "term": "value",
-        "count": 1
+        "term": "probabilistic",
+        "count": 2
       },
       {
-        "term": "imputation",
-        "count": 1
+        "term": "fusion",
+        "count": 2
       },
       {
-        "term": "traffic-related",
-        "count": 1
+        "term": "short-term",
+        "count": 2
       },
       {
-        "term": "lc-rnn",
-        "count": 1
+        "term": "semiparametric",
+        "count": 2
       },
       {
-        "term": "speed",
-        "count": 1
+        "term": "density",
+        "count": 2
       },
       {
-        "term": "traffic speed",
+        "term": "ratio",
+        "count": 2
+      },
+      {
+        "term": "diffusion",
         "count": 1
       }
     ],
@@ -168,15 +168,15 @@
         "count": 4
       },
       {
+        "term": "context-aware",
+        "count": 3
+      },
+      {
         "term": "temporal",
         "count": 3
       },
       {
-        "term": "spatial",
-        "count": 2
-      },
-      {
-        "term": "modeling",
+        "term": "attention",
         "count": 2
       },
       {
@@ -184,15 +184,15 @@
         "count": 2
       },
       {
-        "term": "context-aware",
+        "term": "modeling",
         "count": 2
       },
       {
-        "term": "attention",
+        "term": "urban",
         "count": 2
       },
       {
-        "term": "clustering",
+        "term": "generalized",
         "count": 2
       }
     ],
@@ -203,14 +203,14 @@
       },
       {
         "term": "flow",
-        "count": 11
-      },
-      {
-        "term": "traffic flow",
-        "count": 9
+        "count": 12
       },
       {
         "term": "convolutional",
+        "count": 9
+      },
+      {
+        "term": "traffic flow",
         "count": 9
       },
       {
@@ -218,135 +218,151 @@
         "count": 8
       },
       {
-        "term": "attention",
+        "term": "spatio-temporal",
         "count": 6
       },
       {
-        "term": "spatio-temporal",
-        "count": 5
+        "term": "attention",
+        "count": 6
       },
       {
         "term": "temporal",
         "count": 5
       },
       {
-        "term": "transformer",
-        "count": 3
+        "term": "survey",
+        "count": 4
       },
       {
-        "term": "gcn",
+        "term": "transformer",
+        "count": 4
+      },
+      {
+        "term": "urban",
         "count": 3
       },
       {
         "term": "spatial",
         "count": 3
-      },
-      {
-        "term": "survey",
-        "count": 2
       }
     ],
     "2021": [
       {
         "term": "graph",
-        "count": 5
+        "count": 6
+      },
+      {
+        "term": "gnn",
+        "count": 4
+      },
+      {
+        "term": "temporal",
+        "count": 4
       },
       {
         "term": "spatio-temporal",
         "count": 4
       },
       {
-        "term": "gnn",
-        "count": 3
-      },
-      {
-        "term": "temporal",
-        "count": 3
-      },
-      {
-        "term": "spatial",
+        "term": "survey",
         "count": 2
       },
       {
-        "term": "series",
+        "term": "discrete-time",
+        "count": 2
+      },
+      {
+        "term": "embedding",
+        "count": 2
+      },
+      {
+        "term": "implicit",
+        "count": 2
+      },
+      {
+        "term": "hierarchical",
+        "count": 2
+      },
+      {
+        "term": "hyperbolic",
+        "count": 2
+      },
+      {
+        "term": "space",
         "count": 2
       },
       {
         "term": "convolutional",
         "count": 2
-      },
-      {
-        "term": "survey",
-        "count": 1
-      },
-      {
-        "term": "attention",
-        "count": 1
-      },
-      {
-        "term": "wavenet",
-        "count": 1
-      },
-      {
-        "term": "considering",
-        "count": 1
-      },
-      {
-        "term": "dependencies",
-        "count": 1
       }
     ],
     "2022": [
       {
-        "term": "spatial-temporal",
-        "count": 2
-      },
-      {
-        "term": "flexible",
-        "count": 2
-      },
-      {
         "term": "graph",
-        "count": 1
+        "count": 27
       },
       {
-        "term": "overview",
-        "count": 1
+        "term": "spatial-temporal",
+        "count": 13
       },
       {
-        "term": "open",
-        "count": 1
+        "term": "spatio-temporal",
+        "count": 8
       },
       {
-        "term": "research",
-        "count": 1
+        "term": "flow",
+        "count": 8
       },
       {
-        "term": "issues",
-        "count": 1
+        "term": "traffic flow",
+        "count": 8
+      },
+      {
+        "term": "convolutional",
+        "count": 5
       },
       {
         "term": "gnn",
-        "count": 1
-      },
-      {
-        "term": "f-tp",
-        "count": 1
+        "count": 4
       },
       {
         "term": "spatiotemporal",
-        "count": 1
+        "count": 3
       },
       {
-        "term": "dependency",
-        "count": 1
+        "term": "transformer",
+        "count": 3
       },
       {
-        "term": "lightweight",
-        "count": 1
+        "term": "recurrent",
+        "count": 3
+      },
+      {
+        "term": "convolution",
+        "count": 3
+      },
+      {
+        "term": "short-term",
+        "count": 3
       }
     ],
     "2023": [
+      {
+        "term": "graph",
+        "count": 7
+      },
+      {
+        "term": "spatio-temporal",
+        "count": 5
+      },
+      {
+        "term": "transformer",
+        "count": 2
+      },
+      {
+        "term": "hypergraph",
+        "count": 2
+      },
       {
         "term": "flow",
         "count": 2
@@ -356,30 +372,70 @@
         "count": 2
       },
       {
-        "term": "graph",
+        "term": "spatial-temporal",
+        "count": 2
+      },
+      {
+        "term": "information",
+        "count": 2
+      },
+      {
+        "term": "meta",
+        "count": 2
+      },
+      {
+        "term": "convolutional",
+        "count": 2
+      },
+      {
+        "term": "staeformer",
         "count": 1
       },
       {
-        "term": "convolution",
-        "count": 1
-      },
-      {
-        "term": "hypergraph",
-        "count": 1
-      },
-      {
-        "term": "structure",
+        "term": "embedding",
         "count": 1
       }
     ],
     "2024": [
       {
+        "term": "graph",
+        "count": 8
+      },
+      {
+        "term": "flow",
+        "count": 8
+      },
+      {
+        "term": "traffic flow",
+        "count": 8
+      },
+      {
         "term": "spatio-temporal",
+        "count": 5
+      },
+      {
+        "term": "spatial-temporal",
         "count": 3
       },
       {
-        "term": "graph",
+        "term": "convolutional",
         "count": 3
+      },
+      {
+        "term": "gnn",
+        "count": 2
+      },
+      {
+        "term": "temporal",
+        "count": 2
+      },
+      {
+        "term": "federated",
+        "count": 2
+      },
+      {
+        "term": "federated learning",
+        "count": 2
       },
       {
         "term": "unist",
@@ -388,138 +444,106 @@
       {
         "term": "prompt-empowered",
         "count": 1
-      },
-      {
-        "term": "universal",
-        "count": 1
-      },
-      {
-        "term": "urban",
-        "count": 1
-      },
-      {
-        "term": "cool",
-        "count": 1
-      },
-      {
-        "term": "conjoint",
-        "count": 1
-      },
-      {
-        "term": "perspective",
-        "count": 1
-      },
-      {
-        "term": "gnn",
-        "count": 1
-      },
-      {
-        "term": "generalized",
-        "count": 1
-      },
-      {
-        "term": "spatial",
-        "count": 1
       }
     ],
     "2025": [
       {
         "term": "flow",
-        "count": 3
+        "count": 9
       },
       {
         "term": "traffic flow",
+        "count": 8
+      },
+      {
+        "term": "spatio-temporal",
+        "count": 5
+      },
+      {
+        "term": "graph",
+        "count": 3
+      },
+      {
+        "term": "hybrid",
         "count": 2
       },
       {
-        "term": "graphsparsenet",
-        "count": 1
+        "term": "distillation",
+        "count": 2
       },
       {
-        "term": "large",
-        "count": 1
-      },
-      {
-        "term": "scale",
-        "count": 1
-      },
-      {
-        "term": "trafffic",
-        "count": 1
-      },
-      {
-        "term": "embedding",
-        "count": 1
+        "term": "transformer",
+        "count": 2
       },
       {
         "term": "spatial",
+        "count": 2
+      },
+      {
+        "term": "convolutional",
+        "count": 2
+      },
+      {
+        "term": "cloud-based",
         "count": 1
       },
       {
-        "term": "context",
+        "term": "gnn-transformer",
         "count": 1
       },
       {
-        "term": "urban",
-        "count": 1
-      },
-      {
-        "term": "contrastive",
-        "count": 1
-      },
-      {
-        "term": "pre-training",
+        "term": "external",
         "count": 1
       }
     ],
     "2026": [
       {
+        "term": "graph",
+        "count": 13
+      },
+      {
         "term": "flow",
-        "count": 6
+        "count": 12
       },
       {
         "term": "traffic flow",
-        "count": 6
-      },
-      {
-        "term": "graph",
-        "count": 4
-      },
-      {
-        "term": "spatial-temporal",
-        "count": 2
+        "count": 11
       },
       {
         "term": "spatio-temporal",
+        "count": 6
+      },
+      {
+        "term": "attention",
+        "count": 6
+      },
+      {
+        "term": "spatiotemporal",
+        "count": 5
+      },
+      {
+        "term": "spatial-temporal",
+        "count": 4
+      },
+      {
+        "term": "long-horizon",
+        "count": 4
+      },
+      {
+        "term": "efficient",
+        "count": 3
+      },
+      {
+        "term": "scalable",
+        "count": 3
+      },
+      {
+        "term": "robust",
         "count": 2
       },
       {
         "term": "high-accuracy",
         "count": 2
-      },
-      {
-        "term": "long-horizon",
-        "count": 2
-      },
-      {
-        "term": "multi-scale",
-        "count": 2
-      },
-      {
-        "term": "convolutional",
-        "count": 1
-      },
-      {
-        "term": "information",
-        "count": 1
-      },
-      {
-        "term": "bottleneck",
-        "count": 1
-      },
-      {
-        "term": "information bottleneck",
-        "count": 1
       }
     ]
   }

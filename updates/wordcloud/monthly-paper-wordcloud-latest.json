@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-01T09:01:11.642896+00:00",
+  "generated_utc": "2026-12-01T19:01:24.909670+00:00",
   "input": "updates/monthly-paper-candidates.md",
   "phrase_rules": [
     "traffic flow",
@@ -21,11 +21,51 @@
   ],
   "top_words": [
     [
-      "machine",
+      "spatio-temporal",
       2
     ],
     [
+      "graph",
+      1
+    ],
+    [
+      "dual-stream",
+      1
+    ],
+    [
+      "convolutional",
+      1
+    ],
+    [
+      "speed",
+      1
+    ],
+    [
+      "ship",
+      1
+    ],
+    [
+      "flow",
+      1
+    ],
+    [
+      "waterway",
+      1
+    ],
+    [
+      "knowledge-enhanced",
+      1
+    ],
+    [
+      "mamba",
+      1
+    ],
+    [
       "hybrid",
+      1
+    ],
+    [
+      "machine",
       1
     ],
     [
@@ -37,55 +77,11 @@
       1
     ],
     [
-      "hourly",
+      "traffic speed",
       1
     ],
     [
-      "urban",
-      1
-    ],
-    [
-      "accidents",
-      1
-    ],
-    [
-      "case",
-      1
-    ],
-    [
-      "belgrade",
-      1
-    ],
-    [
-      "identification",
-      1
-    ],
-    [
-      "most",
-      1
-    ],
-    [
-      "important",
-      1
-    ],
-    [
-      "environmental",
-      1
-    ],
-    [
-      "variables",
-      1
-    ],
-    [
-      "sap",
-      1
-    ],
-    [
-      "flow",
-      1
-    ],
-    [
-      "techniques",
+      "traffic flow",
       1
     ],
     [
