@@ -1,0 +1,50 @@
+# Changelog
+
+## [1.3.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.2.0...v1.3.0) (2026-12-01)
+
+
+### Features
+
+* add paper kdd 2021 about temporal network embedding ([d140d10](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/d140d10ecbf622854e4fa7413d6cf843411b097d))
+* add shields for stars, forks ([3fb6fd1](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/3fb6fd1d9539a08a21afd08bd796dc1d958ff929))
+* add structured recent-paper rendering and README sync checks ([48b3cbd](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/48b3cbda5ba8c18588c93f1244731d9cb6271291))
+* add traffic prediction paper about Transformer ([1c14dc1](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/1c14dc1d808cb9fbf3de0313595454ddb4e96e41))
+* **data:** add a dated citation snapshot for the highlighted papers ([c43b1c1](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/c43b1c1f6961f6d1ab91b2d2b2fbf3e110a9d712))
+* **data:** backfill 2022 and fix three silent faults in the venue upgrade path ([74687d1](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/74687d1db01fa7e28f443a4e321b881e543746bc))
+* **data:** backfill 2023-2026 from arXiv and fix two silent data-loss bugs ([879932b](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/879932b1c9b6d5ebfcdd13172dfb2384cc717a04))
+* **data:** label every paper and drop four that were never traffic papers ([9b1cef2](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/9b1cef2cd6b4e2498f26f41ed54aaa107d9a961c))
+* **data:** migrate README papers into structured data/papers ([a76b125](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/a76b12596b1ef060e0d6e1a333f18b95b8586e5c))
+* **data:** rank papers by significance instead of recency ([6a59bbb](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/6a59bbb370695ae0d79ba07cbe12fb07650aecd4))
+* dedupe monthly candidates against existing README papers ([fdc785b](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/fdc785b7f5f4b9fb96f20c3d1e1abe58196006d8))
+* **readme:** render the paper lists from structured data ([2b0934f](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/2b0934fc85d115c729f8076c98869ff4a9e287b9))
+* **site:** add Astro static site with paper pages and search facets ([0376c7b](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/0376c7b29385b14cd7e48d595c3a646efda74fdc))
+* **site:** add optional GoatCounter analytics and footer visit counter ([47153ed](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/47153ed8ec46269fc794e40b8a06139e471206f6))
+* **site:** show how many papers each filter returns ([ba23896](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/ba23896602206a27d5c53748fefd1f0f48bcac41))
+* stabilize traffic monthly paper pipeline with config-driven search ([2255e43](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/2255e43243db8864b3e31e731b377703c49ea68f))
+
+
+### Bug Fixes
+
+* **ci:** build the site on Node 22, not Node 20 ([641ba5e](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/641ba5ed6ab4a694fcd9bb7b3847244faa0d3551))
+* render curated digest markers outside markdown table ([7de5dae](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/7de5daeee4ce3498ceb23c1af3aa4e90c3c1f9b6))
+* replace dead paperswithcode links with real repositories ([f12db88](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/f12db8815cfe02b381a8e4bb417eca0307f5722c))
+* shield ([a572fc7](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/a572fc71c4ddf2c5bc1b845d62ae595b83a3bb62))
+* **site:** accept bare GoatCounter domain or snippet in GOATCOUNTER_CODE ([87bbdc3](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/87bbdc3f5a6f4cdbcb2225074af757eda77a0baf))
+* **site:** bypass browser and CDN cache when fetching the visit total ([383241a](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/383241af6cf9e88aa4881dad20e14a928e6310ed))
+* **site:** make the visual layer hold up in dark mode, on mobile, and in English ([44696d3](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/44696d3358b957bcd1335dbb5e3645ffdcd9fffd))
+* **site:** replace build-process copy with reader-facing text ([0911fdd](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/0911fddd3cb10929b9dbe8b73bf377c0e301a8dd))
+* stars and forks shield ([8b9007a](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/8b9007acb2b6317744998ed12c5056919f0d12d0))
+* stars and forks shield ([9fdc875](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/9fdc875b63b10450e5e8af910940a8695dc507e5))
+
+
+### Code Refactoring
+
+* **readme:** retire the curated JSON and render every year from data ([2d23d2e](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/2d23d2e27565c01e499e197094b592a276f54d30))
+* **site:** switch optional analytics from GoatCounter to Cloudflare Web Analytics ([660c9b0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/660c9b004b9e865ecaa258c2013b58d8a761885f))
+* update toc ([d699a04](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/d699a04cff0e0fb1a132c347258f6b0d9db5903e))
+
+
+### Documentation
+
+* fix dataset image links and add graph wavenet notes ([13c9f12](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/13c9f12e48ee660f41181f6d806f6a5ac721b089))
+* record the site and data-layer evolution plan ([43da9fb](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/43da9fb1a605c9d30982ada014d5d32510c2df1f))
