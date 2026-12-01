@@ -6,8 +6,9 @@
  * stay indexable as two translations of one document, not as duplicates.
  */
 import '../styles/global.css';
-import { BASE, withBase, altLocalePath } from '../lib/url';
+import { BASE, withBase, altLocalePath, canonicalRoutePath } from '../lib/url';
 import { ui, htmlLang, ogLocale, pathFor, type Lang } from '../lib/i18n';
+import { resolveGoatCounter } from '../lib/analytics';
 
 export interface Props {
   lang: Lang;
@@ -42,6 +43,39 @@ const nav = [
 ];
 
 const currentPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+
+// Optional GoatCounter analytics: resolved at build time, zero output when unset.
+const rawGcCode =
+  process.env.GOATCOUNTER_CODE ??
+  process.env.PUBLIC_GOATCOUNTER_CODE ??
+  import.meta.env.PUBLIC_GOATCOUNTER_CODE ??
+  '';
+const gc = resolveGoatCounter(rawGcCode);
+const trackPath = canonicalRoutePath(pathname);
+const counterScript = gc
+  ? `(() => {
+  if (location.protocol === 'file:') return;
+  const wrap = document.querySelector('[data-gc-total]');
+  const out = wrap && wrap.querySelector('[data-gc-total-value]');
+  const url = wrap && wrap.getAttribute('data-gc-total');
+  if (!wrap || !out || !url) return;
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : 0;
+  fetch(url, { credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      const val = typeof d?.count === 'string' ? d.count.trim() : '';
+      if (val) {
+        out.textContent = val;
+        wrap.hidden = false;
+      }
+    })
+    .catch(() => {})
+    .finally(() => {
+      if (timer) clearTimeout(timer);
+    });
+})();`
+  : null;
 ---
 
 <!doctype html>
@@ -67,6 +101,17 @@ const currentPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
     {/* Favicon is generated from the repo mark; keep it base-relative. */}
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
+    {
+      gc && (
+        <script
+          is:inline
+          async
+          src="https://gc.zgo.at/count.js"
+          data-goatcounter={gc.countEndpoint}
+          data-goatcounter-settings={JSON.stringify({ path: trackPath })}
+        ></script>
+      )
+    }
     <slot name="head" />
   </head>
   <body>
@@ -107,10 +152,18 @@ const currentPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
           © {new Date().getFullYear()} {t.siteName} · {t.footer.repo}:
           <a href="https://github.com/Coolgiserz/Awesome-Traffic-Prediction">Coolgiserz/Awesome-Traffic-Prediction</a>
         </div>
-        <div>
+        <div class="footer-meta" data-pagefind-ignore>
+          {
+            gc && (
+              <span class="site-views" data-gc-total={gc.totalJsonUrl} hidden>
+                {t.footer.views}: <b data-gc-total-value></b>
+              </span>
+            )
+          }
           <slot name="footer-meta" />
         </div>
       </div>
     </footer>
+    {counterScript && <script is:inline set:html={counterScript}></script>}
   </body>
 </html>

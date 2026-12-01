@@ -498,7 +498,7 @@ import collections;print(collections.Counter(x['status'] for x in r['results']))
 | 5 | **不做自动 merge** | 论文相关性需要人判断（实测单源召回里已出现"Dhaka 热连通"这类误召回） | 自动化只开到"PR + 摘要 + 建议" |
 | 6 | **不做静态组合页**（每个 year×venue×tag 一页） | 12 年 × 45 venue × 6 任务 × 10 标签，单维就 73 页，二维 > 300 页（03 文 §4） | 客户端 DOM 过滤（1 页 107 KB） |
 | 7 | **不引入 UI 框架**（React / Vue / Svelte island） | 15 页文档站不需要运行时框架；会把 0 KB 初始 JS 变成 35–150 KB | Astro 组件 + 少量原生 JS |
-| 8 | **不做评论 / 点赞 / 阅读计数** | 无服务端即无法可信统计；引入第三方会拖慢首屏 | 无 |
+| 8 | **不做评论 / 点赞 / 单篇互动计数**（例外：允许**可选的全站轻量访问统计 GoatCounter**） | 互动评论与单篇防刷仍需要服务端；全站访客统计仅在配置 `GOATCOUNTER_CODE` 时于构建期注入（无 Cookie、`<script async>` 零首屏阻塞、页脚 `TOTAL.json` 4 秒超时与 `hidden` 静默降级、未配置时零产物输出），且上报路径剥离 base 与 `/zh/` 前缀避免口径分裂 | GitHub Discussions / GoatCounter（未配置 `GOATCOUNTER_CODE` 时零产物） |
 | 9 | **不做多语言扩展到 EN/ZH 之外** | 维护者只有中英双语能力，第三语言必然腐化 | 保持 2 语言，i18n 字典结构已预留 |
 | 10 | **不做论文 PDF 自托管** | 版权风险 + 仓库体积（现 16 MB） | 链接到 arXiv/出版社 |
 | 11 | **不做"AI 摘要"全量生成** | 摘要已有（OpenAlex/arXiv 都返回），再 LLM 生成只是重写 | 直接用源摘要 |

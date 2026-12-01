@@ -206,3 +206,16 @@ SITE_URL=https://coolgiserz.github.io \
 mkdir -p /tmp/serve && cp -R dist /tmp/serve/Awesome-Traffic-Prediction
 python3 -m http.server 4321 --directory /tmp/serve
 ```
+
+## 5. 访客统计（可选，GoatCounter）
+
+默认构建不注入任何追踪代码。如需启用后台分析 + 页脚全站总访问量展示：
+
+1. 在 [goatcounter.com](https://www.goatcounter.com/) 注册站点（非商业开源项目免费），获取站点代码（如 `atp`）或自建 HTTPS 域名。
+2. 在 GoatCounter 后台开启 **Settings → Visitor counter → Allow adding visitor counts on your website**（注意：`TOTAL.json` 公开计数端点存在最长 4 小时的服务端缓存）。
+3. 在 GitHub 仓库设置 **Settings → Secrets and variables → Actions → Variables → `GOATCOUNTER_CODE`**（填入站点代码或 `https://...`），随后重新运行 `Deploy Site to GitHub Pages`。
+
+实现要点：
+- PR 预览构建不注入 `GOATCOUNTER_CODE`，仅生产部署（`main` / `workflow_dispatch`）启用。
+- 上报路径经 `canonicalRoutePath()` 剥离 `SITE_BASE` 与 `/zh/` 前缀并丢弃查询参数，中英文同路由合并计数且换域名不断层。
+- 页脚计数容器带 `data-pagefind-ignore` 与初始 `hidden`，异步请求 `TOTAL.json`（4 秒超时），在拦截/离线/`file://` 场景下静默保持隐藏。

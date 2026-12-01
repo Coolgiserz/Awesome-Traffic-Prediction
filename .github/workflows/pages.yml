@@ -80,6 +80,8 @@ jobs:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/
           # Astro writes telemetry state under $HOME; nothing here needs it.
           ASTRO_TELEMETRY_DISABLED: "1"
+          # Optional GoatCounter analytics (unset on PR previews).
+          GOATCOUNTER_CODE: ${{ github.event_name != 'pull_request' && vars.GOATCOUNTER_CODE || '' }}
         run: |
           node scripts/prepare-data.mjs
           npx astro build

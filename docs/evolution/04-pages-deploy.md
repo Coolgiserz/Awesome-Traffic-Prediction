@@ -372,3 +372,11 @@ grep -rn 'href="/[a-z]' src/ || true # 不应有绕过 withBase 的绝对链接
 [ ] 6. 若上自定义域名：DNS + Settings + SITE_URL/SITE_BASE + robots.txt（四处一起改）
 [ ] 7. AGENTS.md / CONTRIBUTION.md 增补 "site/ 是只读消费者，产物不入库" 的说明
 ```
+
+## 10. 可选访客统计（GoatCounter）
+
+`.github/workflows/pages.yml` 已接好 `GOATCOUNTER_CODE` 环境变量（PR 预览强制置空，仅生产构建读取仓库变量 `vars.GOATCOUNTER_CODE`）。未设置时构建产物零脚本增量。启用步骤：
+
+1. 在 `goatcounter.com` 创建站点（非商业开源免费），记录站点代码（如 `atp`）或自建 HTTPS 基础地址。
+2. 登录 GoatCounter 后台，打开 **Settings → Visitor counter → Allow adding visitor counts on your website**（GoatCounter 对 `/counter/TOTAL.json` 最多缓存 4 小时，数字非实时跳变）。
+3. 在 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables** 新增变量 `GOATCOUNTER_CODE`，手动触发或推送触发 `Deploy Site to GitHub Pages` 即可。

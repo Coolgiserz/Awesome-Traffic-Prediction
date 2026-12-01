@@ -21,14 +21,26 @@ export function localePath(lang, p = '/') {
   return lang === 'zh' ? withBase(`/zh${clean === '/' ? '/' : clean}`) : withBase(clean);
 }
 
-/** Mirror the current pathname into the other locale (used by the lang switch). */
-export function altLocalePath(pathname, targetLang) {
+/**
+ * Normalize a pathname to its locale-agnostic canonical route (no base, no /zh).
+ * Used both for bilingual mirroring and analytics path deduplication.
+ */
+export function canonicalRoutePath(pathname: string): string {
   const base = BASE || '';
-  let rel = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  const hasBase = base !== '' && (pathname === base || pathname.startsWith(`${base}/`));
+  let rel = hasBase ? pathname.slice(base.length) || '/' : pathname;
   if (!rel.startsWith('/')) rel = `/${rel}`;
   const isZh = rel === '/zh' || rel.startsWith('/zh/');
   let bare = isZh ? rel.slice(3) || '/' : rel;
   if (!bare.startsWith('/')) bare = `/${bare}`;
+  if (bare !== '/' && !bare.endsWith('/')) bare = `${bare}/`;
+  return bare;
+}
+
+/** Mirror the current pathname into the other locale (used by the lang switch). */
+export function altLocalePath(pathname: string, targetLang: string): string {
+  const base = BASE || '';
+  const bare = canonicalRoutePath(pathname);
   if (targetLang === 'zh') return `${base}/zh${bare === '/' ? '/' : bare}`;
   return `${base}${bare}`;
 }

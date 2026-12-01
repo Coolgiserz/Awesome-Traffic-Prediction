@@ -354,6 +354,9 @@ footer.site {
   font-size: 13px;
 }
 footer.site .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.site-views[hidden] { display: none; }
+.site-views b { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
