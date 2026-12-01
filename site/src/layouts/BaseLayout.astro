@@ -61,7 +61,9 @@ const counterScript = gc
   if (!wrap || !out || !url) return;
   const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : 0;
-  fetch(url, { credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+  // GoatCounter serves TOTAL.json with a ~4h public cache; bust it in 5-minute buckets.
+  const bust = (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Math.floor(Date.now() / 300000);
+  fetch(url + bust, { credentials: 'omit', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
       const val = typeof d?.count === 'string' ? d.count.trim() : '';
