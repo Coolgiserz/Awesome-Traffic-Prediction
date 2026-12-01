@@ -65,3 +65,8 @@ python3 scripts/render_curated_recent.py
 
 - Do not push directly to `main`.
 - Use pull requests and at least one reviewer for content-affecting updates.
+
+## Versioning & Releases
+
+- Repository releases follow Semantic Versioning driven by Conventional Commits (`feat:`, `fix:`, `feat!:` / `BREAKING CHANGE`) via [release-please.yml](.github/workflows/release-please.yml).
+- Merging commits to `main` automatically opens or updates a Release PR (`CHANGELOG.md`, `.release-please-manifest.json`, and `site/package.json`); merging that PR creates the `vX.Y.Z` Git tag and GitHub Release.
