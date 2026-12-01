@@ -129,7 +129,6 @@ const en = {
   footer: {
     repo: 'Source repository',
     edit: 'Contribution guide',
-    views: 'Total visits',
   },
   fallbackTable: 'View as table',
   provenance: {
@@ -256,7 +255,6 @@ const zh: typeof en = {
   footer: {
     repo: '源仓库',
     edit: '贡献指南',
-    views: '累计访问',
   },
   fallbackTable: '以表格查看',
   provenance: {

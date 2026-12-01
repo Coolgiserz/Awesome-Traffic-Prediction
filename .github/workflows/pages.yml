@@ -80,8 +80,8 @@ jobs:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/
           # Astro writes telemetry state under $HOME; nothing here needs it.
           ASTRO_TELEMETRY_DISABLED: "1"
-          # Optional GoatCounter analytics (unset on PR previews).
-          GOATCOUNTER_CODE: ${{ github.event_name != 'pull_request' && vars.GOATCOUNTER_CODE || '' }}
+          # Optional Cloudflare Web Analytics (unset on PR previews).
+          CF_ANALYTICS_TOKEN: ${{ github.event_name != 'pull_request' && vars.CF_ANALYTICS_TOKEN || '' }}
         run: |
           node scripts/prepare-data.mjs
           npx astro build
@@ -97,7 +97,7 @@ jobs:
           du -sh dist | awk '{print "- total: " $1}' >> "$GITHUB_STEP_SUMMARY"
           echo "- pages: $(find dist -name 'index.html' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
           echo "- search index: $(du -sh dist/pagefind | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
-          if grep -q 'data-goatcounter=' dist/index.html; then
+          if grep -q 'data-cf-beacon=' dist/index.html; then
             echo "- analytics: enabled" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "- analytics: disabled" >> "$GITHUB_STEP_SUMMARY"

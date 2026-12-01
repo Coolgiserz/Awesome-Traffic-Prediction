@@ -1,57 +1,32 @@
 /**
- * analytics.ts — build-time configuration resolver for optional GoatCounter analytics.
+ * analytics.ts — build-time configuration resolver for optional Cloudflare Web Analytics.
  *
- * When GOATCOUNTER_CODE is unset or invalid, resolves to null so the static build
- * emits zero third-party scripts or visitor counter markup.
+ * When CF_ANALYTICS_TOKEN is unset or invalid, resolves to null so the static build
+ * emits zero third-party scripts.
  */
 
-export interface GoatCounterConfig {
-  baseUrl: string;
-  countEndpoint: string;
-  totalJsonUrl: string;
+export interface CloudflareAnalyticsConfig {
+  token: string;
+  beaconSrc: string;
 }
 
-const SITE_CODE_RE = /^[a-z0-9][a-z0-9-]{0,61}$/i;
-const BARE_GC_DOMAIN_RE = /^[a-z0-9][a-z0-9-]{0,61}\.goatcounter\.com(\/.*)?$/i;
-const SCRIPT_ATTR_RE = /data-goatcounter=(["'])([^"']+)\1/i;
+const TOKEN_RE = /^[a-z0-9_-]{16,64}$/i;
+const SNIPPET_TOKEN_RE = /"token"\s*:\s*"([^"]+)"/i;
 
-/** Resolve a GoatCounter site code, bare domain, snippet, or HTTPS base URL. */
-export function resolveGoatCounter(raw?: string | null): GoatCounterConfig | null {
+/** Resolve either a raw Cloudflare Web Analytics token or a pasted beacon snippet. */
+export function resolveCloudflareAnalytics(raw?: string | null): CloudflareAnalyticsConfig | null {
   let val = (raw ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
   if (!val) return null;
 
-  const attrMatch = val.match(SCRIPT_ATTR_RE);
-  if (attrMatch) {
-    val = attrMatch[2].trim();
-  }
-  if (val.startsWith('//')) {
-    val = `https:${val}`;
-  } else if (BARE_GC_DOMAIN_RE.test(val)) {
-    val = `https://${val}`;
+  const snippetMatch = val.match(SNIPPET_TOKEN_RE);
+  if (snippetMatch) {
+    val = snippetMatch[1].trim();
   }
 
-  let baseUrl: string | null = null;
-  if (SITE_CODE_RE.test(val)) {
-    baseUrl = `https://${val.toLowerCase()}.goatcounter.com`;
-  } else if (val.startsWith('https://')) {
-    try {
-      const u = new URL(val);
-      if (u.protocol !== 'https:' || !u.hostname) return null;
-      let cleanPath = u.pathname.replace(/\/+$/, '');
-      if (cleanPath.endsWith('/count')) {
-        cleanPath = cleanPath.slice(0, -'/count'.length).replace(/\/+$/, '');
-      }
-      baseUrl = `${u.origin}${cleanPath}`;
-    } catch {
-      return null;
-    }
-  }
-
-  if (!baseUrl) return null;
+  if (!TOKEN_RE.test(val)) return null;
 
   return {
-    baseUrl,
-    countEndpoint: `${baseUrl}/count`,
-    totalJsonUrl: `${baseUrl}/counter/TOTAL.json`,
+    token: val,
+    beaconSrc: 'https://static.cloudflareinsights.com/beacon.min.js',
   };
 }

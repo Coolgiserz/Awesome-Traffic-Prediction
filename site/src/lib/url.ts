@@ -21,10 +21,7 @@ export function localePath(lang, p = '/') {
   return lang === 'zh' ? withBase(`/zh${clean === '/' ? '/' : clean}`) : withBase(clean);
 }
 
-/**
- * Normalize a pathname to its locale-agnostic canonical route (no base, no /zh).
- * Used both for bilingual mirroring and analytics path deduplication.
- */
+/** Normalize a pathname to its locale-agnostic canonical route (no base, no /zh). */
 export function canonicalRoutePath(pathname: string): string {
   const base = BASE || '';
   const hasBase = base !== '' && (pathname === base || pathname.startsWith(`${base}/`));

@@ -373,10 +373,10 @@ grep -rn 'href="/[a-z]' src/ || true # 不应有绕过 withBase 的绝对链接
 [ ] 7. AGENTS.md / CONTRIBUTION.md 增补 "site/ 是只读消费者，产物不入库" 的说明
 ```
 
-## 10. 可选访客统计（GoatCounter）
+## 10. 可选访客统计（Cloudflare Web Analytics）
 
-`.github/workflows/pages.yml` 已接好 `GOATCOUNTER_CODE` 环境变量（PR 预览强制置空，仅生产构建读取仓库变量 `vars.GOATCOUNTER_CODE`）。未设置时构建产物零脚本增量。启用步骤：
+`.github/workflows/pages.yml` 已接好 `CF_ANALYTICS_TOKEN` 环境变量（PR 预览强制置空，仅生产构建读取仓库变量 `vars.CF_ANALYTICS_TOKEN`）。未设置时构建产物零脚本增量。启用步骤：
 
-1. 在 `goatcounter.com` 创建站点（非商业开源免费），记录站点代码（如 `atp`）或自建 HTTPS 基础地址。
-2. 登录 GoatCounter 后台，打开 **Settings → Visitor counter → Allow adding visitor counts on your website**（GoatCounter 对 `/counter/TOTAL.json` 最多缓存 4 小时，数字非实时跳变）。
-3. 在 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables** 新增变量 `GOATCOUNTER_CODE`，手动触发或推送触发 `Deploy Site to GitHub Pages` 即可。
+1. 登录 Cloudflare Dashboard，进入 **Web Analytics → Add a site**，输入 `coolgiserz.github.io`（JS Snippet 模式，无需迁移域名或 DNS）。
+2. 复制生成片段中的 `token`（支持直接粘贴纯 token 或整段 `<script>` 片段）。
+3. 在 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables** 新增变量 `CF_ANALYTICS_TOKEN`，手动触发或推送触发 `Deploy Site to GitHub Pages` 即可。
