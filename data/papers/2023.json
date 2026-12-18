@@ -1179,5 +1179,154 @@
       "role_zh": null,
       "track": null
     }
+  },
+  {
+    "id": "mc-stl-2023",
+    "year": 2023,
+    "order": 19,
+    "section": "deep_learning",
+    "title": "Mask- and Contrast-Enhanced Spatio-Temporal Learning for Urban Flow Prediction",
+    "title_zh": null,
+    "venue": "CIKM",
+    "venue_id": "cikm",
+    "venue_type": "conference",
+    "paper_url": "https://doi.org/10.1145/3583780.3614958",
+    "alt_urls": {},
+    "code_url": "https://github.com/CodeZx6/MCSTL",
+    "code_links": [
+      {
+        "label": "code",
+        "url": "https://github.com/CodeZx6/MCSTL"
+      }
+    ],
+    "data_url": null,
+    "project_url": null,
+    "doi": "10.1145/3583780.3614958",
+    "arxiv_id": null,
+    "openalex_id": null,
+    "short_name": "MC-STL",
+    "authors": [
+      "Xu Zhang",
+      "Yongshun Gong",
+      "Xinxin Zhang",
+      "Xiaoming Wu",
+      "Chengqi Zhang",
+      "Xiangjun Dong"
+    ],
+    "affiliations": [],
+    "task_en": "Urban flow prediction",
+    "task_zh": "城市流量预测",
+    "method_tags": [
+      "Masked Pre-training",
+      "Contrastive Learning"
+    ],
+    "note_en": "Self-supervised pre-training",
+    "note_zh": "自监督预训练",
+    "datasets": [
+      "TaxiBJ",
+      "BikeNYC"
+    ],
+    "layers": [
+      "sota_core"
+    ],
+    "direction_tags": [],
+    "featured": false,
+    "in_digest": false,
+    "status": "active",
+    "verification": {
+      "checked_at": "2026-12-18",
+      "link_ok": true,
+      "metadata_source": "crossref",
+      "confidence": "high"
+    },
+    "provenance": {
+      "source": "manual",
+      "readme_line": null,
+      "legacy_id": null,
+      "migrated_at": "2026-12-18"
+    },
+    "created_at": "2026-12-18",
+    "updated_at": "2026-12-18",
+    "impact": {
+      "tier": "standard",
+      "role": null,
+      "role_zh": null,
+      "track": null
+    }
+  },
+  {
+    "id": "st-fcl-2023",
+    "year": 2023,
+    "order": 20,
+    "section": "deep_learning",
+    "title": "Spatio-temporal fusion and contrastive learning for urban flow prediction",
+    "title_zh": null,
+    "venue": "Knowledge-Based Systems",
+    "venue_id": "knowledgebasedsystems",
+    "venue_type": "journal",
+    "paper_url": "https://doi.org/10.1016/j.knosys.2023.111104",
+    "alt_urls": {},
+    "code_url": "https://github.com/CodeZx6/ST-CSL",
+    "code_links": [
+      {
+        "label": "code",
+        "url": "https://github.com/CodeZx6/ST-CSL"
+      }
+    ],
+    "data_url": null,
+    "project_url": null,
+    "doi": "10.1016/j.knosys.2023.111104",
+    "arxiv_id": null,
+    "openalex_id": null,
+    "short_name": "ST-FCL",
+    "authors": [
+      "Xu Zhang",
+      "Yongshun Gong",
+      "Chengqi Zhang",
+      "Xiaoming Wu",
+      "Ying Guo",
+      "Wenpeng Lu",
+      "Long Zhao",
+      "Xiangjun Dong"
+    ],
+    "affiliations": [],
+    "task_en": "Urban flow prediction",
+    "task_zh": "城市流量预测",
+    "method_tags": [
+      "Contrastive Learning"
+    ],
+    "note_en": "Multi-view contrastive learning",
+    "note_zh": "多视角对比学习",
+    "datasets": [
+      "TaxiBJ",
+      "BikeNYC"
+    ],
+    "layers": [
+      "sota_core"
+    ],
+    "direction_tags": [],
+    "featured": false,
+    "in_digest": false,
+    "status": "active",
+    "verification": {
+      "checked_at": "2026-12-18",
+      "link_ok": true,
+      "metadata_source": "crossref",
+      "confidence": "high"
+    },
+    "provenance": {
+      "source": "manual",
+      "readme_line": null,
+      "legacy_id": null,
+      "migrated_at": "2026-12-18"
+    },
+    "created_at": "2026-12-18",
+    "updated_at": "2026-12-18",
+    "impact": {
+      "tier": "standard",
+      "role": null,
+      "role_zh": null,
+      "track": null
+    }
   }
 ]
