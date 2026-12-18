@@ -783,5 +783,156 @@
       "role_zh": null,
       "track": null
     }
+  },
+  {
+    "id": "mr-ufp-2025",
+    "year": 2025,
+    "order": 13,
+    "section": "deep_learning",
+    "title": "Enhancing urban flow prediction via mutual reinforcement with multi-scale regional information",
+    "title_zh": null,
+    "venue": "Neural Networks",
+    "venue_id": "neuralnetworks",
+    "venue_type": "journal",
+    "paper_url": "https://doi.org/10.1016/j.neunet.2024.106900",
+    "alt_urls": {},
+    "code_url": "https://github.com/CodeZx6/MR-UPF",
+    "code_links": [
+      {
+        "label": "code",
+        "url": "https://github.com/CodeZx6/MR-UPF"
+      }
+    ],
+    "data_url": null,
+    "project_url": null,
+    "doi": "10.1016/j.neunet.2024.106900",
+    "arxiv_id": null,
+    "openalex_id": null,
+    "short_name": "MR-UFP",
+    "authors": [
+      "Xu Zhang",
+      "Mengxin Cao",
+      "Yongshun Gong",
+      "Xiaoming Wu",
+      "Xiangjun Dong",
+      "Ying Guo",
+      "Long Zhao",
+      "Chengqi Zhang"
+    ],
+    "affiliations": [],
+    "task_en": "Urban flow prediction",
+    "task_zh": "城市流量预测",
+    "method_tags": [
+      "Multi-task Learning"
+    ],
+    "note_en": "Multi-scale regional auxiliary task",
+    "note_zh": "多尺度区域辅助任务",
+    "datasets": [
+      "TaxiBJ",
+      "BikeNYC"
+    ],
+    "layers": [
+      "sota_core"
+    ],
+    "direction_tags": [],
+    "featured": false,
+    "in_digest": false,
+    "status": "active",
+    "verification": {
+      "checked_at": "2026-12-18",
+      "link_ok": true,
+      "metadata_source": "crossref",
+      "confidence": "high"
+    },
+    "provenance": {
+      "source": "manual",
+      "readme_line": null,
+      "legacy_id": null,
+      "migrated_at": "2026-12-18"
+    },
+    "created_at": "2026-12-18",
+    "updated_at": "2026-12-18",
+    "impact": {
+      "tier": "standard",
+      "role": null,
+      "role_zh": null,
+      "track": null
+    }
+  },
+  {
+    "id": "bist-if-2025",
+    "year": 2025,
+    "order": 14,
+    "section": "deep_learning",
+    "title": "Enhancing origin–destination flow prediction via bi-directional spatio-temporal inference and interconnected feature evolution",
+    "title_zh": null,
+    "venue": "ESWA",
+    "venue_id": "eswa",
+    "venue_type": "journal",
+    "paper_url": "https://doi.org/10.1016/j.eswa.2024.125679",
+    "alt_urls": {},
+    "code_url": "https://github.com/CodeZx6/BiST-IF",
+    "code_links": [
+      {
+        "label": "code",
+        "url": "https://github.com/CodeZx6/BiST-IF"
+      }
+    ],
+    "data_url": null,
+    "project_url": null,
+    "doi": "10.1016/j.eswa.2024.125679",
+    "arxiv_id": null,
+    "openalex_id": null,
+    "short_name": "BiST-IF",
+    "authors": [
+      "Piao Yu",
+      "Xu Zhang",
+      "Yongshun Gong",
+      "Jian Zhang",
+      "Haoliang Sun",
+      "Junjie Zhang",
+      "Xinxin Zhang",
+      "Yilong Yin"
+    ],
+    "affiliations": [],
+    "task_en": "OD flow prediction",
+    "task_zh": "OD 流量预测",
+    "method_tags": [
+      "Attention",
+      "BiLSTM"
+    ],
+    "note_en": "Handles delayed OD observations",
+    "note_zh": "处理 OD 数据延迟",
+    "datasets": [
+      "HZMetro",
+      "NYC-TOD2018"
+    ],
+    "layers": [
+      "sota_core"
+    ],
+    "direction_tags": [],
+    "featured": false,
+    "in_digest": false,
+    "status": "active",
+    "verification": {
+      "checked_at": "2026-12-18",
+      "link_ok": true,
+      "metadata_source": "crossref",
+      "confidence": "high"
+    },
+    "provenance": {
+      "source": "manual",
+      "readme_line": null,
+      "legacy_id": null,
+      "migrated_at": "2026-12-18"
+    },
+    "created_at": "2026-12-18",
+    "updated_at": "2026-12-18",
+    "impact": {
+      "tier": "standard",
+      "role": null,
+      "role_zh": null,
+      "track": null
+    }
   }
 ]
