@@ -344,6 +344,15 @@
     ]
   },
   {
+    "id": "knowledgebasedsystems",
+    "short_name": "Knowledge-Based Systems",
+    "tier": "mid",
+    "type": "journal",
+    "aliases": [
+      "knowledge-based systems"
+    ]
+  },
+  {
     "id": "lncs",
     "short_name": "LNCS",
     "tier": "mid",
