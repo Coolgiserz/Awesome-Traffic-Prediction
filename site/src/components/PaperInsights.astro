@@ -8,6 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const t = ui[lang];
+const pairLimit = 6;
 const panels = (['methodTags', 'authors'] as const).map(field => {
   const method = field === 'methodTags';
   const counts = new Map(frequencies(papers, field));
@@ -16,7 +17,7 @@ const panels = (['methodTags', 'authors'] as const).map(field => {
     key: method ? 'm' as const : 'a' as const,
     title: method ? (zh ? '方法标签共现' : 'Method combinations') : (zh ? '重复合著' : 'Recurring coauthors'),
     label: (value: string) => method ? localizeMethodTag(value, lang) : value,
-    pairs: repeatedPairs(papers, field).slice(0, 6),
+    pairs: repeatedPairs(papers, field).slice(0, pairLimit),
     covered: papers.filter(p => p[field].length).length,
   };
 });
@@ -34,8 +35,8 @@ const coverage = lineage().map(({ year, papers: group }) => [
 
 <section id="paper-insights">
   <h2>{zh ? '方法组合与作者合作' : 'Method combinations and coauthorship'}</h2>
-  <p>{zh ? '每篇论文中的同一组合只计一次，列出共同出现至少两次的前六组。点击标签或姓名查看对应论文，点击右侧篇数查看同时包含两项的论文。'
-    : 'Each pair counts once per paper. Up to six pairs with two or more papers are shown. Select a name or tag for all its papers, or the count on the right for the overlap.'}</p>
+  <p>{zh ? `每篇论文中的同一组合只计一次，列出共同出现至少两次的前 ${pairLimit} 组。点击标签或姓名查看对应论文，点击右侧篇数查看同时包含两项的论文。`
+    : `Each pair counts once per paper. Up to ${pairLimit} pairs with two or more papers are shown. Select a name or tag for all its papers, or the count on the right for the overlap.`}</p>
   <div class="panels">
     {panels.map(({ field, key, title, covered, pairs, label, counts }) => (
       <section class="chart-card" data-insight={field}>

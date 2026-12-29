@@ -12,6 +12,7 @@ Outputs:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -168,14 +169,15 @@ def build_year_counters(
     stop = DEFAULT_STOPWORDS | DEFAULT_NOISE | extra_noise
     by_year: dict[int, Counter] = defaultdict(Counter)
     for year, title in items:
+        counts = by_year[year]  # Keep years even when every title term is filtered.
         for tk in tokenize(title):
             if tk in stop:
                 continue
-            by_year[year][tk] += 1
+            counts[tk] += 1
         for ph in extract_phrases(title):
             if ph in stop:
                 continue
-            by_year[year][ph] += 1
+            counts[ph] += 1
     return dict(by_year)
 
 
@@ -200,8 +202,8 @@ def write_markdown(year_counters: dict[int, Counter], out_md: Path, topk: int) -
     out_md.write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_json(year_counters: dict[int, Counter], out_json: Path, topk: int) -> None:
-    payload = {
+def chart_data(year_counters: dict[int, Counter], topk: int) -> dict:
+    return {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "topk": topk,
         "years": {
@@ -209,7 +211,6 @@ def write_json(year_counters: dict[int, Counter], out_json: Path, topk: int) -> 
             for y in sorted(year_counters)
         },
     }
-    out_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def write_png(year_counters: dict[int, Counter], out_png: Path, topk: int) -> None:
@@ -320,7 +321,10 @@ def write_theme_trends(items: list[tuple[int, str]], out_png: Path) -> None:
 def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--input", default="data/papers", help="Catalog directory (default) or legacy Markdown file")
-    ap.add_argument("--out-dir", required=True, help="Output directory")
+    output = ap.add_mutually_exclusive_group(required=True)
+    output.add_argument("--out-dir", help="Output directory")
+    output.add_argument("--json-stdout", action="store_true", help="Stream site data without matplotlib")
+    ap.add_argument("--skip-unchanged", action="store_true", help="Reuse charts when inputs and renderer match")
     ap.add_argument("--topk", type=int, default=12, help="Top terms per year")
     ap.add_argument("--extra-noise", default="", help="Comma separated extra noise words")
     return ap.parse_args()
@@ -329,24 +333,38 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     in_path = Path(args.input)
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
     extra_noise = {x.strip().lower() for x in args.extra_noise.split(",") if x.strip()}
 
     items = load_catalog(in_path) if in_path.is_dir() else parse_candidates(in_path)
-    print(f"Unique papers: {len(items)}")
     year_counters = build_year_counters(items, extra_noise)
+    payload = chart_data(year_counters, args.topk)
+    if args.json_stdout:
+        print(json.dumps(payload))
+        return 0
+
+    print(f"Unique papers: {len(items)}")
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     out_md = out_dir / "yearly-hotspots.md"
     out_json = out_dir / "yearly-hotspots.json"
     out_png = out_dir / "yearly-hotspots.png"
     out_trend_png = out_dir / "yearly-hotspots-trend.png"
     out_theme_png = out_dir / "yearly-theme-trends.png"
+    # Include all titles, not just the top terms. A change below the cutoff
+    # can still affect the theme chart. Ignore timestamps and unrelated metadata.
+    inputs = json.dumps([items, args.topk, sorted(extra_noise)]).encode()
+    payload["source_hash"] = hashlib.sha256(Path(__file__).read_bytes() + inputs).hexdigest()
+    if args.skip_unchanged and all(p.exists() for p in (out_json, out_md, out_png, out_trend_png, out_theme_png)):
+        previous = json.loads(out_json.read_text(encoding="utf-8"))
+        if previous.get("source_hash") == payload["source_hash"]:
+            print("Yearly charts are up to date.")
+            return 0
     write_markdown(year_counters, out_md, args.topk)
-    write_json(year_counters, out_json, args.topk)
     write_png(year_counters, out_png, args.topk)
     write_trend_heatmap(year_counters, out_trend_png, args.topk)
     write_theme_trends(items, out_theme_png)
+    out_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"Saved: {out_md}")
     print(f"Saved: {out_json}")

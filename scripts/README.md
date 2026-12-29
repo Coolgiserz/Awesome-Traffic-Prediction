@@ -13,16 +13,14 @@ python3 scripts/check_catalog.py --compare origin/main
 
 ## `yearly_hotspots.py`
 
-The monthly workflow reads the paper catalog by stable ID. Each paper contributes its title once. The output describes this collection. The separate monthly word cloud uses candidate papers. The optional legacy Markdown reader deduplicates normalized titles within a year.
+Each paper contributes its title once per stable ID. The site calls `python3 scripts/yearly_hotspots.py --json-stdout` for every build. This mode uses only the standard library. The separate monthly word cloud uses candidate papers. The optional legacy Markdown reader deduplicates normalized titles within a year.
 
 ```sh
 python3 -m pip install matplotlib
-MPLBACKEND=Agg python3 scripts/yearly_hotspots.py \
-  --input data/papers --out-dir updates/hotspots --topk 12 \
-  --extra-noise "paper,traffic,forecasting,prediction,method,model,framework"
+MPLBACKEND=Agg python3 scripts/yearly_hotspots.py --out-dir updates/hotspots --skip-unchanged
 ```
 
-Review the JSON, Markdown and three charts together after changes to the paper titles or publication years.
+The [catalog refresh workflow](../.github/workflows/catalog-refresh.yml) runs after catalog or generator updates on `main`. It saves both README files and yearly charts in the `catalog-outputs` artifact, then opens or updates a review PR for changes. The repository must allow Actions to create pull requests. The chart cache covers year/title pairs, renderer code and options. Omit `--skip-unchanged` to force regeneration.
 
 ## `paper_search.py`
 
@@ -174,10 +172,9 @@ These tests use temporary inputs for migration dates, field validation, annual c
   2. Search candidate papers (`scripts/paper_search.py --config scripts/configs/traffic-monthly.json`)
   3. Deduplicate against README (`scripts/dedupe_readme_papers.py`, title + DOI)
   4. Write `updates/monthly-paper-candidates.md`
-  5. Generate visuals (`wordcloud` + `yearly hotspots`)
+  5. Generate candidate word clouds and term charts
 - Word cloud outputs: `updates/wordcloud/monthly-paper-wordcloud-latest.png` and monthly archive png.
 - Top-K terms chart: `updates/wordcloud/monthly-paper-wordcloud-topk-latest.png`
-- Yearly hotspots: `updates/hotspots/yearly-hotspots-trend.png` (single trend heatmap), `updates/hotspots/yearly-theme-trends.png` (theme line chart), `updates/hotspots/yearly-hotspots.png`, `updates/hotspots/yearly-hotspots.md`, `updates/hotspots/yearly-hotspots.json`
 - The workflow opens a pull request when outputs change.
 
 ## README Sync GitHub Action
@@ -190,7 +187,7 @@ These tests use temporary inputs for migration dates, field validation, annual c
 
 - Workflow file: `.github/workflows/curated-render-check.yml`
 - Trigger: pull requests (and pushes to `main`) that touch curated JSON, renderer script, or README files.
-- Check command: `python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check`
+- When the submitted change edits either README, CI checks the generated sections as submitted. Otherwise it regenerates both files in the checkout before running `python3 scripts/render_curated_recent.py --check`.
 
 ## `migrate_readme_to_json.py`
 
@@ -244,6 +241,8 @@ python3 scripts/check_venue_consistency.py --strict  # CI: non-zero on findings
 ```
 
 ## `audit_openalex.py`
+
+The catalog refresh workflow stores this report as the `openalex-audit` artifact on catalog changes, monthly and on manual runs. External API availability is independent of Pages deployment.
 
 Check the catalog against the public [OpenAlex API](https://help.openalex.org/api/) without editing the site snapshot. Python 3.12 batches up to 25 identifiers per request. A network error stops the run.
 

@@ -4,6 +4,7 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 // Fail before doing any work when the runtime cannot run Astro. Astro 7's
 // engines field is an exact minimum ("node >=22.23.4"), and the failure mode
@@ -133,7 +134,11 @@ async function loadCatalog(venues, citations) {
 }
 
 async function buildChartData(papers) {
-  const yearly = await readJson('updates/hotspots/yearly-hotspots.json');
+  // The reviewed README images can trail the catalog. Calculate the live
+  // site's terms directly from the same checkout with the shared tokenizer.
+  const yearly = JSON.parse(execFileSync('python3', ['scripts/yearly_hotspots.py', '--json-stdout'], {
+    cwd: REPO_DIR, encoding: 'utf8',
+  }));
   const file = 'monthly-paper-wordcloud-latest.json';
   const wordcloud = { ...await readJson(`updates/wordcloud/${file}`), file };
 

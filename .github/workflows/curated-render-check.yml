@@ -29,8 +29,18 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.12"
 
       - name: Check rendered sections
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        shell: bash
         run: |
-          python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check
+          # Keep direct edits to generated blocks subject to the strict check.
+          # Data-only changes can leave the tracked files to the refresh PR.
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          if git diff --quiet "$BASE_SHA" HEAD -- README.md README.zh.md; then
+            python3 scripts/render_curated_recent.py
+            git diff --stat -- README.md README.zh.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 scripts/render_curated_recent.py --check
