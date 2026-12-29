@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.1](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.7.0...v1.7.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **site:** distinguish publication years from OpenAlex snapshot and chart dates ([ffd0cdc](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/ffd0cdc07f73a1ffcf78d7760492a0853d24715f))
+* **site:** 区分论文发表年份、OpenAlex 快照日期和词频统计时间 ([503853a](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/503853ab7834452c8f2cf7885c7fb1effe76654c))
+
 ## [1.7.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.6.0...v1.7.0) (2026-12-29)
 
 
