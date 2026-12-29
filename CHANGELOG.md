@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.3.0...v1.3.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* preserve migration timestamps across reruns ([40c5efa](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/40c5efa728d42edc863bffc045ad02f1b558c1d1))
+* preserve migration timestamps for unchanged records ([c9903a0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/c9903a0b841af9e730c78ac706ff21898c617b4e))
+
 ## [1.3.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.2.0...v1.3.0) (2026-12-01)
 
 
