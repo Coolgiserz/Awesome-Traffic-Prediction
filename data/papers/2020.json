@@ -15,11 +15,18 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1016/j.inffus.2020.01.002",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3000301417",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Peng Xie",
+      "Tianrui Li",
+      "Jia Liu",
+      "Shengdong Du",
+      "Xin Yang",
+      "Junbo Zhang"
+    ],
     "affiliations": [],
     "task_en": "Survey",
     "task_zh": null,
@@ -49,12 +56,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1016/j.inffus.2020.01.002",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1016/j.inffus.2020.01.002",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3000301417",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -77,7 +104,14 @@
     "arxiv_id": "2004.08555",
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Xueyan Yin",
+      "Genze Wu",
+      "Jinze Wei",
+      "Yanming Shen",
+      "Heng Qi",
+      "Baocai Yin"
+    ],
     "affiliations": [],
     "task_en": "Survey",
     "task_zh": null,
@@ -107,12 +141,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2004.08555",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -138,9 +180,17 @@
     "project_url": null,
     "doi": null,
     "arxiv_id": "2001.02908",
-    "openalex_id": null,
+    "openalex_id": "W3000386982",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Mingxing Xu",
+      "Wenrui Dai",
+      "Chunmiao Liu",
+      "Xing Gao",
+      "Weiyao Lin",
+      "Guo-Jun Qi",
+      "Hongkai Xiong"
+    ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
     "task_zh": null,
@@ -172,12 +222,26 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3000386982",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2001.02908",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -205,7 +269,12 @@
     "arxiv_id": "2004.08038",
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Tanwi Mallick",
+      "Prasanna Balaprakash",
+      "Eric Rask",
+      "Jane Macfarlane"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -238,12 +307,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2004.08038",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -263,10 +340,14 @@
     "data_url": null,
     "project_url": null,
     "doi": null,
-    "arxiv_id": null,
-    "openalex_id": null,
+    "arxiv_id": "2010.07498",
+    "openalex_id": "W3092860095",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Jun Fu",
+      "Wei Zhou",
+      "Zhibo Chen"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -298,12 +379,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2010.07498v1",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "arxiv_id": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2010.07498",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3092860095",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -322,11 +423,17 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1111/tgis.12644",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3034749137",
     "short_name": "Traffic transformer",
-    "authors": [],
+    "authors": [
+      "Ling Cai",
+      "Krzysztof Janowicz",
+      "Gengchen Mai",
+      "Bo Yan",
+      "Rui Zhu"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -358,12 +465,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1111/tgis.12644",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1111/tgis.12644",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3034749137",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -382,11 +509,17 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1109/icton51198.2020.9203477",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3088014635",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "C. Vinchoff",
+      "N. Chung",
+      "T. Gordon",
+      "L. Lyford",
+      "M. Aibin"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -419,12 +552,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/icton51198.2020.9203477",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/icton51198.2020.9203477",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3088014635",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -443,11 +596,17 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1609/aaai.v34i01.5470",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2998436408",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Qi Zhang",
+      "Jianlong Chang",
+      "Gaofeng Meng",
+      "Shiming Xiang",
+      "Chunhong Pan"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -481,12 +640,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1609/aaai.v34i01.5470",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1609/aaai.v34i01.5470",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2998436408",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -505,9 +684,9 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1609/aaai.v34i01.5425",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3023401249",
     "short_name": null,
     "authors": [
       "Zhicheng Liu",
@@ -554,6 +733,20 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://api.crossref.org/works/10.1609/aaai.v34i01.5425",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3023401249",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -580,7 +773,7 @@
     "project_url": null,
     "doi": "10.1609/aaai.v34i01.5438",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2996847713",
     "short_name": "STSGCN",
     "authors": [
       "Chao Song",
@@ -628,6 +821,14 @@
       "role": "STSGCN: synchronous modelling of spatial and temporal correlations in one module.",
       "role_zh": "在同一模块中建模相邻时间步的空间与时间相关性。",
       "track": "graph_basics"
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2996847713",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -646,11 +847,18 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1109/access.2020.3011186",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3045202147",
     "short_name": "STGAT",
-    "authors": [],
+    "authors": [
+      "Xiangyuan Kong",
+      "Weiwei Xing",
+      "Xiang Wei",
+      "Peng Bao",
+      "Jian Zhang",
+      "Wei Lu"
+    ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
     "task_zh": null,
@@ -681,12 +889,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/access.2020.3011186",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/access.2020.3011186",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3045202147",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -705,11 +933,15 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.3390/s20020421",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2999045768",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Shangyu Sun",
+      "Huayi Wu",
+      "Longgang Xiang"
+    ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
     "task_zh": null,
@@ -739,130 +971,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
-    }
-  },
-  {
-    "id": "buildsensys-2020",
-    "year": 2020,
-    "order": 14,
-    "section": "deep_learning",
-    "title": "BuildSenSys: Reusing Building Sensing Data for Traffic Prediction with Cross-domain Learning",
-    "title_zh": null,
-    "venue": "Mobile Computing",
-    "venue_id": "mobilecomputing",
-    "venue_type": "journal",
-    "paper_url": "https://ieeexplore.ieee.org/abstract/document/9018140",
-    "alt_urls": {},
-    "code_url": null,
-    "code_links": [],
-    "data_url": null,
-    "project_url": null,
-    "doi": null,
-    "arxiv_id": null,
-    "openalex_id": null,
-    "short_name": "BuildSenSys",
-    "authors": [],
-    "affiliations": [],
-    "task_en": "Traffic forecasting",
-    "task_zh": null,
-    "method_tags": [
-      "Transfer Learning",
-      "Multi-Modal Fusion"
-    ],
-    "note_en": null,
-    "note_zh": null,
-    "datasets": [],
-    "layers": [
-      "sota_core"
-    ],
-    "direction_tags": [],
-    "featured": false,
-    "in_digest": false,
-    "status": "active",
-    "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
     },
-    "provenance": {
-      "source": "readme_migration",
-      "readme_line": 136,
-      "legacy_id": null,
-      "migrated_at": "2026-11-24"
-    },
-    "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "impact": {
-      "tier": "standard",
-      "role": null,
-      "role_zh": null,
-      "track": null
-    }
-  },
-  {
-    "id": "spatio-temporal-meta-learning-for-urban-traffic-2020",
-    "year": 2020,
-    "order": 15,
-    "section": "deep_learning",
-    "title": "Spatio-Temporal Meta Learning for Urban Traffic Prediction",
-    "title_zh": null,
-    "venue": "TKDE",
-    "venue_id": "tkde",
-    "venue_type": "journal",
-    "paper_url": "https://ieeexplore.ieee.org/document/9096591",
-    "alt_urls": {},
-    "code_url": null,
-    "code_links": [],
-    "data_url": null,
-    "project_url": null,
-    "doi": null,
-    "arxiv_id": null,
-    "openalex_id": null,
-    "short_name": null,
-    "authors": [],
-    "affiliations": [],
-    "task_en": "Traffic forecasting",
-    "task_zh": null,
-    "method_tags": [
-      "Meta-Learning",
-      "Matrix Factorization"
-    ],
-    "note_en": null,
-    "note_zh": null,
-    "datasets": [],
-    "layers": [
-      "sota_core"
-    ],
-    "direction_tags": [],
-    "featured": false,
-    "in_digest": false,
-    "status": "active",
-    "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
-    },
-    "provenance": {
-      "source": "readme_migration",
-      "readme_line": 137,
-      "legacy_id": null,
-      "migrated_at": "2026-11-24"
-    },
-    "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "impact": {
-      "tier": "standard",
-      "role": null,
-      "role_zh": null,
-      "track": null
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.3390/s20020421",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.3390/s20020421",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2999045768",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -881,9 +1015,9 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1145/3366423.3380210",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3012808657",
     "short_name": null,
     "authors": [
       "Tianfu He",
@@ -939,6 +1073,20 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1145/3366423.3380210",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3012808657",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -962,11 +1110,16 @@
     ],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1109/tits.2019.2950416",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2996451395",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Zhiyong Cui",
+      "Kristian Henrickson",
+      "Ruimin Ke",
+      "Yinhai Wang"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -996,12 +1149,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/tits.2019.2950416",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/tits.2019.2950416",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2996451395",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1170,11 +1343,18 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1145/3394486.3403320",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3080344546",
     "short_name": "ConSTGAT",
-    "authors": [],
+    "authors": [
+      "Xiaomin Fang",
+      "Jizhou Huang",
+      "Fan Wang",
+      "Lingke Zeng",
+      "Haijin Liang",
+      "Haifeng Wang"
+    ],
     "affiliations": [],
     "task_en": "Travel time estimation",
     "task_zh": null,
@@ -1205,12 +1385,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "crossref",
+        "url": "https://api.crossref.org/works/10.1145/3394486.3403320",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "doi": {
+        "source": "crossref",
+        "url": "https://api.crossref.org/works/10.1145/3394486.3403320",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3080344546",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1233,7 +1433,13 @@
     "arxiv_id": "2006.08849",
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Haoxing Lin",
+      "Rufan Bai",
+      "Weijia Jia",
+      "Xinyu Yang",
+      "Yongjian You"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -1263,128 +1469,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
-    }
-  },
-  {
-    "id": "temporal-multi-graph-convolutional-network-for-t-2020",
-    "year": 2020,
-    "order": 22,
-    "section": "deep_learning",
-    "title": "Temporal Multi-Graph Convolutional Network for Traffic Flow Prediction",
-    "title_zh": null,
-    "venue": "TITS",
-    "venue_id": "tits",
-    "venue_type": "journal",
-    "paper_url": "https://ieeexplore.ieee.org/document/9098104",
-    "alt_urls": {},
-    "code_url": null,
-    "code_links": [],
-    "data_url": null,
-    "project_url": null,
-    "doi": null,
-    "arxiv_id": null,
-    "openalex_id": null,
-    "short_name": null,
-    "authors": [],
-    "affiliations": [],
-    "task_en": "Traffic flow prediction",
-    "task_zh": null,
-    "method_tags": [
-      "Graph Convolution"
-    ],
-    "note_en": null,
-    "note_zh": null,
-    "datasets": [],
-    "layers": [
-      "sota_core"
-    ],
-    "direction_tags": [],
-    "featured": false,
-    "in_digest": false,
-    "status": "active",
-    "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
     },
-    "provenance": {
-      "source": "readme_migration",
-      "readme_line": 144,
-      "legacy_id": null,
-      "migrated_at": "2026-11-24"
-    },
-    "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "impact": {
-      "tier": "standard",
-      "role": null,
-      "role_zh": null,
-      "track": null
-    }
-  },
-  {
-    "id": "a-spatial-temporal-attention-approach-for-traffi-2020",
-    "year": 2020,
-    "order": 23,
-    "section": "deep_learning",
-    "title": "A Spatial-Temporal Attention Approach for Traffic Prediction",
-    "title_zh": null,
-    "venue": "TITS",
-    "venue_id": "tits",
-    "venue_type": "journal",
-    "paper_url": "https://www.researchgate.net/publication/340567373_A_Spatial-Temporal_Attention_Approach_for_Traffic_Prediction",
-    "alt_urls": {},
-    "code_url": null,
-    "code_links": [],
-    "data_url": null,
-    "project_url": null,
-    "doi": null,
-    "arxiv_id": null,
-    "openalex_id": null,
-    "short_name": null,
-    "authors": [],
-    "affiliations": [],
-    "task_en": "Traffic forecasting",
-    "task_zh": null,
-    "method_tags": [
-      "Transformer"
-    ],
-    "note_en": null,
-    "note_zh": null,
-    "datasets": [],
-    "layers": [
-      "sota_core"
-    ],
-    "direction_tags": [],
-    "featured": false,
-    "in_digest": false,
-    "status": "active",
-    "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
-    },
-    "provenance": {
-      "source": "readme_migration",
-      "readme_line": 145,
-      "legacy_id": null,
-      "migrated_at": "2026-11-24"
-    },
-    "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "impact": {
-      "tier": "standard",
-      "role": null,
-      "role_zh": null,
-      "track": null
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2006.08849",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1403,11 +1501,15 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1109/tits.2019.2910295",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2941466173",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Yuanyuan Chen",
+      "Yisheng Lv",
+      "Fei-Yue Wang"
+    ],
     "affiliations": [],
     "task_en": "Missing value imputation",
     "task_zh": null,
@@ -1440,12 +1542,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/tits.2019.2910295",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/tits.2019.2910295",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2941466173",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1464,11 +1586,20 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1145/3366423.3380186",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3012562343",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Xiaoyang Wang",
+      "Yao Ma",
+      "Yiqi Wang",
+      "Wei Jin",
+      "Xin Wang",
+      "Jiliang Tang",
+      "Caiyan Jia",
+      "Jian Yu"
+    ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
     "task_zh": null,
@@ -1498,71 +1629,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
-    }
-  },
-  {
-    "id": "graph-attention-temporal-convolutional-network-f-2020",
-    "year": 2020,
-    "order": 26,
-    "section": "deep_learning",
-    "title": "Graph attention temporal convolutional network for traffic speed forecasting on road networks",
-    "title_zh": null,
-    "venue": "IJGIS",
-    "venue_id": "ijgis",
-    "venue_type": "journal",
-    "paper_url": "https://www.tandfonline.com/doi/abs/10.1080/21680566.2020.1822765?journalCode=ttrb20",
-    "alt_urls": {},
-    "code_url": null,
-    "code_links": [],
-    "data_url": null,
-    "project_url": null,
-    "doi": null,
-    "arxiv_id": null,
-    "openalex_id": null,
-    "short_name": null,
-    "authors": [],
-    "affiliations": [],
-    "task_en": "Traffic speed prediction",
-    "task_zh": null,
-    "method_tags": [
-      "Graph Attention",
-      "Transformer"
-    ],
-    "note_en": null,
-    "note_zh": null,
-    "datasets": [],
-    "layers": [
-      "sota_core"
-    ],
-    "direction_tags": [],
-    "featured": false,
-    "in_digest": false,
-    "status": "active",
-    "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
     },
-    "provenance": {
-      "source": "readme_migration",
-      "readme_line": 148,
-      "legacy_id": null,
-      "migrated_at": "2026-11-24"
-    },
-    "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "impact": {
-      "tier": "standard",
-      "role": null,
-      "role_zh": null,
-      "track": null
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1145/3366423.3380186",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1145/3366423.3380186",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3012562343",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1585,7 +1677,16 @@
     "arxiv_id": "1911.13181",
     "openalex_id": null,
     "short_name": "ST-GRAT",
-    "authors": [],
+    "authors": [
+      "Cheonbok Park",
+      "Chunggi Lee",
+      "Hyojin Bahng",
+      "Yunwon Tae",
+      "Kihwan Kim",
+      "Seungmin Jin",
+      "Sungahn Ko",
+      "Jaegul Choo"
+    ],
     "affiliations": [],
     "task_en": "Traffic speed prediction",
     "task_zh": null,
@@ -1617,12 +1718,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/1911.13181",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1632,8 +1741,8 @@
     "section": "deep_learning",
     "title": "Spatial Temporal Incidence Dynamic Graph Neural Networks for Traffic Flow Forecasting",
     "title_zh": null,
-    "venue": "Information Fusion",
-    "venue_id": "infofusion",
+    "venue": "Information Sciences",
+    "venue_id": "infosci",
     "venue_type": "journal",
     "paper_url": "https://www.sciencedirect.com/science/article/abs/pii/S0020025520300451?via%3Dihub",
     "alt_urls": {},
@@ -1641,11 +1750,23 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1016/j.ins.2020.01.043",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3001437801",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Hao Peng",
+      "Hongfei Wang",
+      "Bowen Du",
+      "Md Zakirul Alam Bhuiyan",
+      "Hongyuan Ma",
+      "Jianwei Liu",
+      "Lihong Wang",
+      "Zeyu Yang",
+      "Linfeng Du",
+      "Senzhang Wang",
+      "Philip S. Yu"
+    ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
     "task_zh": null,
@@ -1678,12 +1799,38 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1016/j.ins.2020.01.043",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1016/j.ins.2020.01.043",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3001437801",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "venue_id": {
+        "source": "crossref",
+        "url": "https://api.crossref.org/works/10.1016/j.ins.2020.01.043",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1702,11 +1849,19 @@
     "code_links": [],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1109/icdm50108.2020.00108",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W3126693873",
     "short_name": "TSSRGCN",
-    "authors": [],
+    "authors": [
+      "Xu Chen",
+      "Yuanxing Zhang",
+      "Lun Du",
+      "Zheng Fang",
+      "Yi Ren",
+      "Kaigui Bian",
+      "Kunqing Xie"
+    ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
     "task_zh": null,
@@ -1736,12 +1891,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/icdm50108.2020.00108",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1109/icdm50108.2020.00108",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3126693873",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1769,7 +1944,15 @@
     "arxiv_id": "2012.07436",
     "openalex_id": null,
     "short_name": "Informer",
-    "authors": [],
+    "authors": [
+      "Haoyi Zhou",
+      "Shanghang Zhang",
+      "Jieqi Peng",
+      "Shuai Zhang",
+      "Jianxin Li",
+      "Hui Xiong",
+      "Wancai Zhang"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -1801,12 +1984,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2012.07436",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   }
 ]

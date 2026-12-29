@@ -84,7 +84,7 @@
     "data_url": null,
     "project_url": null,
     "doi": "10.48550/arxiv.1506.04214",
-    "arxiv_id": null,
+    "arxiv_id": "1506.04214",
     "openalex_id": "W1485009520",
     "short_name": "ConvLSTM",
     "authors": [
@@ -130,6 +130,14 @@
       "role": "Introduced the ConvLSTM cell used by grid-based spatio-temporal models.",
       "role_zh": "提出 ConvLSTM 单元，用卷积保留网格序列中的空间结构，后续用于城市时空预测。",
       "track": "early_deep"
+    },
+    "field_evidence": {
+      "arxiv_id": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/1506.04214",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   }
 ]

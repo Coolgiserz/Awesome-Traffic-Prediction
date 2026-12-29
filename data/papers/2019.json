@@ -524,7 +524,7 @@
     "project_url": null,
     "doi": "10.1609/aaai.v33i01.33011020",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2904813135",
     "short_name": "DeepSTN+",
     "authors": [
       "Ziqian Lin",
@@ -569,6 +569,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2904813135",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -734,7 +742,7 @@
     "project_url": null,
     "doi": "10.1145/3308558.3313577",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2911752602",
     "short_name": null,
     "authors": [
       "Huaxiu Yao",
@@ -780,6 +788,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2911752602",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -802,7 +818,7 @@
     "project_url": null,
     "doi": "10.1145/3356995.3364537",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2981530887",
     "short_name": null,
     "authors": [
       "Reza Asadi",
@@ -843,6 +859,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2981530887",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -870,7 +894,7 @@
     "project_url": null,
     "doi": "10.1109/iccv.2019.00637",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2991653934",
     "short_name": "STGAT",
     "authors": [
       "Yingfan Huang",
@@ -917,6 +941,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2991653934",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1021,7 +1053,7 @@
     "project_url": null,
     "doi": "10.1145/3357384.3357832",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2988110904",
     "short_name": null,
     "authors": [
       "Zheyi Pan",
@@ -1066,6 +1098,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2988110904",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1088,7 +1128,7 @@
     "project_url": null,
     "doi": "10.1109/tkde.2019.2891537",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2910892140",
     "short_name": null,
     "authors": [
       "Junbo Zhang",
@@ -1131,6 +1171,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2910892140",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1153,7 +1201,7 @@
     "project_url": null,
     "doi": "10.1080/15472450.2019.1583965",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2923528232",
     "short_name": null,
     "authors": [
       "Linchao Li",
@@ -1197,6 +1245,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2923528232",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1219,7 +1275,7 @@
     "project_url": null,
     "doi": "10.1109/access.2019.2953888",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2989567700",
     "short_name": null,
     "authors": [
       "Chenhan Zhang",
@@ -1262,6 +1318,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2989567700",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1412,7 +1476,7 @@
     "project_url": null,
     "doi": "10.1016/j.trc.2019.09.011",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2978096649",
     "short_name": null,
     "authors": [
       "Zheng Zhu",
@@ -1455,6 +1519,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2978096649",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1475,9 +1547,14 @@
     "project_url": null,
     "doi": null,
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W2912212343",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Valentin Guiguet",
+      "Nicolas Baskiotis",
+      "Vincent Guigue",
+      "Patrick Gallinari"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -1507,12 +1584,26 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2912212343",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W2912212343",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      }
     }
   }
 ]

@@ -1196,7 +1196,7 @@
     "authors": [
       "Seerat Kaur",
       "Sukhjit Singh Sehra",
-      "Dariush Embrahimi"
+      "Dariush Ebrahimi"
     ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
@@ -1237,6 +1237,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2604.16612v1",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1259,7 +1267,12 @@
     "arxiv_id": "2604.16859v1",
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Dongyi He",
+      "Yuanquan Gao",
+      "Bin Jiang",
+      "He Yan"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -1295,12 +1308,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2604.16859v1",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1783,9 +1804,19 @@
     "project_url": null,
     "doi": null,
     "arxiv_id": "2611.30148v1",
-    "openalex_id": null,
+    "openalex_id": "W7239417042",
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Jian Zhou",
+      "Binqing Wu",
+      "Zongjiang Shang",
+      "Wanghui Qiu",
+      "Dongliang Cui",
+      "Chenxi Jin",
+      "Yue Yu",
+      "Xinyi Fu",
+      "Ling Chen"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -1817,12 +1848,26 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W7239417042",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2611.30148v1",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -2037,7 +2082,7 @@
     "project_url": null,
     "doi": "10.1016/j.eswa.2025.130095",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W4415532687",
     "short_name": "DSTCN",
     "authors": [
       "Yongshun Gong",
@@ -2087,6 +2132,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W4415532687",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   }
 ]

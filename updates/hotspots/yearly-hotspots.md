@@ -1,6 +1,6 @@
 # Yearly Paper Hotspots
 
-Generated at: 2026-12-29 03:31:35 UTC
+Generated at: 2026-12-29 06:49:14 UTC
 
 ## 2015
 
@@ -65,39 +65,39 @@ Generated at: 2026-12-29 03:31:35 UTC
 
 ## 2020
 
-1. `graph` (15)
-2. `flow` (10)
-3. `convolutional` (9)
-4. `traffic flow` (8)
-5. `spatial-temporal` (7)
-6. `attention` (6)
-7. `temporal` (5)
-8. `spatio-temporal` (4)
-9. `transformer` (3)
-10. `gcn` (3)
-11. `spatial` (3)
-12. `urban` (2)
+1. `graph` (14)
+2. `flow` (9)
+3. `traffic flow` (7)
+4. `convolutional` (7)
+5. `spatial-temporal` (6)
+6. `attention` (4)
+7. `transformer` (3)
+8. `spatio-temporal` (3)
+9. `spatial` (3)
+10. `temporal` (3)
+11. `transfer` (2)
+12. `gcn` (2)
 
 ## 2021
 
 1. `graph` (6)
-2. `spatio-temporal` (4)
-3. `gnn` (3)
-4. `temporal` (3)
-5. `spatial` (2)
-6. `series` (2)
-7. `convolutional` (2)
-8. `survey` (1)
-9. `attention` (1)
-10. `wavenet` (1)
-11. `considering` (1)
-12. `dependencies` (1)
+2. `temporal` (5)
+3. `spatio-temporal` (4)
+4. `convolutional` (3)
+5. `attention` (3)
+6. `gnn` (3)
+7. `flow` (2)
+8. `traffic flow` (2)
+9. `spatial-temporal` (2)
+10. `speed` (2)
+11. `traffic speed` (2)
+12. `spatial` (2)
 
 ## 2022
 
 1. `graph` (26)
 2. `spatial-temporal` (12)
-3. `spatio-temporal` (9)
+3. `spatio-temporal` (10)
 4. `flow` (8)
 5. `traffic flow` (8)
 6. `convolutional` (5)
@@ -110,18 +110,18 @@ Generated at: 2026-12-29 03:31:35 UTC
 
 ## 2023
 
-1. `graph` (7)
+1. `graph` (8)
 2. `spatio-temporal` (7)
 3. `flow` (4)
-4. `traffic flow` (2)
-5. `hypergraph` (2)
-6. `spatial-temporal` (2)
-7. `transformer` (2)
-8. `meta` (2)
-9. `contrastive` (2)
-10. `contrastive learning` (2)
-11. `information` (2)
-12. `convolutional` (2)
+4. `convolutional` (3)
+5. `recurrent` (2)
+6. `traffic flow` (2)
+7. `hypergraph` (2)
+8. `spatial-temporal` (2)
+9. `transformer` (2)
+10. `meta` (2)
+11. `contrastive` (2)
+12. `contrastive learning` (2)
 
 ## 2024
 
@@ -141,7 +141,7 @@ Generated at: 2026-12-29 03:31:35 UTC
 ## 2025
 
 1. `flow` (11)
-2. `traffic flow` (8)
+2. `traffic flow` (9)
 3. `spatio-temporal` (6)
 4. `graph` (3)
 5. `spatial` (2)
