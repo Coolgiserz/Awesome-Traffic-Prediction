@@ -6,7 +6,7 @@ OpenAlex (polite pool, one request per unique work), and fills only fields the
 README migration could not know:
 
   doi, openalex_id, authors, venue_type, paper_url (if missing),
-  verification.metadata_source / link_ok / checked_at
+  verification.metadata_source / checked_at
 
 Human-written content (notes, tags, layers, featured flags) is never touched.
 The script is idempotent: records already verified against OpenAlex are skipped
@@ -154,11 +154,12 @@ def crossref_lookup(client: Client, record: dict[str, Any]) -> dict[str, Any] | 
 
 def apply_crossref(record: dict[str, Any], item: dict[str, Any], today: str) -> bool:
     before = json.dumps(record, sort_keys=True, ensure_ascii=False)
+    old_url = record.get("paper_url")
 
     doi = (item.get("DOI") or "").lower() or None
     if doi and not record.get("doi"):
         record["doi"] = doi
-    if doi:
+    if doi and record.get("doi") == doi and not record.get("paper_url"):
         record["paper_url"] = f"https://doi.org/{doi}"
 
     authors = []
@@ -180,7 +181,10 @@ def apply_crossref(record: dict[str, Any], item: dict[str, Any], today: str) -> 
 
     verification = record.setdefault("verification", {})
     verification["checked_at"] = today
-    verification["link_ok"] = True
+    # Metadata resolution does not fetch the paper or its implementations.
+    if record.get("paper_url") != old_url:
+        verification["link_ok"] = None
+        verification.pop("link_checked_at", None)
     verification["metadata_source"] = "crossref"
     verification["confidence"] = "high" if doi else "medium"
 
@@ -190,17 +194,17 @@ def apply_crossref(record: dict[str, Any], item: dict[str, Any], today: str) -> 
 def apply_work(record: dict[str, Any], work: dict[str, Any], today: str) -> bool:
     """Fill only metadata fields. Returns True when something changed."""
     before = json.dumps(record, sort_keys=True, ensure_ascii=False)
+    old_url = record.get("paper_url")
 
     openalex_id = (work.get("id") or "").rsplit("/", 1)[-1]
     if openalex_id.startswith("W"):
         record["openalex_id"] = openalex_id
 
     work_doi = (work.get("doi") or "").replace("https://doi.org/", "").lower() or None
-    if work_doi and work_doi != record.get("doi"):
+    if work_doi and not record.get("doi"):
         record["doi"] = work_doi
-        # A publisher DOI is a better primary link than a dead IEEE abstract page.
-        if record.get("paper_url") and "arxiv.org" not in record["paper_url"]:
-            record["paper_url"] = f"https://doi.org/{work_doi}"
+    if work_doi and record.get("doi") == work_doi and not old_url:
+        record["paper_url"] = f"https://doi.org/{work_doi}"
 
     authors = []
     for a in work.get("authorships") or []:
@@ -232,12 +236,15 @@ def apply_work(record: dict[str, Any], work: dict[str, Any], today: str) -> bool
     year = work.get("publication_year")
     if year and int(year) != int(record.get("year") or 0):
         record.setdefault("alt_years", [])
-        if int(record["year"]) not in record["alt_years"]:
-            record["alt_years"] = sorted({*(record.get("alt_years") or []), int(record["year"])})
+        if int(year) not in record["alt_years"]:
+            record["alt_years"] = sorted({*(record.get("alt_years") or []), int(year)})
 
     verification = record.setdefault("verification", {})
     verification["checked_at"] = today
-    verification["link_ok"] = True
+    # Metadata resolution does not fetch the paper or its implementations.
+    if record.get("paper_url") != old_url:
+        verification["link_ok"] = None
+        verification.pop("link_checked_at", None)
     verification["metadata_source"] = "openalex"
     verification["confidence"] = "high" if work_doi or openalex_id else "medium"
 
@@ -286,7 +293,7 @@ def main() -> int:
         dirty = False
         for r in records:
             source = (r.get("verification") or {}).get("metadata_source")
-            if source in ("openalex", "crossref") and not args.refresh:
+            if source in ("openalex", "crossref", "manual") and not args.refresh:
                 skipped += 1
                 continue
             if args.limit and lookups >= args.limit:

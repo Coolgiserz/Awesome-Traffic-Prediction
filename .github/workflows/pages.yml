@@ -13,34 +13,38 @@ on:
     branches: [main]
     paths:
       - "site/**"
-      - "data/papers/**"
-      - "README.md"
-      - "README.zh.md"
+      - "data/**"
+      - "README*.md"
+      - "research-lineage*.md"
       - "updates/**"
       - "datasets/**"
       - ".github/workflows/pages.yml"
   pull_request:
     paths:
       - "site/**"
-      - "data/papers/**"
-      - "README.md"
-      - "README.zh.md"
+      - "data/**"
+      - "README*.md"
+      - "research-lineage*.md"
+      - "updates/**"
+      - "datasets/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 # Only one Pages deployment may run at a time. cancel-in-progress=false keeps a
 # push from cancelling an in-flight deploy, which would leave the site half-old.
 concurrency:
-  group: pages
+  group: pages-${{ github.event.pull_request.number || 'deploy' }}
   cancel-in-progress: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,22 +52,17 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          # 10 reads lockfileVersion 9.0; 9 also works, but 10 is what the
-          # lockfile was resolved against in practice. Pin, do not float:
-          # a minor bump can change the resolution and break --frozen-lockfile.
-          version: 10
+          package_json_file: site/package.json
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          # Astro 7 declares engines.node ">=22.23.4". Pinning to 22 would drift
-          # as the 22.x line gets patch releases; 'lts/*' resolves to the current
-          # LTS (>=22 today) and still satisfies an exact minimum like this one.
           node-version: lts/*
           cache: pnpm
           cache-dependency-path: site/pnpm-lock.yaml
 
       - name: Configure Pages
+        if: github.event_name != 'pull_request'
         id: pages
         uses: actions/configure-pages@v5
 
@@ -71,21 +70,38 @@ jobs:
         working-directory: site
         run: pnpm install --frozen-lockfile
 
-      - name: Build site
+      - name: Check site and prepare Chromium
+        working-directory: site
+        run: |
+          pnpm check
+          if command -v google-chrome >/dev/null; then
+            echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium --only-shell
+          fi
+
+      - name: Test deployment at the domain root
+        if: github.event_name == 'pull_request'
+        working-directory: site
+        env:
+          SITE_URL: https://example.invalid
+          SITE_BASE: /
+        run: |
+          pnpm build
+          pnpm test
+
+      - name: Build and test the Pages artifact
         working-directory: site
         env:
           # configure-pages reports the real origin and base path, so a custom
           # domain or a user page needs no workflow change.
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
-          # Astro writes telemetry state under $HOME; nothing here needs it.
-          ASTRO_TELEMETRY_DISABLED: "1"
+          SITE_URL: ${{ steps.pages.outputs.origin || 'https://coolgiserz.github.io' }}
+          SITE_BASE: ${{ github.event_name == 'pull_request' && '/Awesome-Traffic-Prediction/' || format('{0}/', steps.pages.outputs.base_path) }}
           # Optional Cloudflare Web Analytics (unset on PR previews).
           CF_ANALYTICS_TOKEN: ${{ github.event_name != 'pull_request' && vars.CF_ANALYTICS_TOKEN || '' }}
         run: |
-          node scripts/prepare-data.mjs
-          npx astro build
-          npx pagefind --site dist
+          pnpm build
+          pnpm test
           # .nojekyll must exist BEFORE upload: without it Pages runs Jekyll and
           # every _astro/* asset 404s.
           touch dist/.nojekyll
@@ -121,6 +137,9 @@ jobs:
           retention-days: 7
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest

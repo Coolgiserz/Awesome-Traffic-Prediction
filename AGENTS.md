@@ -1,113 +1,32 @@
 # AGENTS.md
 
-This file contains guidelines for agentic coding assistants working in the Awesome Traffic Prediction repository.
+## Project
 
-## Project Overview
+Awesome Traffic Prediction is a documentation-first research catalog. Readers use the bilingual GitHub README files and a static Astro site. Keep the project usable without a running backend. The historical design notes in `docs/evolution/` describe earlier stages.
 
-This is a **documentation-only repository** - an "Awesome List" curated collection of resources for traffic prediction research. The project contains:
-- Academic papers (2015-2022) on traffic prediction
-- Dataset descriptions and documentation  
-- Toolkit and library references
-- Research groups and conferences
-- Related repositories and resources
+## Where to edit
 
-**Important**: This repository contains NO executable code, build processes, or traditional software development infrastructure.
+- Maintain one record per work in `data/papers/YYYY.json`. Check for duplicate titles, DOI, arXiv and OpenAlex identifiers. Preserve published IDs when correcting a title or a year. File a journal article under its formal issue year and record earlier release years in `alt_years`.
+- Register venue IDs and short labels in `data/venues.json`. Follow `data/schema/`. Prefer author implementations and distinguish third-party reproductions in `code_links[].kind`. A metadata lookup and a successful URL check have separate dates.
+- Maintain datasets, toolkits and groups in `data/datasets.json`, `data/toolkits.json` and `data/research-groups.json`. Use stable dataset IDs in paper records. Keep dataset guides under `datasets/` with English and Chinese explanations, source links and evaluation details.
+- Edit the two README files together. Preserve the `0x00` section numbering and GitHub-flavored Markdown. The generated annual format is `[Venue Year] Title [[paper]](URL) [[code]](URL)`. Change the data or renderer for sections between `START AUTO` and `END AUTO`.
+- Keep the two `research-lineage*.md` guides aligned. The site imports both directly. Monthly search results under `updates/` are candidates for review.
+- Keep Python maintenance utilities in `scripts/` and prefer the standard library. The existing static site lives in `site/`. Use shared bilingual components and the URL helpers in `site/src/lib/url.ts`. Avoid adding runtime services or committing generated site files.
 
-## Repository Structure
+## Checks
 
-```
-Awesome-Traffic-Prediction/
-├── README.md              # Main documentation with extensive paper list
-├── CONTRIBUTION.md         # Basic contribution guidelines  
-├── AGENTS.md              # This file
-├── .github/
-│   └── FUNDING.yml        # GitHub Sponsors configuration
-├── datasets/              # Dataset documentation files
-│   ├── METR.md           # Los Angeles traffic dataset
-│   ├── PEMS.md           # Bay Area traffic dataset
-│   ├── NYC-Bike.md       # (empty placeholder)
-│   ├── NYC-Taxi.md       # (empty placeholder)
-│   ├── images/           # Contains dataset images
-│   └── resources/        # Contains dataset files
-├── models/               # Model documentation (mostly empty)
-└── papers/              # PDF research papers (5 files)
+From the repository root, use Python 3.12 with `jsonschema` installed. After catalog edits run `python3 scripts/render_curated_recent.py` to refresh both README files. Then run the offline checks.
+
+```sh
+python3 scripts/check_catalog.py
+python3 scripts/render_curated_recent.py --check
+python3 scripts/check_readme_sync.py
+python3 scripts/check_venue_consistency.py --strict
+python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 ```
 
-## Build/Test/Lint Commands
+After changing titles or years, regenerate the [yearly charts](scripts/README.md#yearly_hotspotspy). When site inputs change, follow the [site instructions](site/README.md) for Node, pnpm and Chromium. Run `pnpm check`, `pnpm build` and `pnpm test` from `site/`. The tests verify built URLs, search, navigation, mobile layouts and chart behavior.
 
-**NONE** - This is a documentation repository with no build system, tests, or linting tools.
+## Contributions
 
-## Documentation Style Guidelines
-
-### File Organization
-- Use descriptive filenames in English (e.g., `METR.md`, `PEMS.md`)
-- Group related content in appropriate directories (`datasets/`, `models/`, `papers/`)
-- Maintain the established "Awesome List" categorization structure
-
-### Markdown Formatting
-- Use standard GitHub-flavored markdown
-- Follow the existing hierarchical structure (0x00, 0x01, etc. for main sections)
-- Use consistent heading levels (`#`, `##`, `###`)
-- Include proper link formatting: `[text](url)` and `[[paper]](url)` for academic papers
-
-### Content Standards
-- **Bilingual support**: The repository contains both English and Chinese content. Maintain this mix where appropriate.
-- **Paper citations**: Use the format `[Conference Year] Paper Title [[paper]](link) [[code]](link)`
-- **Dataset descriptions**: Include both English descriptions and Chinese explanations where present
-- **Links**: Ensure all external links are valid and properly formatted
-
-### Naming Conventions
-- **Files**: Use kebab-case for markdown files (e.g., `nyc-taxi.md`)
-- **Sections**: Use the established 0x00, 0x01 numbering scheme for main sections
-- **References**: Maintain consistent citation format across all entries
-
-### Content Addition Guidelines
-1. **Papers**: Add to appropriate year subsection, maintain chronological order
-2. **Datasets**: Create dedicated .md files in `datasets/` directory following existing pattern
-3. **Code links**: When adding papers, include official code repositories when available
-4. **Descriptions**: Provide brief, informative descriptions for all entries
-
-### Link Maintenance
-- Regularly verify external links are accessible
-- Update broken links or mark as unavailable
-- Ensure paper links point to accessible sources (arXiv, conference proceedings, etc.)
-
-### Version Control
-- Follow semantic versioning as mentioned in CONTRIBUTION.md
-- Update version numbers in README.md badges when making significant changes
-- Use descriptive commit messages following established patterns
-
-### Quality Standards
-- Verify academic paper citations are accurate (conference, year, title)
-- Ensure dataset descriptions are complete and helpful
-- Maintain consistent formatting throughout the document
-- Check for duplicate entries before adding new content
-
-## Contribution Process
-
-1. **Discuss changes**: Open an issue before making significant changes
-2. **Update documentation**: Modify README.md or relevant .md files
-3. **Version updates**: Update version numbers in README.md badges
-4. **Pull request**: Follow the process outlined in CONTRIBUTION.md
-
-## Tools and Dependencies
-
-Primary repository content remains markdown-only, but lightweight local maintenance scripts are allowed under `scripts/` when they help update documentation efficiently.
-
-- Recommended baseline: `python3` standard library only (no mandatory project-level dependency setup)
-- Scripts should generate or assist markdown updates; they should not introduce build pipelines or runtime services
-
-## Common Tasks
-
-- **Adding papers**: Update the appropriate year section in README.md
-- **Adding datasets**: Create new .md file in `datasets/` directory and update README.md
-- **Updating links**: Edit existing entries to fix broken or outdated links
-- **Reorganizing content**: Maintain the established section structure and numbering
-
-## Important Notes
-
-- This is a documentation-first repository. Avoid introducing application code, build systems, or deployment files.
-- Lightweight maintenance scripts under `scripts/` are allowed for citation/link/resource update workflows.
-- Maintain the academic research focus and professional tone
-- Preserve the bilingual (English/Chinese) content mix where established
-- All content should be relevant to traffic prediction research
+Open an issue for major changes, use a separate branch, and follow [CONTRIBUTION.md](CONTRIBUTION.md). Verify external links and implementation ownership for changed citations. Describe the evidence and any inconclusive checks in the PR. Update the two README resource badges together for significant catalog revisions. Use Conventional Commits and leave semantic release versions to release-please.

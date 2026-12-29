@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
 """Migrate README.md entries into structured data/papers/YYYY.json records.
 
-Phase 1 of the repository evolution described in docs/evolution/01-data-model.md.
-The README stays the human-editable surface during the grey release; this script
-is the one-way bridge that has to be idempotent and reversible:
-
-  * idempotent: re-running it over an already migrated year keeps stable ids,
-    keeps human-written notes, and does not reorder records;
-  * reversible: `--report` prints a coverage table so `--check` can assert that
-    every README line is either represented in JSON or explicitly ignored.
+Legacy importer for manually numbered lists. The current catalog is maintained
+in JSON. Generated README blocks are deliberately excluded.
 
 Usage:
   python3 scripts/migrate_readme_to_json.py --year 2019 --dry-run
@@ -24,9 +18,6 @@ import re
 from collections import Counter
 from pathlib import Path
 from typing import Any
-
-START_RECENT = "<!-- START AUTO RECENT PAPERS -->"
-END_RECENT = "<!-- END AUTO RECENT PAPERS -->"
 
 # README section headings -> schema `section` enum.
 SECTION_MAP: list[tuple[str, str]] = [
@@ -171,8 +162,9 @@ DIRECTION_RULES: list[tuple[str, re.Pattern[str]]] = [
 # paperswithcode landing pages now redirect away, so a `code` link pointing there
 # is either replaced with the real repository or dropped altogether.
 URL_FIXES: dict[str, dict[str, Any]] = {
+    "DNN-Based Prediction Model for Spatio-Temporal Data": {"code_url": None},
     "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting": {
-        "code_url": "https://github.com/VeritasYin/STSGCN",
+        "code_url": "https://github.com/VeritasYin/STGCN_IJCAI-18",
     },
     "Time Series is a Special Sequence: Forecasting with Sample Convolution and Interaction": {
         "code_url": "https://github.com/cure-lab/SCINet",
@@ -440,11 +432,13 @@ def iter_readme_entries(path: Path) -> list[dict[str, Any]]:
 
     for lineno, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
-        if line == START_RECENT:
+        if line.startswith("<!-- START AUTO "):
             in_auto = True
             continue
-        if line == END_RECENT:
+        if line.startswith("<!-- END AUTO "):
             in_auto = False
+            continue
+        if in_auto:
             continue
         if line.startswith("## "):
             heading = line[3:].strip()
@@ -467,7 +461,7 @@ def iter_readme_entries(path: Path) -> list[dict[str, Any]]:
             if m_year:
                 current_year = int(m_year.group(1))
             continue
-        if section is None or in_auto:
+        if section is None:
             continue
         m = ITEM_RE.match(line)
         if not m:
@@ -512,11 +506,10 @@ def existing_index(papers_dir: Path) -> dict[tuple[int, str], dict[str, Any]]:
     if not papers_dir.exists():
         return index
     for f in sorted(papers_dir.glob("*.json")):
-        try:
-            data = json.loads(f.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            continue
-        for item in data if isinstance(data, list) else []:
+        data = json.loads(f.read_text(encoding="utf-8"))
+        if not isinstance(data, list):
+            raise ValueError(f"{f} must contain a list")
+        for item in data:
             key = re.sub(r"[^a-z0-9]+", "", str(item.get("title", "")).lower())
             index[(int(item.get("year", 0)), key)] = item
     return index
@@ -546,7 +539,8 @@ def build_record(
         for key in fix.get("drop_alt", []):
             links.pop(key, None)
 
-    venue_id, venue_short, venue_type = canonical_venue(venue, venues or {})
+    venues = venues or {}
+    venue_id, venue_short, venue_type = canonical_venue(venue, venues)
     paper_url = links.get("paper") or links.get("paper-ieee") or links.get("paper-arxiv")
     code_links = []
     for label in ("code", "code-official", "code-official-tf", "code-pytorch", "code-not-official"):
@@ -640,7 +634,7 @@ def build_record(
         tags = curated.get("method_tags")
         if tags:
             record["method_tags"] = list(tags)
-        if curated.get("code_url") and not record["code_url"]:
+        if curated.get("code_url") and not record["code_url"] and not (fix and "code_url" in fix):
             record["code_url"] = curated["code_url"]
             record["code_links"] = [{"label": "code", "url": curated["code_url"]}]
 
@@ -653,7 +647,7 @@ def build_record(
         for field in ("title_zh", "note_en", "note_zh", "task_zh", "authors", "datasets",
                       "affiliations", "layers", "direction_tags", "status", "featured",
                       "in_digest", "short_name", "doi", "arxiv_id", "openalex_id",
-                      "alt_years", "project_url", "data_url", "impact"):
+                      "alt_years", "project_url", "data_url", "impact", "aliases"):
             if prev.get(field) not in (None, [], False, {}):
                 record[field] = prev[field]
         # Enrichment upgrades a provisional "Arxiv"/"preprint" to the venue the
@@ -674,7 +668,7 @@ def build_record(
             merged = dict(record.get("alt_urls") or {})
             merged.update(prev["alt_urls"])
             record["alt_urls"] = merged
-        if prev.get("code_links"):
+        if prev.get("code_links") and not (fix and "code_url" in fix):
             record["code_links"] = prev["code_links"]
             record["code_url"] = prev.get("code_url") or record.get("code_url")
         for field in ("verification", "provenance", "created_at", "updated_at"):
@@ -706,7 +700,7 @@ def main() -> int:
     ap.add_argument("--all", action="store_true", help="Migrate every year found in the README.")
     ap.add_argument("--dry-run", action="store_true", help="Report without writing files.")
     ap.add_argument("--check", action="store_true",
-                    help="Exit 1 if data/papers is out of sync with the README.")
+                    help="Exit 1 if importing the selected manual entries would change the catalog.")
     ap.add_argument("--today", default=None, help="Override the date stamped into records.")
     args = ap.parse_args()
 
@@ -733,26 +727,9 @@ def main() -> int:
         return 2
 
     stats: Counter[str] = Counter()
-    # A year whose entries all live inside the auto-rendered block is no longer
-    # README-owned: data/papers is its source and render_curated_recent.py writes
-    # it back out. Rewriting those files from a partial README would renumber
-    # `order` on every run, so they are left alone.
-    on_disk_years = {
-        int(path.stem) for path in out_dir.glob("*.json") if path.stem.isdigit()
-    } if out_dir.exists() else set()
-    kept: list[int] = []
-    for y in years:
-        count = len(per_year[y])
-        if y in on_disk_years:
-            disk = len(prev_index.get((y, ""), {})) if False else None
-            # Count records on disk for this year without a README line: if the
-            # README contributes only a handful, the year has moved to data-owned.
-            disk_count = sum(1 for (yy, _k) in prev_index if yy == y)
-            if count * 2 < disk_count:
-                stats["no_manual_left"] += 1
-                continue
-        kept.append(y)
-    years = kept
+    if not years:
+        print("[INFO] No manual paper entries selected. Use render_curated_recent.py --check for generated lists.")
+        return 0
 
     drifted = False
     for year in years:
@@ -787,10 +764,7 @@ def main() -> int:
         # hand) must survive: overwriting the whole year file would silently
         # delete every paper that was never in the README.
         if target.exists():
-            try:
-                on_disk = json.loads(target.read_text(encoding="utf-8"))
-            except json.JSONDecodeError:
-                on_disk = []
+            on_disk = json.loads(target.read_text(encoding="utf-8"))
             if isinstance(on_disk, list):
                 owned = {
                     (int(r.get("year", 0)), re.sub(r"[^a-z0-9]+", "", str(r.get("title", "")).lower()))
@@ -823,13 +797,6 @@ def main() -> int:
                 print(f"[DIFF ] {target} ({len(records)} records)")
         else:
             print(f"[SAME ] {target} ({len(records)} records)")
-
-    if stats["no_manual_left"]:
-        print(
-            f"[INFO] {stats['no_manual_left']} year(s) now have no manually written "
-            "entries; their records are owned by data/papers and rendered back into "
-            "the README, so they are skipped here."
-        )
 
     print(
         f"[SUMMARY] years={len(years)} records={stats['records']} "

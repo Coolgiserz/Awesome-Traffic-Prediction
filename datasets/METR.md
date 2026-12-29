@@ -1,12 +1,15 @@
-## Los Angeles (METR-LA)
+# METR-LA · 洛杉矶
 
-#### Data Description
+[Data and training code / 数据与训练代码](https://github.com/liyaguang/DCRNN) · [DCRNN paper / 论文](https://arxiv.org/abs/1707.01926) · [Benchmark / 评测](../README.md#benchmark-matrix)
 
-本数据集是在洛杉矶县的高速公路上通过环路检测器实时收集的, 用207个传感器记录了四个月的交通速度统计数据。
+The DCRNN release contains five-minute road speeds from 207 loop detectors in Los Angeles County. The paper reports March 1 through June 30, 2012. The file `metr-la.h5` stores time by sensor. Preserve the column order when loading the distance graph. A one-week Los-loop slice with interpolated values uses a different protocol.
 
-> T-GCN文章选取了该数据集2012年3月1日至3月7日期间的207个传感器及其交通速度。每5分钟汇总一次交通速度。相似性，数据总结出一个邻接矩阵和一个特征矩阵。邻接矩阵是由交通网络中传感器之间的距离计算出来的。由于Los-loop数据集包含一些缺失的数据，使用线性插值法来填补缺失值.
+DCRNN 版本覆盖洛杉矶县 207 个线圈检测器，论文报告的采集期为 2012 年 3 月 1 日至 6 月 30 日。每 5 分钟记录一次车速。读取距离图时，节点顺序必须与数据文件的传感器列顺序一致。采用一周数据并插值的 Los-loop 实验需单独列出。
 
-#### SOTA: [Traffic Prediction on METR-LA](https://paperswithcode.com/sota/traffic-prediction-on-metr-la)
+## Reproduction / 复现
 
-![METR-LA traffic sensor network visualization](images/metr-la.png)
+- Use the [sample generator](https://github.com/liyaguang/DCRNN/blob/master/scripts/generate_training_data.py) with 12 history and 12 future steps. It splits **windows** chronologically, approximately 70% train, 10% validation and 20% test.
+- Report MAE, RMSE and MAPE at steps 3, 6 and 12. Record the exact sample boundaries, normalization fit and [masking rule](https://github.com/liyaguang/DCRNN/blob/master/lib/metrics.py).
+- 使用 12 步历史预测未来 12 步，按时间顺序将样本窗口约按 70%、10%、20% 分给训练、验证、测试集。第 3、6、12 步对应 15、30、60 分钟。记录实际切分时间、标准化参数的拟合范围及零值和缺失值的处理规则。
 
+![METR-LA sensor network / 传感器分布](images/metr-la.png)

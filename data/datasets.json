@@ -1,0 +1,413 @@
+[
+  {
+    "id": "metr-la",
+    "name": "METR-LA",
+    "signal_type": "speed",
+    "region": "Los Angeles, US",
+    "region_zh": "美国洛杉矶",
+    "access_type": "open",
+    "aliases": [
+      "METRLA"
+    ],
+    "url": "https://github.com/liyaguang/DCRNN",
+    "description_en": "207 sensors, five-minute road speeds. Use the DCRNN release for comparisons.",
+    "description_zh": "207 个传感器，每 5 分钟记录一次车速。与 DCRNN 对比时使用作者发布的版本。",
+    "nodes": 207,
+    "spatial_unit": "sensor",
+    "interval_minutes": 5,
+    "common_horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "MAPE"
+    ],
+    "split_policy": "chronological",
+    "local_doc": "datasets/METR.md"
+  },
+  {
+    "id": "pems-bay",
+    "name": "PEMS-BAY",
+    "signal_type": "speed",
+    "region": "Bay Area, US",
+    "region_zh": "美国旧金山湾区",
+    "access_type": "open",
+    "aliases": [
+      "PEMSBAY"
+    ],
+    "url": "https://github.com/liyaguang/DCRNN",
+    "description_en": "325 sensors, five-minute road speeds. Use the DCRNN release for comparisons.",
+    "description_zh": "325 个传感器，每 5 分钟记录一次车速。与 DCRNN 对比时使用作者发布的版本。",
+    "nodes": 325,
+    "spatial_unit": "sensor",
+    "interval_minutes": 5,
+    "common_horizons_minutes": [
+      15,
+      30,
+      60
+    ],
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "MAPE"
+    ],
+    "split_policy": "chronological",
+    "local_doc": "datasets/PEMS.md"
+  },
+  {
+    "id": "nyc-bike",
+    "name": "NYC-Bike",
+    "signal_type": "demand_zone",
+    "region": "New York, US",
+    "region_zh": "美国纽约",
+    "access_type": "open",
+    "aliases": [
+      "BikeNYC",
+      "BikeNYC-1",
+      "BikeNYC-2",
+      "Citi Bike"
+    ],
+    "url": "https://citibikenyc.com/system-data",
+    "description_en": "Citi Bike trips. Distinguish station counts from gridded BikeNYC variants.",
+    "description_zh": "Citi Bike 行程。站点计数与 BikeNYC 网格版本需分开评测。",
+    "source_type": "bike_share",
+    "spatial_unit": "station",
+    "common_horizons_minutes": [
+      30,
+      60
+    ],
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "MAPE"
+    ],
+    "split_policy": "varies",
+    "local_doc": "datasets/NYC-Bike.md"
+  },
+  {
+    "id": "nyc-taxi",
+    "name": "NYC-Taxi",
+    "signal_type": "demand_od",
+    "region": "New York, US",
+    "region_zh": "美国纽约",
+    "access_type": "open",
+    "aliases": [
+      "TaxiNYC",
+      "TaxiNYC-1",
+      "TaxiNYC-2",
+      "TLC"
+    ],
+    "url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "description_en": "TLC trips. Specify the taxi service, zone map or grid, and aggregation window.",
+    "description_zh": "TLC 行程。注明车型、分区或网格版本及聚合窗口。",
+    "source_type": "taxi_trip",
+    "spatial_unit": "zone",
+    "common_horizons_minutes": [
+      30,
+      60
+    ],
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "MAPE"
+    ],
+    "split_policy": "varies",
+    "local_doc": "datasets/NYC-Taxi.md"
+  },
+  {
+    "id": "pems03",
+    "name": "PEMS03",
+    "signal_type": "flow",
+    "region": "California, US",
+    "region_zh": "美国加利福尼亚州",
+    "access_type": "unknown",
+    "aliases": [
+      "PeMSD3"
+    ],
+    "url": "https://github.com/Davidham3/STSGCN",
+    "description_en": "358 sensors, five-minute flow in the STSGCN and STFGNN experiments.",
+    "description_zh": "STSGCN 和 STFGNN 实验使用的 358 个传感器的 5 分钟流量。",
+    "nodes": 358,
+    "interval_minutes": 5
+  },
+  {
+    "id": "pems04",
+    "name": "PEMS04",
+    "signal_type": "flow",
+    "region": "Bay Area, US",
+    "region_zh": "美国旧金山湾区",
+    "access_type": "unknown",
+    "aliases": [
+      "PeMSD4"
+    ],
+    "url": "https://github.com/XDZhelheim/STAEformer",
+    "description_en": "307 sensors, five-minute flow. Keep flow and speed benchmarks separate.",
+    "description_zh": "307 个传感器，5 分钟流量。需与速度基准分开比较。",
+    "nodes": 307,
+    "interval_minutes": 5
+  },
+  {
+    "id": "pems07",
+    "name": "PEMS07",
+    "signal_type": "flow",
+    "region": "California, US",
+    "region_zh": "美国加州",
+    "access_type": "unknown",
+    "url": "https://github.com/XDZhelheim/STAEformer",
+    "description_en": "883 sensors, five-minute flow. Keep flow and speed benchmarks separate.",
+    "description_zh": "883 个传感器，5 分钟流量。需与速度基准分开比较。",
+    "nodes": 883,
+    "interval_minutes": 5
+  },
+  {
+    "id": "pems08",
+    "name": "PEMS08",
+    "signal_type": "flow",
+    "region": "San Bernardino, US",
+    "region_zh": "美国圣贝纳迪诺",
+    "access_type": "unknown",
+    "aliases": [
+      "PeMSD8"
+    ],
+    "url": "https://github.com/XDZhelheim/STAEformer",
+    "description_en": "170 sensors, five-minute flow. Keep flow and speed benchmarks separate.",
+    "description_zh": "170 个传感器，5 分钟流量。需与速度基准分开比较。",
+    "nodes": 170,
+    "interval_minutes": 5
+  },
+  {
+    "id": "pemsd7-m",
+    "name": "PeMSD7(M)",
+    "signal_type": "speed",
+    "region": "California, US",
+    "region_zh": "美国加州",
+    "access_type": "unknown",
+    "url": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+    "description_en": "STGCN speed benchmark with 228 stations. Separate from the PEMS07 flow dataset.",
+    "description_zh": "STGCN 使用的 228 站点车速基准，与 PEMS07 流量数据不同。",
+    "nodes": 228
+  },
+  {
+    "id": "pemsd7-l",
+    "name": "PeMSD7(L)",
+    "signal_type": "speed",
+    "region": "California, US",
+    "region_zh": "美国加州",
+    "access_type": "unknown",
+    "url": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+    "description_en": "STGCN speed benchmark with 1026 stations. Separate from the PEMS07 flow dataset.",
+    "description_zh": "STGCN 使用的 1026 站点车速基准，与 PEMS07 流量数据不同。",
+    "nodes": 1026
+  },
+  {
+    "id": "bjer4",
+    "name": "BJER4",
+    "signal_type": "speed",
+    "region": "Beijing, China",
+    "region_zh": "中国北京",
+    "access_type": "unknown",
+    "url": "https://arxiv.org/abs/1709.04875",
+    "description_en": "Beijing ring road speed data used by STGCN.",
+    "description_zh": "STGCN 使用的北京环路车速数据。",
+    "in_china": true
+  },
+  {
+    "id": "taxibj",
+    "name": "TaxiBJ",
+    "signal_type": "demand_zone",
+    "region": "Beijing, China",
+    "region_zh": "中国北京",
+    "access_type": "unknown",
+    "url": "https://arxiv.org/abs/1610.00081",
+    "description_en": "Gridded taxi inflow and outflow. Check the selected time spans.",
+    "description_zh": "网格出租车流入和流出量。需核对使用的时间段。",
+    "in_china": true
+  },
+  {
+    "id": "bj-flow",
+    "name": "BJ_FLOW",
+    "signal_type": "flow",
+    "region": "Beijing, China",
+    "region_zh": "中国北京",
+    "access_type": "unknown",
+    "url": "https://github.com/panzheyi/ST-MetaNet",
+    "description_en": "Hourly flows on the 32 × 32 Beijing grid released with ST-MetaNet.",
+    "description_zh": "ST-MetaNet 发布的北京 32 × 32 网格小时流量。",
+    "in_china": true
+  },
+  {
+    "id": "xiamen",
+    "name": "Xiamen",
+    "signal_type": "flow",
+    "region": "Xiamen, China",
+    "region_zh": "中国厦门",
+    "access_type": "unknown",
+    "url": "https://arxiv.org/abs/1911.08415",
+    "description_en": "Traffic volume measured at 95 sensors in GMAN.",
+    "description_zh": "GMAN 使用的 95 个传感器交通流量。",
+    "nodes": 95,
+    "in_china": true
+  },
+  {
+    "id": "hzmetro",
+    "name": "HZMetro",
+    "signal_type": "demand_od",
+    "region": "Hangzhou, China",
+    "region_zh": "中国杭州",
+    "access_type": "unknown",
+    "url": "https://github.com/CodeZx6/BiST-IF",
+    "description_en": "Metro origin–destination demand.",
+    "description_zh": "地铁起讫站需求。",
+    "in_china": true
+  },
+  {
+    "id": "nyc-tod2018",
+    "name": "NYC-TOD2018",
+    "signal_type": "demand_od",
+    "region": "New York, US",
+    "region_zh": "美国纽约",
+    "access_type": "unknown",
+    "url": "https://doi.org/10.1016/j.eswa.2025.130095",
+    "description_en": "New York OD demand, 2018 variant.",
+    "description_zh": "纽约起讫点需求，2018 年版本。"
+  },
+  {
+    "id": "nyc-tod2019",
+    "name": "NYC-TOD2019",
+    "signal_type": "demand_od",
+    "region": "New York, US",
+    "region_zh": "美国纽约",
+    "access_type": "unknown",
+    "url": "https://doi.org/10.1016/j.eswa.2025.130095",
+    "description_en": "New York OD demand, 2019 variant.",
+    "description_zh": "纽约起讫点需求，2019 年版本。"
+  },
+  {
+    "id": "apolloscape",
+    "name": "ApolloScape",
+    "signal_type": "trajectory",
+    "region": "Beijing, China",
+    "region_zh": "中国北京",
+    "access_type": "unknown",
+    "url": "https://github.com/ApolloScapeAuto/dataset-api/tree/master/trajectory_prediction",
+    "description_en": "Camera, LiDAR and annotated trajectories under different lighting and traffic conditions.",
+    "description_zh": "不同光照与交通条件下的图像、激光雷达点云和标注轨迹。",
+    "in_china": true
+  },
+  {
+    "id": "didi-gaia",
+    "name": "DiDi Gaia Initiative",
+    "signal_type": "multi",
+    "region": "Xi’an, China",
+    "region_zh": "中国西安",
+    "access_type": "unknown",
+    "url": "https://outreach.didichuxing.com/",
+    "description_en": "Road network, road attributes and traffic state.",
+    "description_zh": "路网、道路属性和路况。",
+    "in_china": true
+  },
+  {
+    "id": "baidu",
+    "name": "Baidu Open Data",
+    "signal_type": "flow",
+    "region": "China",
+    "region_zh": "中国",
+    "access_type": "unknown",
+    "url": "https://ai.baidu.com/broad/download?dataset=traffic",
+    "description_en": "Traffic flow release.",
+    "description_zh": "交通流数据。",
+    "in_china": true
+  },
+  {
+    "id": "hzjtd",
+    "name": "HZJTD",
+    "signal_type": "multi",
+    "region": "Hangzhou, China",
+    "region_zh": "中国杭州",
+    "access_type": "unknown",
+    "url": "http://www.hzjtydzs.com/index2.html",
+    "description_en": "Speed, traffic and congestion on 202 urban roads.",
+    "description_zh": "202 条城市道路的速度、交通量与拥堵指数。",
+    "in_china": true
+  },
+  {
+    "id": "pems-sf",
+    "name": "PEMS-SF (UCI)",
+    "signal_type": "occupancy",
+    "region": "San Francisco, US",
+    "region_zh": "美国旧金山",
+    "access_type": "unknown",
+    "url": "https://archive.ics.uci.edu/dataset/204/pems+sf",
+    "description_en": "Station occupancy fractions, not the PEMS-BAY speed series.",
+    "description_zh": "各站点的占有率，与 PEMS-BAY 车速序列不同。"
+  },
+  {
+    "id": "seattle",
+    "name": "Seattle Loop Detector",
+    "signal_type": "multi",
+    "region": "Seattle, US",
+    "region_zh": "美国西雅图",
+    "access_type": "unknown",
+    "url": "https://github.com/zhiyongc/Seattle-Loop-Data",
+    "description_en": "Inductive loop speed and flow.",
+    "description_zh": "感应线圈车速与流量。"
+  },
+  {
+    "id": "qld",
+    "name": "Queensland road data",
+    "signal_type": "multi",
+    "region": "Queensland, Australia",
+    "region_zh": "澳大利亚昆士兰",
+    "access_type": "unknown",
+    "url": "https://www.data.qld.gov.au/dataset/road-location-and-traffic-data",
+    "description_en": "Road locations and traffic volumes.",
+    "description_zh": "道路位置与交通量。"
+  },
+  {
+    "id": "cityscapes",
+    "name": "Cityscapes",
+    "signal_type": "multi",
+    "region": "Europe",
+    "region_zh": "欧洲",
+    "access_type": "unknown",
+    "url": "https://www.cityscapes-dataset.com",
+    "description_en": "Urban scene understanding.",
+    "description_zh": "城市街景理解。"
+  },
+  {
+    "id": "grand-central",
+    "name": "Grand Central Station",
+    "signal_type": "trajectory",
+    "region": "New York, US",
+    "region_zh": "美国纽约",
+    "access_type": "unknown",
+    "url": "https://www.ee.cuhk.edu.hk/~xgwang/grandcentral.html",
+    "description_en": "Pedestrian movements at a railway station.",
+    "description_zh": "火车站行人轨迹。"
+  },
+  {
+    "id": "lehd",
+    "name": "LEHD",
+    "signal_type": "commute_flow",
+    "region": "US",
+    "region_zh": "美国",
+    "access_type": "unknown",
+    "url": "https://lehd.ces.census.gov/data/",
+    "description_en": "Origin–destination commute flows.",
+    "description_zh": "就业与居住地之间的通勤流。"
+  },
+  {
+    "id": "pluto",
+    "name": "PLUTO",
+    "signal_type": "poi_landuse",
+    "region": "New York, US",
+    "region_zh": "美国纽约",
+    "access_type": "unknown",
+    "url": "https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page",
+    "description_en": "Land use and tax lot attributes.",
+    "description_zh": "土地用途与地块属性。"
+  }
+]

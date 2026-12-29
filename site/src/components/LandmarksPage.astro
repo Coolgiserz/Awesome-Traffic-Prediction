@@ -8,9 +8,9 @@
  * established.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ui, pathFor, localizeVenueType, type Lang } from '../lib/i18n';
+import { ui, pathFor, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/url';
-import { landmarksByTrack, landmarkPapers, citationsRetrievedOn } from '../lib/papers';
+import { landmarksByTrack, landmarkPapers, datasetById, citationsRetrievedOn } from '../lib/papers';
 
 interface Props {
   lang: Lang;
@@ -34,7 +34,7 @@ const tierLabel: Record<string, string> = {
   route="landmarks"
 >
   <div class="wrap landmarks">
-    <h2>{t.landmarks.title}</h2>
+    <h1>{t.landmarks.title}</h1>
     <p class="section-lead">{t.landmarks.lead}</p>
     <p class="result-count">
       {landmarkPapers.length} {t.landmarks.count}
@@ -50,6 +50,7 @@ const tierLabel: Record<string, string> = {
               <li>
                 <div class="row-head">
                   <a class="lm-title" href={withBase(`${pathFor(lang, 'papers')}${p.id}/`)}>
+                    {p.shortName && !p.title.startsWith(p.shortName) && <strong>{p.shortName} · </strong>}
                     {lang === 'zh' ? (p.titleZh ?? p.title) : p.title}
                   </a>
                   <span class="meta">
@@ -64,6 +65,7 @@ const tierLabel: Record<string, string> = {
                   {lang === 'zh' ? (p.impact?.role_zh ?? p.impact?.role) : p.impact?.role}
                 </p>
                 <div class="links">
+                  {p.datasets.map(id => <a href={withBase(`${pathFor(lang, 'datasets')}#${id}`)}>{datasetById.get(id)?.name}</a>)}
                   {p.codeUrl && (
                     <a href={p.codeUrl} target="_blank" rel="noopener nofollow">{t.papers.code}</a>
                   )}
@@ -136,7 +138,7 @@ const tierLabel: Record<string, string> = {
   .meta {
     font-size: 12.5px;
     color: var(--fg-muted);
-    white-space: nowrap;
+    line-height: 1.8;
   }
   .tier {
     display: inline-block;
@@ -175,6 +177,8 @@ const tierLabel: Record<string, string> = {
     line-height: 1.55;
   }
   .links {
+    display: flex;
+    flex-wrap: wrap;
     margin-top: 6px;
     font-size: 12.5px;
   }

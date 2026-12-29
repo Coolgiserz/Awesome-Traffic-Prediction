@@ -1,64 +1,101 @@
 ---
 import DocsPage from '../components/DocsPage.astro';
-import type { Lang } from '../lib/i18n';
+import { ui, type Lang } from '../lib/i18n';
+import { datasets } from '../lib/papers';
+import { localePath } from '../lib/url';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 
-const matrix = {
-  headers: ['Dataset', 'Region', 'Signal', 'Nodes/Sensors', 'Interval', 'Horizons', 'Metrics', 'Split'],
-  rows: [
-    ['METR-LA', 'Los Angeles, US', 'Traffic speed', '207', '5 min', '15/30/60 min', 'MAE, RMSE, MAPE', 'Chronological'],
-    ['PEMS-BAY', 'Bay Area, US', 'Traffic speed', '325', '5 min', '15/30/60 min', 'MAE, RMSE, MAPE', 'Chronological'],
-    ['NYC-Bike', 'New York, US', 'Bike demand', 'Station graph', 'Varies', '30/60 min', 'MAE, RMSE, MAPE', 'Chronological'],
-    ['NYC-Taxi', 'New York, US', 'Taxi demand/OD', 'Zone or grid', 'Varies', '30/60 min', 'MAE, RMSE, MAPE', 'Chronological'],
-  ],
-};
-
 const en = {
   title: 'Benchmark & Evaluation',
-  lead: 'Reporting conventions that make cross-paper comparison honest: same metrics, same masking, same split policy.',
+  lead: 'Compare studies with matching datasets, forecast horizons, masks and split policies.',
   sections: [
     {
       heading: 'Checklist',
       rows: [
         { label: 'Task definition', note: 'Short-term flow/speed forecasting, multi-horizon (15/30/60 min).' },
-        { label: 'Datasets', note: 'METR-LA and PEMS-BAY dominate; document granularity, sampling interval, missing rate, spatial coverage.' },
+        { label: 'Datasets', note: 'Report the data release, sampling interval, missing rate and spatial coverage.' },
         { label: 'Metrics', note: 'MAE, RMSE, MAPE — report per horizon, never a single step.' },
-        { label: 'Splits', note: 'Chronological train/val/test only; random splits leak future into past.' },
+        { label: 'Splits', note: 'Document chronological boundaries. DCRNN splits ordered windows about 70/10/20. UniST uses 70/15/15 and removes sequences that cross boundaries.' },
         { label: 'Reproducibility', note: 'Seeds, hardware, training time, parameter counts.' },
         { label: 'Masking', note: 'State whether zeros/missing are excluded from loss and metrics.' },
       ],
     },
   ],
-  table: matrix,
 };
 
 const zh = {
   title: '基准与评测',
-  lead: '让跨论文对比可信的汇报约定：同样的指标、同样的掩码、同样的切分策略。',
+  lead: '跨论文比较时，请先核对数据版本、预测步长、掩码和切分策略。',
   sections: [
     {
       heading: '检查清单',
       rows: [
         { label: '任务定义', note: '短期流量/速度预测，多步长（15/30/60 分钟）。' },
-        { label: '数据集', note: '主要为 METR-LA 与 PEMS-BAY；需说明粒度、采样间隔、缺失率、空间覆盖。' },
+        { label: '数据集', note: '说明数据版本、采样间隔、缺失率和空间覆盖。' },
         { label: '指标', note: 'MAE、RMSE、MAPE —— 必须分步长汇报，不能只报单步。' },
-        { label: '切分', note: '只能用时间顺序切分；随机切分会把未来泄漏到过去。' },
+        { label: '切分', note: '记录训练、验证、测试的时间边界。DCRNN 按窗口约分为 70/10/20，UniST 按时间分为 70/15/15 并移除跨界序列。' },
         { label: '可复现', note: '随机种子、硬件、训练时长、参数量。' },
         { label: '掩码', note: '说明零值/缺失值是否从损失与指标中排除。' },
       ],
     },
   ],
-  table: {
-    headers: ['数据集', '区域', '信号', '节点/传感器', '采样间隔', '常用步长', '指标', '切分'],
-    rows: matrix.rows.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7]]),
-  },
 };
 
 const d = lang === 'zh' ? zh : en;
+const cn = lang === 'zh';
+const minute = cn ? ' 分钟' : ' min';
+const varies = cn ? '依论文而定' : 'Varies';
+const signals: Record<string, string> = {
+  speed: cn ? '速度' : 'Speed',
+  demand_zone: cn ? '单车需求' : 'Bike demand',
+  demand_od: cn ? '出租车需求 / OD' : 'Taxi demand / OD',
+};
+const units: Record<string, string> = {
+  station: cn ? '站点或网格' : 'Stations or grid',
+  zone: cn ? '分区或网格' : 'Zones or grid',
+};
+const headers = cn
+  ? ['数据集', '区域', '预测信号', '空间单元', '时间粒度', '示例步长', '指标', '切分']
+  : ['Dataset', 'Region', 'Signal', 'Spatial unit', 'Interval', 'Example horizons', 'Metrics', 'Split'];
 ---
 
-<DocsPage lang={lang} route="benchmark" title={d.title} lead={d.lead} sections={d.sections} table={d.table} />
+<DocsPage lang={lang} route="benchmark" title={d.title} lead={d.lead} sections={d.sections}>
+  <h2>{ui[lang].benchmark.matrix}</h2>
+  <p class="section-lead">
+    {cn ? '点击数据集名称查看来源和相关论文。使用说明列出版本、时间边界和缺失值处理。'
+        : 'Select a dataset for sources and papers. The guides cover versions, split boundaries and missing values.'}
+  </p>
+  <div class="scroll-x">
+    <table class="data">
+      <thead><tr>{headers.map(h => <th scope="col">{h}</th>)}</tr></thead>
+      <tbody>
+        {datasets.filter(item => item.local_doc).map(item => (
+          <tr id={item.id}>
+            <th scope="row">
+              <a href={localePath(lang, `/datasets/#${item.id}`)}>{item.name}</a><br />
+              <a href={`https://github.com/Coolgiserz/Awesome-Traffic-Prediction/blob/main/${item.local_doc}`}>
+                {cn ? '使用说明' : 'Guide'}
+              </a>
+            </th>
+            <td>{cn ? item.region_zh : item.region}</td>
+            <td>{signals[item.signal_type]}</td>
+            <td>{item.nodes ?? units[item.spatial_unit ?? '']}</td>
+            <td>{item.interval_minutes ? item.interval_minutes + minute : varies}</td>
+            <td>{item.common_horizons_minutes?.join('/')}{minute}</td>
+            <td>{item.metrics?.join(', ')}</td>
+            <td>{item.split_policy === 'chronological' ? (cn ? '按时间顺序' : 'Chronological') : varies}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</DocsPage>
+
+<style>
+  table.data { min-width: 825px; }
+  tr:target, tr:target th { background: var(--accent-soft); }
+</style>

@@ -1,63 +1,5 @@
 [
   {
-    "id": "deep-learning-for-spatio-temporal-data-mining-a-2020",
-    "year": 2020,
-    "order": 1,
-    "section": "reviews",
-    "title": "Deep Learning for Spatio-Temporal Data Mining: A Survey",
-    "title_zh": null,
-    "venue": "KDD",
-    "venue_id": "kdd",
-    "venue_type": "conference",
-    "paper_url": "https://ieeexplore.ieee.org/abstract/document/9204396/",
-    "alt_urls": {},
-    "code_url": null,
-    "code_links": [],
-    "data_url": null,
-    "project_url": null,
-    "doi": null,
-    "arxiv_id": null,
-    "openalex_id": null,
-    "short_name": null,
-    "authors": [],
-    "affiliations": [],
-    "task_en": "Survey",
-    "task_zh": null,
-    "method_tags": [
-      "Survey"
-    ],
-    "note_en": null,
-    "note_zh": null,
-    "datasets": [],
-    "layers": [
-      "survey"
-    ],
-    "direction_tags": [],
-    "featured": false,
-    "in_digest": false,
-    "status": "active",
-    "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
-    },
-    "provenance": {
-      "source": "readme_migration",
-      "readme_line": 65,
-      "legacy_id": null,
-      "migrated_at": "2026-11-24"
-    },
-    "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "impact": {
-      "tier": "standard",
-      "role": null,
-      "role_zh": null,
-      "track": null
-    }
-  },
-  {
     "id": "urban-flow-prediction-from-spatiotemporal-data-u-2020",
     "year": 2020,
     "order": 2,
@@ -79,7 +21,7 @@
     "short_name": null,
     "authors": [],
     "affiliations": [],
-    "task_en": "Traffic flow prediction",
+    "task_en": "Survey",
     "task_zh": null,
     "method_tags": [
       "Survey"
@@ -621,25 +563,36 @@
     "code_links": [
       {
         "label": "code",
-        "url": "https://github.com/Davidham3/STSGCN"
+        "url": "https://github.com/Davidham3/STSGCN",
+        "kind": "official"
       }
     ],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1609/aaai.v34i01.5438",
     "arxiv_id": null,
     "openalex_id": null,
-    "short_name": null,
-    "authors": [],
+    "short_name": "STSGCN",
+    "authors": [
+      "Chao Song",
+      "Youfang Lin",
+      "Shengnan Guo",
+      "Huaiyu Wan"
+    ],
     "affiliations": [],
-    "task_en": "Traffic forecasting",
-    "task_zh": null,
+    "task_en": "Traffic flow prediction",
+    "task_zh": "交通流量预测",
     "method_tags": [
       "Graph Convolution"
     ],
     "note_en": null,
     "note_zh": null,
-    "datasets": [],
+    "datasets": [
+      "pems03",
+      "pems04",
+      "pems07",
+      "pems08"
+    ],
     "layers": [
       "sota_core"
     ],
@@ -648,10 +601,10 @@
     "in_digest": false,
     "status": "active",
     "verification": {
-      "checked_at": null,
+      "checked_at": "2026-12-29",
       "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
+      "metadata_source": "manual",
+      "confidence": "high"
     },
     "provenance": {
       "source": "readme_migration",
@@ -660,11 +613,11 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "notable",
       "role": "STSGCN: synchronous modelling of spatial and temporal correlations in one module.",
-      "role_zh": null,
+      "role_zh": "在同一模块中建模相邻时间步的空间与时间相关性。",
       "track": "graph_basics"
     }
   },
@@ -1042,26 +995,36 @@
     "code_links": [
       {
         "label": "code",
-        "url": "https://github.com/LeiBAI/AGCRN"
+        "url": "https://github.com/LeiBAI/AGCRN",
+        "kind": "official"
       }
     ],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.48550/arxiv.2007.02842",
     "arxiv_id": "2007.02842",
-    "openalex_id": null,
-    "short_name": null,
-    "authors": [],
+    "openalex_id": "W3038981236",
+    "short_name": "AGCRN",
+    "authors": [
+      "Lei Bai",
+      "Lina Yao",
+      "Can Li",
+      "Xianzhi Wang",
+      "Can Wang"
+    ],
     "affiliations": [],
-    "task_en": "Traffic forecasting",
-    "task_zh": null,
+    "task_en": "Traffic flow prediction",
+    "task_zh": "交通流量预测",
     "method_tags": [
       "Graph Convolution",
       "Adaptive Graph"
     ],
     "note_en": null,
     "note_zh": null,
-    "datasets": [],
+    "datasets": [
+      "pems04",
+      "pems08"
+    ],
     "layers": [
       "sota_core"
     ],
@@ -1072,10 +1035,11 @@
     "in_digest": false,
     "status": "active",
     "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
+      "checked_at": "2026-12-29",
+      "link_ok": true,
+      "metadata_source": "manual",
+      "confidence": "high",
+      "link_checked_at": "2026-12-29"
     },
     "provenance": {
       "source": "readme_migration",
@@ -1084,11 +1048,11 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "landmark",
-      "role": "AGCRN: node-adaptive parameters, so parameters no longer scale with graph size.",
-      "role_zh": "AGCRN：节点自适应参数化，参数量不再随图规模增长。",
+      "role": "Uses node embeddings to learn both graph structure and node-specific parameters.",
+      "role_zh": "通过节点嵌入同时学习图结构与各节点的模型参数。",
       "track": "adaptive_graph"
     }
   },
@@ -1108,25 +1072,34 @@
     "code_links": [
       {
         "label": "code",
-        "url": "https://github.com/zhengchuanpan/GMAN"
+        "url": "https://github.com/zhengchuanpan/GMAN",
+        "kind": "official"
       }
     ],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1609/aaai.v34i01.5477",
     "arxiv_id": "1911.08415",
-    "openalex_id": null,
+    "openalex_id": "W2997848713",
     "short_name": "GMAN",
-    "authors": [],
+    "authors": [
+      "Chuanpan Zheng",
+      "Xiaoliang Fan",
+      "Cheng Wang",
+      "Jianzhong Qi"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
-    "task_zh": null,
+    "task_zh": "交通预测",
     "method_tags": [
       "Transformer"
     ],
     "note_en": null,
     "note_zh": null,
-    "datasets": [],
+    "datasets": [
+      "xiamen",
+      "pems-bay"
+    ],
     "layers": [
       "sota_core"
     ],
@@ -1135,10 +1108,11 @@
     "in_digest": false,
     "status": "active",
     "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
+      "checked_at": "2026-12-29",
+      "link_ok": true,
+      "metadata_source": "manual",
+      "confidence": "high",
+      "link_checked_at": "2026-12-29"
     },
     "provenance": {
       "source": "readme_migration",
@@ -1147,11 +1121,11 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "landmark",
-      "role": "GMAN: multi-attention over a transformed spatio-temporal graph; established the attention line.",
-      "role_zh": "GMAN：在时空图上做多头注意力，开启了 attention 路线。",
+      "role": "Connects past observations to future steps with transform attention to limit error propagation.",
+      "role_zh": "用转换注意力直接连接历史观测与未来时间步，减少多步预测的误差累积。",
       "track": "transformer"
     }
   },
@@ -1743,69 +1717,6 @@
       "role": null,
       "role_zh": null,
       "track": null
-    }
-  },
-  {
-    "id": "spatial-temporal-fusion-graph-neural-networks-fo-2020",
-    "year": 2020,
-    "order": 30,
-    "section": "deep_learning",
-    "title": "Spatial-Temporal Fusion Graph Neural Networks for Traffic Flow Forecasting",
-    "title_zh": null,
-    "venue": "arXiv",
-    "venue_id": "arxiv",
-    "venue_type": "preprint",
-    "paper_url": "https://arxiv.org/abs/2012.09641",
-    "alt_urls": {},
-    "code_url": "https://github.com/MengzhangLI/STFGNN",
-    "code_links": [
-      {
-        "label": "code",
-        "url": "https://github.com/MengzhangLI/STFGNN"
-      }
-    ],
-    "data_url": null,
-    "project_url": null,
-    "doi": null,
-    "arxiv_id": "2012.09641",
-    "openalex_id": null,
-    "short_name": null,
-    "authors": [],
-    "affiliations": [],
-    "task_en": "Traffic flow prediction",
-    "task_zh": null,
-    "method_tags": [
-      "STGNN"
-    ],
-    "note_en": null,
-    "note_zh": null,
-    "datasets": [],
-    "layers": [
-      "sota_core"
-    ],
-    "direction_tags": [],
-    "featured": false,
-    "in_digest": false,
-    "status": "active",
-    "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
-    },
-    "provenance": {
-      "source": "readme_migration",
-      "readme_line": 156,
-      "legacy_id": null,
-      "migrated_at": "2026-11-24"
-    },
-    "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "impact": {
-      "tier": "notable",
-      "role": "STFGNN: fuses multiple spatio-temporal similarity graphs inside one layer.",
-      "role_zh": null,
-      "track": "graph_basics"
     }
   },
   {

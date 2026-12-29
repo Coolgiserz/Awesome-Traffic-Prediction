@@ -1,35 +1,15 @@
 #!/usr/bin/env python3
 """Render README auto-blocks from the structured data source.
 
-Why this exists
----------------
-The README used to be the source of truth and the JSON was derived from it. That
-direction has flipped: `data/papers/*.json` now carries everything the collection
-knows (2023-2026 alone went from 21 README entries to 73 structured records), so a
-README that is not rendered from it silently goes stale.
-
-This script renders two blocks in both READMEs:
-
-  <!-- START AUTO RECENT PAPERS --> ... <!-- END AUTO RECENT PAPERS -->
-  <!-- START AUTO CURATED DIGEST TABLE --> ... <!-- END AUTO CURATED DIGEST TABLE -->
-
-Selection rules
----------------
-Recent block  : the latest N years present in the data, chronological inside a
-                year, capped so the README does not turn into a data dump.
-Digest table  : landmark papers first (they are what a reader should see), then
-                the most significant recent work, one row per paper.
-
-Reading order is decided by `impact.tier`, not by recency alone. A 2026 PLoS ONE
-article does not outrank DCRNN.
+The annual list includes every section. The digest highlights established
+work. Recent recommendations and topic links are separate reading aids.
 
 Usage
 -----
     python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0
     python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check
 
-The default limited view (latest 3 years, up to 12 entries per year) is a
-preview, not the CI configuration. Use the full-view options above for commits.
+Default to the full catalog. Pass positive limits only for a temporary preview.
 """
 
 from __future__ import annotations
@@ -38,6 +18,8 @@ import argparse
 import json
 from pathlib import Path
 from typing import Any
+
+from render_resources import render_resources
 
 RECENT_START = "<!-- START AUTO RECENT PAPERS -->"
 RECENT_END = "<!-- END AUTO RECENT PAPERS -->"
@@ -57,14 +39,13 @@ def load_papers(data_dir: Path) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     for path in sorted(data_dir.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(data, list):
-            records.extend(r for r in data if isinstance(r, dict))
+        if not isinstance(data, list) or not data or not all(isinstance(r, dict) for r in data):
+            raise ValueError(f"Expected a nonempty list of paper records in {path}")
+        records.extend(data)
     return records
 
 
 def load_venues(path: Path) -> dict[str, dict[str, Any]]:
-    if not path.exists():
-        return {}
     data = json.loads(path.read_text(encoding="utf-8"))
     return {v["id"]: v for v in data if isinstance(v, dict) and v.get("id")}
 
@@ -180,7 +161,7 @@ def render_recent_block(
 def digest_selection(
     papers: list[dict[str, Any]], venues: dict[str, dict[str, Any]], limit: int
 ) -> list[dict[str, Any]]:
-    """Landmarks first, then recent significant work, one row each."""
+    """Landmarks first, then other notable work, one row each."""
     # Landmarks read chronologically: the table tells the story of the field.
     landmarks = sorted(
         [p for p in papers if (p.get("impact") or {}).get("tier") == "landmark"],
@@ -210,7 +191,9 @@ def render_digest_rows(
         task = task or p.get("task_en") or ""
         tags = ", ".join(p.get("method_tags") or []) or "—"
         code_url = p.get("code_url")
-        code_cell = f"[code]({code_url})" if code_url else "N/A"
+        kind = next((c.get("kind") for c in p.get("code_links", []) if c["url"] == code_url), None)
+        label = ("复现" if lang == "zh" else "reimplementation") if kind == "reimplementation" else ("代码" if lang == "zh" else "code")
+        code_cell = f"[{label}]({code_url})" if code_url else "—"
         # impact.role is the curator's "why it matters"; note_* is the older,
         # sparser field. Prefer the former and fall back to the latter.
         impact = p.get("impact") or {}
@@ -239,17 +222,51 @@ def render_digest_table(
 def replace_block(text: str, start_marker: str, end_marker: str, new_block: str) -> str:
     start = text.find(start_marker)
     end = text.find(end_marker)
-    if start < 0 or end < 0 or start > end:
+    if text.count(start_marker) != 1 or text.count(end_marker) != 1 or start > end:
         raise ValueError(f"Markers not found or invalid order: {start_marker} ... {end_marker}")
     prefix = text[: start + len(start_marker)]
     suffix = text[end:]
-    return f"{prefix}\n{new_block}{suffix}"
+    return f"{prefix}\n\n{new_block}\n{suffix}"
 
 
-def apply_to_readme(path: Path, recent_block: str, digest_rows: str, check: bool) -> bool:
+def reading_aids(papers: list[dict], lang: str) -> dict[str, str]:
+    """Select at most three annotated examples per year, newest two years first."""
+    zh = lang == "zh"
+    lines = []
+    for year in reversed(pick_recent_years(papers, 2)):
+        items = [p for p in papers if p["year"] == year and p.get("note_en") and p.get("note_zh")]
+        items.sort(key=lambda p: (not p.get("code_url"), p["title"].casefold()))
+        for p in items[:3]:
+            lines.append(f"- **{year}** · [{display_name(p)}]({p['paper_url']}) — {p[f'note_{lang}']}")
+        if not items:
+            lines.append(f"- [{year}](#{year})")
+    sections = [
+        ("reviews", "综述" if zh else "Surveys",
+         "先比较任务定义、数据集和评测方法。" if zh else "Compare task definitions, datasets and evaluation protocols."),
+        ("statistic", "统计方法" if zh else "Statistical methods",
+         "关注不确定性建模与多源数据融合。" if zh else "Explore uncertainty and combining multiple data sources."),
+        ("time_series", "时间序列预测" if zh else "Time series forecasting",
+         "对照长序列预测与多变量基线。" if zh else "Compare long-sequence and multivariate baselines."),
+        ("temporal_network_embedding", "时序网络嵌入" if zh else "Temporal network embedding",
+         "了解如何表示随时间变化的图结构。" if zh else "Study representations of networks that change over time."),
+    ]
+    topics = []
+    for section, label, guide in sections:
+        works = sorted((p for p in papers if p.get("section") == section), key=lambda p: -p["year"])
+        if works:
+            topics.append(f"- **{label}** — {guide}")
+            topics.extend(f"  - [{p['title']}]({p['paper_url']}) ({p['year']})" for p in works)
+    return {"HIGHLIGHTS": "\n".join(lines) + "\n", "TOPICS": "\n".join(topics) + "\n"}
+
+
+def apply_to_readme(path: Path, recent_block: str, digest_rows: str, check: bool,
+                    blocks: dict[str, str]) -> bool:
     original = path.read_text(encoding="utf-8")
     rendered = replace_block(original, RECENT_START, RECENT_END, recent_block)
     rendered = replace_block(rendered, DIGEST_TABLE_START, DIGEST_TABLE_END, digest_rows)
+
+    for name, content in blocks.items():
+        rendered = replace_block(rendered, f"<!-- START AUTO {name} -->", f"<!-- END AUTO {name} -->", content)
 
     changed = rendered != original
     if check:
@@ -268,13 +285,13 @@ def main() -> int:
     ap.add_argument(
         "--recent-window-years",
         type=int,
-        default=3,
+        default=0,
         help="How many of the latest years get a section. Use <=0 for all years.",
     )
     ap.add_argument(
         "--per-year",
         type=int,
-        default=12,
+        default=0,
         help="Maximum entries per year section, significance-ordered.",
     )
     ap.add_argument("--digest-limit", type=int, default=20, help="Rows in the curated digest table.")
@@ -292,8 +309,11 @@ def main() -> int:
     digest_en = render_digest_table(selection, "en", venues)
     digest_zh = render_digest_table(selection, "zh", venues)
 
-    changed_en = apply_to_readme(Path(args.readme_en), recent_block, digest_en, args.check)
-    changed_zh = apply_to_readme(Path(args.readme_zh), recent_block, digest_zh, args.check)
+    def blocks(lang: str) -> dict[str, str]:
+        return {**reading_aids(papers, lang), **render_resources(Path(args.venues).parent, lang)}
+
+    changed_en = apply_to_readme(Path(args.readme_en), recent_block, digest_en, args.check, blocks("en"))
+    changed_zh = apply_to_readme(Path(args.readme_zh), recent_block, digest_zh, args.check, blocks("zh"))
 
     if args.check and (changed_en or changed_zh):
         print("[FAIL] README files are not in sync with structured data.")
@@ -303,7 +323,7 @@ def main() -> int:
             print(f"- Outdated: {args.readme_zh}")
         return 1
 
-    print("[OK] Curated recent paper sections rendered.")
+    print("[OK] Bilingual catalog and resource sections are in sync.")
     print(f"- records: {len(papers)}")
     print(f"- recent years: {pick_recent_years(papers, args.recent_window_years)}")
     print(f"- digest rows: {len(selection)}")

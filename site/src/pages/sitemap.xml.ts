@@ -10,7 +10,7 @@
  * Google indexes the pair as one bilingual document instead of two duplicates.
  */
 import type { APIRoute } from 'astro';
-import { routes, languages } from '../lib/i18n';
+import { routes } from '../lib/i18n';
 import { withBase } from '../lib/url';
 import { papers } from '../lib/papers';
 
@@ -29,10 +29,7 @@ export const GET: APIRoute = ({ site }) => {
     entries.push({ loc: en, alt: { en, zh }, priority: route === '/' ? '1.0' : '0.7' });
     entries.push({ loc: zh, alt: { en, zh }, priority: route === '/' ? '1.0' : '0.7' });
   }
-  entries.push({ loc: abs(withBase('/search/')), priority: '0.5' });
 
-  // Detail pages: 104 papers x 2 locales. Priority is higher than section pages
-  // because a paper page is the citable unit and the entry point from search.
   for (const p of papers) {
     const en = abs(withBase(`/papers/${p.id}/`));
     const zh = abs(withBase(`/zh/papers/${p.id}/`));

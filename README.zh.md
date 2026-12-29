@@ -2,46 +2,34 @@
 
 英文版：[README.md](./README.md)
 
-![](https://img.shields.io/badge/dataset-v0.3-green)![](https://img.shields.io/badge/paper-v1.1-orange)
+![Datasets](https://img.shields.io/badge/dataset-v0.4-green) ![Papers](https://img.shields.io/badge/paper-v1.2-orange)
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 
 本仓库汇总交通流预测相关资源，包括论文、数据集、教程、工具库与相关仓库等。
 
-## 重点可视化
+[打开中文站点](https://coolgiserz.github.io/Awesome-Traffic-Prediction/zh/) · [全站搜索](https://coolgiserz.github.io/Awesome-Traffic-Prediction/zh/search/) · [论文库](https://coolgiserz.github.io/Awesome-Traffic-Prediction/zh/papers/) · [研究脉络](research-lineage.zh.md)
 
-最新月度论文标题词云：
+## 快速入门
 
-![月度论文词云](updates/wordcloud/monthly-paper-wordcloud-latest.png)
-
-最新 Top-K 术语频次图：
-
-![月度Top术语](updates/wordcloud/monthly-paper-wordcloud-topk-latest.png)
-
-按年份热点对比图：
-
-![年度热点趋势](updates/hotspots/yearly-hotspots-trend.png)
-
-按年份主题线图：
-
-![年度主题趋势](updates/hotspots/yearly-theme-trends.png)
+- **初次了解交通预测**　从[奠基论文](https://coolgiserz.github.io/Awesome-Traffic-Prediction/zh/landmarks/)读起，梳理网格建模、图学习和预训练的发展。
+- **查找模型**　进入[论文库](https://coolgiserz.github.io/Awesome-Traffic-Prediction/zh/papers/)，按缩写、作者、方法或数据集检索。
+- **选择数据集**　对照[数据来源](#0x02-数据源)和[基准矩阵](#基准矩阵)，按空间单元、时间粒度与预测信号选择版本。
+- **复现实验**　先查阅 [METR-LA](datasets/METR.md) 或 [PEMS-BAY](datasets/PEMS.md)，核对[评测协议](#0x07-基准与评测)，再运行 [DCRNN](https://github.com/liyaguang/DCRNN)。
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [0x00 论文](#0x00-论文)
-  - [综述](#综述)
-  - [基于深度学习的交通预测方法](#基于深度学习的交通预测方法)
-  - [重点整理（近年）](#重点整理近年)
-  - [基于统计的交通预测方法](#基于统计的交通预测方法)
-  - [时间序列预测](#时间序列预测)
-  - [时序网络嵌入](#时序网络嵌入)
+  - [综述与相关方法](#综述与相关方法)
+  - [经典与代表作](#经典与代表作)
+  - [近期进展](#近期进展)
+  - [全部论文（按年）](#全部论文按年)
 - [0x01 教程](#0x01-教程)
   - [教材](#教材)
   - [博客](#博客)
 - [0x02 数据源](#0x02-数据源)
   - [数据集](#数据集)
-  - [轨迹](#轨迹)
   - [ETA](#eta)
   - [网站](#网站)
 - [0x03 工具库](#0x03-工具库)
@@ -52,25 +40,81 @@
 - [0x06 相关仓库](#0x06-相关仓库)
 - [0x07 基准与评测](#0x07-基准与评测)
   - [基准矩阵](#基准矩阵)
-  - [自动趋势可视化](#自动趋势可视化)
+- [0x08 研究趋势](#0x08-研究趋势)
 - [贡献](#贡献)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## 0x00 论文
 
-### 综述
+### 综述与相关方法
 
-1. [TITS 2015] Traffic Flow Prediction With Big Data: A Deep Learning Approach [[paper]](https://bookdown.org/amanas/traficomadrid/docs/Traffic%20flow%20prediction%20with%20big%20data%20-%20A%20deep%20learning%20approach.pdf)
-2. [KDD 2020] Deep Learning for Spatio-Temporal Data Mining: A Survey [[paper]](https://ieeexplore.ieee.org/abstract/document/9204396/)
-3. [Information Fusion 2020] Urban flow prediction from spatiotemporal data using machine learning: A survey [[paper]](https://www.sciencedirect.com/science/article/pii/S1566253519303094)
-4. [Arxiv 2020] Deep Learning on Traffic Prediction: Methods, Analysis and Future Directions [[paper]](https://arxiv.org/abs/2004.08555)
-5. [Arxiv 2021] Graph Neural Network for Traffic Forecasting:  A Survey [[paper]](https://arxiv.org/abs/2101.11174)
-6. [Applied Intelligence 2022] Spatial-temporal graph neural network for traffic forecasting: An overview and open research issues [[paper]](https://link.springer.com/content/pdf/10.1007/s10489-021-02587-w.pdf)
+<!-- START AUTO TOPICS -->
 
-### 基于深度学习的交通预测方法
+- **综述** — 先比较任务定义、数据集和评测方法。
+  - [Spatial-temporal graph neural network for traffic forecasting: An overview and open research issues](https://doi.org/10.1007/s10489-021-02587-w) (2022)
+  - [Deep Learning for Spatio-Temporal Data Mining: A Survey](https://doi.org/10.1109/TKDE.2020.3025580) (2022)
+  - [Graph Neural Network for Traffic Forecasting: A Survey](https://arxiv.org/abs/2101.11174) (2021)
+  - [Urban flow prediction from spatiotemporal data using machine learning: A survey](https://www.sciencedirect.com/science/article/pii/S1566253519303094) (2020)
+  - [Deep Learning on Traffic Prediction: Methods, Analysis and Future Directions](https://arxiv.org/abs/2004.08555) (2020)
+- **统计方法** — 关注不确定性建模与多源数据融合。
+  - [A generalized Bayesian traffic model](https://doi.org/10.1016/j.trc.2019.09.011) (2019)
+  - [Probabilistic Data Fusion for Short-Term Traffic Prediction With Semiparametric Density Ratio Model](https://doi.org/10.1109/tits.2018.2866285) (2018)
+- **时间序列预测** — 对照长序列预测与多变量基线。
+  - [Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting](https://arxiv.org/pdf/2012.07436.pdf) (2020)
+  - [Context-aware Forecasting for Multivariate Stationary Time-series](https://openreview.net/pdf?id=B1xHUiC5tm) (2019)
+- **时序网络嵌入** — 了解如何表示随时间变化的图结构。
+  - [Discrete-time Temporal Network Embedding via Implicit Hierarchical Learning in Hyperbolic Space](https://doi.org/10.1145/3447548.3467422) (2021)
+
+<!-- END AUTO TOPICS -->
+
+### 经典与代表作
+
+优先选取开辟研究方向或建立可复用基线的论文。先按年份列出奠基论文，再列出其他代表模型。入选依据是方法贡献和基准价值，引用量仅供参考。
+
+<!-- START AUTO CURATED DIGEST TABLE -->
+
+| 年份 | 论文 | 任务 | 方法标签 | 代码 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| 2017 | [ST-ResNet](https://arxiv.org/pdf/1610.00081.pdf) | 城市流量预测 | Temporal Convolution | [复现](https://github.com/topazape/ST-ResNet) | AAAI · 用三个残差分支分别学习邻近、周期和趋势信息，预测网格流入量与流出量。 |
+| 2018 | [DCRNN](https://arxiv.org/abs/1707.01926) | 交通速度预测 | Diffusion, Graph Convolution, RNN / LSTM, STGNN | [代码](https://github.com/liyaguang/DCRNN) | ICLR · 在有向路网上进行双向扩散，结合循环编码器和解码器预测多步交通速度。 |
+| 2018 | [STGCN](https://doi.org/10.24963/ijcai.2018/505) | 交通速度预测 | Graph Convolution, STGNN | [代码](https://github.com/VeritasYin/STGCN_IJCAI-18) | IJCAI · 交替使用时间卷积与图卷积，无需循环层即可预测路段速度。 |
+| 2019 | [ASTGCN](https://doi.org/10.1609/aaai.v33i01.3301922) | 交通流量预测 | Graph Convolution, Graph Attention, STGNN | [代码](https://github.com/guoshnBJTU/ASTGCN-2019-pytorch) | AAAI · 结合空间注意力、时间注意力和图卷积，刻画交通流随时间变化的相关性。 |
+| 2019 | [Graph WaveNet](https://doi.org/10.24963/ijcai.2019/264) | 交通速度预测 | Graph Convolution, Temporal Convolution, Adaptive Graph, STGNN | [代码](https://github.com/nnzhan/Graph-WaveNet) | IJCAI · 学习自适应邻接矩阵，用膨胀因果卷积处理较长的历史序列。 |
+| 2019 | [ST-MetaNet](https://doi.org/10.1145/3292500.3330884) | 交通预测 | Meta-Learning, STGNN, Adaptive Graph | [代码](https://github.com/panzheyi/ST-MetaNet) | KDD · 利用地理属性生成因地点而异的模型参数，刻画交通模式的空间差异。 |
+| 2020 | [AGCRN](https://arxiv.org/abs/2007.02842) | 交通流量预测 | Graph Convolution, Adaptive Graph | [代码](https://github.com/LeiBAI/AGCRN) | NeurIPS · 通过节点嵌入同时学习图结构与各节点的模型参数。 |
+| 2020 | [GMAN](https://arxiv.org/abs/1911.08415) | 交通预测 | Transformer | [代码](https://github.com/zhengchuanpan/GMAN) | AAAI · 用转换注意力直接连接历史观测与未来时间步，减少多步预测的误差累积。 |
+| 2022 | [STEP](https://arxiv.org/pdf/2206.09113.pdf) | 交通预测 | Self-Supervised, Transformer, STGNN | [代码](https://github.com/GestaltCogTeam/STEP) | KDD · 先用掩码任务预训练时序编码器，再为预测图网络提供长期上下文。 |
+| 2023 | [STAEformer](https://doi.org/10.1145/3583780.3615160) | 交通预测 | Transformer | [代码](https://github.com/XDZhelheim/STAEformer) | CIKM · 通过速度与流量基准评估时空自适应嵌入对标准 Transformer 的影响。 |
+| 2024 | [UniST](https://arxiv.org/abs/2402.11838) | 城市时空预测 | Foundation Model | [代码](https://github.com/tsinghua-fib-lab/UniST) | KDD · 通过提示将城市时空模型迁移到数据有限的新城市与新任务。 |
+| 2021 | [STFGNN](https://arxiv.org/abs/2012.09641) | 交通流量预测 | STGNN | [代码](https://github.com/MengzhangLI/STFGNN) | AAAI · 在同一层融合多种时空相似性图。 |
+| 2020 | [STSGCN](https://ojs.aaai.org/index.php/AAAI/article/view/5438) | 交通流量预测 | Graph Convolution | [代码](https://github.com/Davidham3/STSGCN) | AAAI · 在同一模块中建模相邻时间步的空间与时间相关性。 |
+| 2015 | [ConvLSTM](https://doi.org/10.48550/arxiv.1506.04214) | 临近预报 | RNN / LSTM | — | NeurIPS · 提出 ConvLSTM 单元，用卷积保留网格序列中的空间结构，后续用于城市时空预测。 |
+| 2015 | [Traffic Flow Prediction With Big Data](https://doi.org/10.1109/tits.2014.2345663) | 交通流量预测 | Autoencoder | — | TITS · 用堆叠自编码器学习交通流特征，并与传统预测方法比较。 |
+
+<!-- END AUTO CURATED DIGEST TABLE -->
+
+### 近期进展
+
+选自库中最近两个年份，每年最多列出三篇有双语解读的论文，优先展示提供代码的工作。
+
+<!-- START AUTO HIGHLIGHTS -->
+
+- **2026** · [6G-conditioned STGNN](https://doi.org/10.1038/s41598-025-32795-0) — 融合网络条件信息的时空建模
+- **2026** · [Attention-Weighted VMD-LSSVM](https://doi.org/10.1049/itr2.70144) — 带注意力加权的传统混合模型
+- **2026** · [AD-STGCN](https://doi.org/10.1016/j.neunet.2025.108529) — 自适应动态图时空卷积
+- **2025** · [Contrastive Pre-training](https://arxiv.org/abs/2503.14980) — 强调跨道路泛化能力
+- **2025** · [BiST-IF](https://doi.org/10.1016/j.eswa.2024.125679) — 处理 OD 数据延迟
+- **2025** · [MR-UPF](https://doi.org/10.1016/j.neunet.2024.106900) — 多尺度区域辅助任务
+
+<!-- END AUTO HIGHLIGHTS -->
+
+### 全部论文（按年）
+
+全年份目录包含综述、统计方法和相关研究。期刊论文优先采用正式卷期年份。
 
 <!-- START AUTO RECENT PAPERS -->
+
 #### 2015
 
 1. [NeurIPS 2015] Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting [[paper]](https://doi.org/10.48550/arxiv.1506.04214)
@@ -78,18 +122,18 @@
 
 #### 2016
 
-1. [SIGSPATIAL 2016] DNN-Based Prediction Model for Spatio-Temporal Data [[paper]](https://doi.org/10.1145/2996913.2997016) [[code]](https://arxiv.org/pdf/1610.00081.pdf)
+1. [SIGSPATIAL 2016] DNN-Based Prediction Model for Spatio-Temporal Data [[paper]](https://doi.org/10.1145/2996913.2997016)
 
 #### 2017
 
-1. [AAAI 2017] Deep Spatio-Temporal Residual Networks for Citywide Crowd Flows Prediction [[paper]](https://arxiv.org/pdf/1610.00081.pdf)
+1. [AAAI 2017] Deep Spatio-Temporal Residual Networks for Citywide Crowd Flows Prediction [[paper]](https://arxiv.org/pdf/1610.00081.pdf) [[code-not-official]](https://github.com/topazape/ST-ResNet)
 2. [ISPRS IJGI 2017] Road2Vec: Measuring Traffic Interactions in Urban Road System from Massive Travel Routes [[paper]](https://doi.org/10.3390/ijgi6110321)
 3. [arXiv 2017] DeepTransport: Learning Spatial-Temporal Dependency for Traffic Condition Forecasting [[paper]](https://arxiv.org/pdf/1709.09585.pdf)
 
 #### 2018
 
 1. [ICLR 2018] Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting [[paper]](https://arxiv.org/abs/1707.01926) [[code-official-tf]](https://github.com/liyaguang/DCRNN) [[code-pytorch]](https://github.com/xlwang233/pytorch-DCRNN) [[data]](https://drive.google.com/drive/folders/10FOTa6HXPqX8Pf5WRoRwcFnW9BrNZEIX?usp=drive_open)
-2. [IJCAI 2018] Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting [[paper]](https://doi.org/10.24963/ijcai.2018/505) [[code]](https://github.com/VeritasYin/STSGCN)
+2. [IJCAI 2018] Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting [[paper]](https://doi.org/10.24963/ijcai.2018/505) [[code]](https://github.com/VeritasYin/STGCN_IJCAI-18)
 3. [AAAI 2018] Deep Multi-View Spatial-Temporal Network for Taxi Demand Prediction [[paper]](https://doi.org/10.1609/aaai.v32i1.11836) [[code]](https://github.com/huaxiuyao/DMVST-Net) [[data]](https://outreach.didichuxing.com/appEn-vue/Personal)
 4. [IJCAI 2018] GeoMAN: Multi-level Attention Networks for Geo-sensory Time Series Prediction [[paper]](https://doi.org/10.24963/ijcai.2018/476)
 5. [KDD 2018] Hetero-ConvLSTM: A Deep Learning Approach to Traffic Accident Prediction on Heterogeneous Spatio-Temporal Data [[paper]](https://doi.org/10.1145/3219819.3219922)
@@ -101,14 +145,14 @@
 
 #### 2019
 
-1. [AAAI 2019] Attention Based Spatial-Temporal Graph Convolutional Networks for Traffic Flow Forecasting [[paper]](https://doi.org/10.1609/aaai.v33i01.3301922) [[code-pytorch]](https://github.com/guoshnBJTU/ASTGCN-r-pytorch)
+1. [AAAI 2019] Attention Based Spatial-Temporal Graph Convolutional Networks for Traffic Flow Forecasting [[paper]](https://doi.org/10.1609/aaai.v33i01.3301922) [[code]](https://github.com/guoshnBJTU/ASTGCN-2019-pytorch)
 2. [IJCAI 2019] Graph WaveNet for Deep Spatial-Temporal Graph Modeling [[paper]](https://doi.org/10.24963/ijcai.2019/264) [[code]](https://github.com/nnzhan/Graph-WaveNet)
 3. [KDD 2019] Urban Traffic Prediction from Spatio-Temporal Data Using Deep Meta Learning [[paper]](https://doi.org/10.1145/3292500.3330884) [[code]](https://github.com/panzheyi/ST-MetaNet)
 4. [TR-C 2019] A generalized Bayesian traffic model [[paper]](https://doi.org/10.1016/j.trc.2019.09.011)
 5. [ICLR 2019] Context-aware Forecasting for Multivariate Stationary Time-series [[paper]](https://openreview.net/pdf?id=B1xHUiC5tm)
 6. [TITS 2019] Contextualized Spatial–Temporal Network for Taxi Origin-Destination Demand Prediction [[paper]](https://doi.org/10.1109/tits.2019.2915525) [[code]](https://github.com/liulingbo918/CSTN)
 7. [TITS 2019] Deep Spatial-Temporal 3D Convolutional Neural Networks for Traffic Data Forecasting [[paper]](https://doi.org/10.1109/tits.2019.2906365)
-8. [AAAI 2019] DeepSTN+: Context-aware Spatial-Temporal Neural Network for Crowd Flow Prediction in Metropolis [[paper]](https://doi.org/10.1609/aaai.v33i01.33011020) [[code]](https://github.com/FIBLAB/DeepSTN)
+8. [AAAI 2019] DeepSTN+: Context-aware Spatial-Temporal Neural Network for Crowd Flow Prediction in Metropolis [[paper]](https://doi.org/10.1609/aaai.v33i01.33011020) [[code]](https://github.com/vonfeng/DeepSTN)
 9. [TKDE 2019] Flow prediction in spatio-temporal networks based on multitask deep learning [[paper]](https://doi.org/10.1109/tkde.2019.2891537)
 10. [IJCAI 2019] GSTNet: Global Spatial-Temporal Network for Traffic Flow Prediction [[paper]](https://doi.org/10.24963/ijcai.2019/317)
 11. [WWW 2019] Learning from Multiple Cities: A Meta-Learning Approach for Spatial-Temporal Prediction [[paper]](https://doi.org/10.1145/3308558.3313577)
@@ -129,93 +173,93 @@
 1. [NeurIPS 2020] Adaptive Graph Convolutional Recurrent Network for Traffic Forecasting [[paper]](https://arxiv.org/abs/2007.02842) [[code]](https://github.com/LeiBAI/AGCRN)
 2. [AAAI 2020] GMAN: A Graph Multi-Attention Network for Traffic Prediction [[paper]](https://arxiv.org/abs/1911.08415) [[code]](https://github.com/zhengchuanpan/GMAN)
 3. [AAAI 2020] Spatial-Temporal Synchronous Graph Convolutional Networks: A New Framework for Spatial-Temporal Network Data Forecasting [[paper]](https://ojs.aaai.org/index.php/AAAI/article/view/5438) [[code]](https://github.com/Davidham3/STSGCN)
-4. [arXiv 2020] Spatial-Temporal Fusion Graph Neural Networks for Traffic Flow Forecasting [[paper]](https://arxiv.org/abs/2012.09641) [[code]](https://github.com/MengzhangLI/STFGNN)
-5. [TITS 2020] A Spatial-Temporal Attention Approach for Traffic Prediction [[paper]](https://www.researchgate.net/publication/340567373_A_Spatial-Temporal_Attention_Approach_for_Traffic_Prediction)
-6. [KDD 2020] ConSTGAT: Contextual Spatial-Temporal Graph Attention Network for Travel Time Estimation at Baidu Maps [[paper]](https://www.kdd.org/kdd2020/accepted-papers/view/constgat-contextual-spatial-temporal-graph-attention-network-for-travel-tim)
-7. [KDD 2020] Deep Learning for Spatio-Temporal Data Mining: A Survey [[paper]](https://ieeexplore.ieee.org/abstract/document/9204396/)
-8. [AAAI 2020] Learning Geo-Contextual Embeddings for Commuting Flow Prediction [[paper]](https://ojs.aaai.org//index.php/AAAI/article/view/5425)
-9. [KDD 2020] Preserving Dynamic Attention for Long-Term Spatial-Temporal Prediction [[paper]](https://arxiv.org/abs/2006.08849)
-10. [Information Fusion 2020] Spatial Temporal Incidence Dynamic Graph Neural Networks for Traffic Flow Forecasting [[paper]](https://www.sciencedirect.com/science/article/abs/pii/S0020025520300451?via%3Dihub)
-11. [AAAI 2020] Spatio-Temporal Graph Structure Learning for Traffic Forecasting [[paper]](https://ojs.aaai.org//index.php/AAAI/article/view/5470)
-12. [TKDE 2020] Spatio-Temporal Meta Learning for Urban Traffic Prediction [[paper]](https://ieeexplore.ieee.org/document/9096591)
-13. [TITS 2020] Temporal Multi-Graph Convolutional Network for Traffic Flow Prediction [[paper]](https://ieeexplore.ieee.org/document/9098104)
-14. [TITS 2020] Traffic Flow Imputation Using Parallel Data and Generative Adversarial Networks [[paper]](https://ieeexplore.ieee.org/document/8699108)
-15. [WWW 2020] Traffic Flow Prediction via Spatial Temporal Graph Neural Network [[paper]](https://dl.acm.org/doi/abs/10.1145/3366423.3380186)
-16. [TITS 2020] Traffic Graph Convolutional Recurrent Neural Network: A Deep Learning Framework for Network-Scale Traffic Learning and Forecasting [[paper]](https://ieeexplore.ieee.org/document/8917706) [[code]](https://github.com/zhiyongc/Graph_Convolutional_LSTM)
-17. [ICDM 2020] TSSRGCN: Temporal Spectral Spatial Retrieval Graph Convolutional Network for Traffic Flow Forecasting [[paper]](https://ieeexplore.ieee.org/document/9338393)
-18. [Information Fusion 2020] Urban flow prediction from spatiotemporal data using machine learning: A survey [[paper]](https://www.sciencedirect.com/science/article/pii/S1566253519303094)
-19. [WWW 2020] What is the Human Mobility in a New City: Transfer Mobility Knowledge Across Cities [[paper]](http://urban-computing.com/pdf/www1208tianfu.pdf)
-20. [Mobile Computing 2020] BuildSenSys: Reusing Building Sensing Data for Traffic Prediction with Cross-domain Learning [[paper]](https://ieeexplore.ieee.org/abstract/document/9018140)
-21. [IJGIS 2020] Graph attention temporal convolutional network for traffic speed forecasting on road networks [[paper]](https://www.tandfonline.com/doi/abs/10.1080/21680566.2020.1822765?journalCode=ttrb20)
-22. [Access 2020] STGAT: Spatial-Temporal Graph Attention Networks for Traffic Flow Forecasting [[paper]](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9146162)
-23. [TGIS 2020] Traffic transformer: Capturing the continuity and periodicity of time series for traffic forecasting [[paper]](https://onlinelibrary.wiley.com/doi/abs/10.1111/tgis.12644)
-24. [Sensors 2020] City-Wide Traffic Flow Forecasting Using a Deep Convolutional Neural Network [[paper]](https://www.mdpi.com/1424-8220/20/2/421)
-25. [ICTON 2020] Traffic Prediction in Optical Networks Using Graph Convolutional Generative Adversarial Networks [[paper]](https://ieeexplore.ieee.org/document/9203477)
-26. [arXiv 2020] Bayesian Spatio-Temporal Graph Convolutional Network for Traffic Forecasting [[paper]](https://www.researchgate.net/publication/344678512_Bayesian_Spatio-Temporal_Graph_Convolutional_Network_for_Traffic_Forecasting)
-27. [arXiv 2020] Deep Learning on Traffic Prediction: Methods, Analysis and Future Directions [[paper]](https://arxiv.org/abs/2004.08555)
-28. [arXiv 2020] Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting [[paper]](https://arxiv.org/pdf/2012.07436.pdf) [[code]](https://github.com/zhouhaoyi/Informer2020)
-29. [arXiv 2020] Spatial-Temporal Transformer Networks for Traffic Flow Forecasting [[paper]](https://arxiv.org/abs/2001.02908) [[code-not-official]](https://github.com/wubin5/STTN)
-30. [arXiv 2020] ST-GRAT: A Novel Spatio-temporal Graph Attention Network for Accurately Forecasting Dynamically Changing Road Speed [[paper]](https://arxiv.org/abs/1911.13181)
-31. [arXiv 2020] Transfer Learning with Graph Neural Networks for Short-Term Highway Traffic Forecasting [[paper]](https://arxiv.org/abs/2004.08038) [[code]](https://github.com/tanwimallick/TL-DCRNN)
+4. [TITS 2020] A Spatial-Temporal Attention Approach for Traffic Prediction [[paper]](https://www.researchgate.net/publication/340567373_A_Spatial-Temporal_Attention_Approach_for_Traffic_Prediction)
+5. [KDD 2020] ConSTGAT: Contextual Spatial-Temporal Graph Attention Network for Travel Time Estimation at Baidu Maps [[paper]](https://www.kdd.org/kdd2020/accepted-papers/view/constgat-contextual-spatial-temporal-graph-attention-network-for-travel-tim)
+6. [AAAI 2020] Learning Geo-Contextual Embeddings for Commuting Flow Prediction [[paper]](https://ojs.aaai.org//index.php/AAAI/article/view/5425)
+7. [KDD 2020] Preserving Dynamic Attention for Long-Term Spatial-Temporal Prediction [[paper]](https://arxiv.org/abs/2006.08849)
+8. [Information Fusion 2020] Spatial Temporal Incidence Dynamic Graph Neural Networks for Traffic Flow Forecasting [[paper]](https://www.sciencedirect.com/science/article/abs/pii/S0020025520300451?via%3Dihub)
+9. [AAAI 2020] Spatio-Temporal Graph Structure Learning for Traffic Forecasting [[paper]](https://ojs.aaai.org//index.php/AAAI/article/view/5470)
+10. [TKDE 2020] Spatio-Temporal Meta Learning for Urban Traffic Prediction [[paper]](https://ieeexplore.ieee.org/document/9096591)
+11. [TITS 2020] Temporal Multi-Graph Convolutional Network for Traffic Flow Prediction [[paper]](https://ieeexplore.ieee.org/document/9098104)
+12. [TITS 2020] Traffic Flow Imputation Using Parallel Data and Generative Adversarial Networks [[paper]](https://ieeexplore.ieee.org/document/8699108)
+13. [WWW 2020] Traffic Flow Prediction via Spatial Temporal Graph Neural Network [[paper]](https://dl.acm.org/doi/abs/10.1145/3366423.3380186)
+14. [TITS 2020] Traffic Graph Convolutional Recurrent Neural Network: A Deep Learning Framework for Network-Scale Traffic Learning and Forecasting [[paper]](https://ieeexplore.ieee.org/document/8917706) [[code]](https://github.com/zhiyongc/Graph_Convolutional_LSTM)
+15. [ICDM 2020] TSSRGCN: Temporal Spectral Spatial Retrieval Graph Convolutional Network for Traffic Flow Forecasting [[paper]](https://ieeexplore.ieee.org/document/9338393)
+16. [Information Fusion 2020] Urban flow prediction from spatiotemporal data using machine learning: A survey [[paper]](https://www.sciencedirect.com/science/article/pii/S1566253519303094)
+17. [WWW 2020] What is the Human Mobility in a New City: Transfer Mobility Knowledge Across Cities [[paper]](http://urban-computing.com/pdf/www1208tianfu.pdf)
+18. [Mobile Computing 2020] BuildSenSys: Reusing Building Sensing Data for Traffic Prediction with Cross-domain Learning [[paper]](https://ieeexplore.ieee.org/abstract/document/9018140)
+19. [IJGIS 2020] Graph attention temporal convolutional network for traffic speed forecasting on road networks [[paper]](https://www.tandfonline.com/doi/abs/10.1080/21680566.2020.1822765?journalCode=ttrb20)
+20. [Access 2020] STGAT: Spatial-Temporal Graph Attention Networks for Traffic Flow Forecasting [[paper]](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9146162)
+21. [TGIS 2020] Traffic transformer: Capturing the continuity and periodicity of time series for traffic forecasting [[paper]](https://onlinelibrary.wiley.com/doi/abs/10.1111/tgis.12644)
+22. [Sensors 2020] City-Wide Traffic Flow Forecasting Using a Deep Convolutional Neural Network [[paper]](https://www.mdpi.com/1424-8220/20/2/421)
+23. [ICTON 2020] Traffic Prediction in Optical Networks Using Graph Convolutional Generative Adversarial Networks [[paper]](https://ieeexplore.ieee.org/document/9203477)
+24. [arXiv 2020] Bayesian Spatio-Temporal Graph Convolutional Network for Traffic Forecasting [[paper]](https://www.researchgate.net/publication/344678512_Bayesian_Spatio-Temporal_Graph_Convolutional_Network_for_Traffic_Forecasting)
+25. [arXiv 2020] Deep Learning on Traffic Prediction: Methods, Analysis and Future Directions [[paper]](https://arxiv.org/abs/2004.08555)
+26. [arXiv 2020] Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting [[paper]](https://arxiv.org/pdf/2012.07436.pdf) [[code]](https://github.com/zhouhaoyi/Informer2020)
+27. [arXiv 2020] Spatial-Temporal Transformer Networks for Traffic Flow Forecasting [[paper]](https://arxiv.org/abs/2001.02908) [[code-not-official]](https://github.com/wubin5/STTN)
+28. [arXiv 2020] ST-GRAT: A Novel Spatio-temporal Graph Attention Network for Accurately Forecasting Dynamically Changing Road Speed [[paper]](https://arxiv.org/abs/1911.13181)
+29. [arXiv 2020] Transfer Learning with Graph Neural Networks for Short-Term Highway Traffic Forecasting [[paper]](https://arxiv.org/abs/2004.08038) [[code]](https://github.com/tanwimallick/TL-DCRNN)
 
 #### 2021
 
-1. [KDD 2021] Discrete-time Temporal Network Embedding via Implicit Hierarchical Learning in Hyperbolic Space [[paper]](https://dl.acm.org/doi/abs/10.1145/3447548.3467422)
-2. [KDD 2021] Dynamic and Multi-faceted Spatio-temporal Deep Learning for Traffic Speed Forecasting [[paper]](https://dl.acm.org/doi/abs/10.1145/3447548.3467275)
-3. [KDD 2021] Dynamic Graph Convolutional Recurrent Network for Traffic Prediction: Benchmark and Solution [[paper]](https://dl.acm.org/doi/10.1145/3532611) [[code]](https://github.com/tsinghua-fib-lab/Traffic-Benchmark)
-4. [TITS 2021] Spatial‐temporal attention wavenet: A deep learning framework for traffic prediction considering spatial‐temporal dependencies [[paper]](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/itr2.12044)
-5. [AAAI 2021] TS2Vec: Towards Universal Representation of Time Series [[paper]](https://www.aaai.org/AAAI22Papers/AAAI-8809.YueZ.pdf)
-6. [PAKDD 2021] SST-GNN: Simplified Spatio-temporal Traffic forecasting model using Graph Neural Network [[paper]](https://arxiv.org/abs/2104.00055)
-7. [IJCNN 2021] Unified Spatio-Temporal Modeling for Traffic Forecasting using Graph Neural Network [[paper]](https://arxiv.org/abs/2104.12518)
-8. [arXiv 2021] Graph Neural Network for Traffic Forecasting: A Survey [[paper]](https://arxiv.org/abs/2101.11174)
-9. [arXiv 2021] Spatio-temporal joint graph convolutional networks for traffic forecasting [[paper]](https://arxiv.org/abs/2111.13684)
-10. [arXiv 2021] Time Series is a Special Sequence: Forecasting with Sample Convolution and Interaction [[paper]](https://arxiv.org/pdf/2106.09305v2.pdf) [[code]](https://github.com/cure-lab/SCINet)
+1. [AAAI 2021] Spatial-Temporal Fusion Graph Neural Networks for Traffic Flow Forecasting [[paper]](https://arxiv.org/abs/2012.09641) [[code]](https://github.com/MengzhangLI/STFGNN)
+2. [KDD 2021] Discrete-time Temporal Network Embedding via Implicit Hierarchical Learning in Hyperbolic Space [[paper]](https://doi.org/10.1145/3447548.3467422)
+3. [KDD 2021] Dynamic and Multi-faceted Spatio-temporal Deep Learning for Traffic Speed Forecasting [[paper]](https://dl.acm.org/doi/abs/10.1145/3447548.3467275)
+4. [KDD 2021] Dynamic Graph Convolutional Recurrent Network for Traffic Prediction: Benchmark and Solution [[paper]](https://dl.acm.org/doi/10.1145/3532611) [[code]](https://github.com/tsinghua-fib-lab/Traffic-Benchmark)
+5. [TITS 2021] Spatial‐temporal attention wavenet: A deep learning framework for traffic prediction considering spatial‐temporal dependencies [[paper]](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/itr2.12044)
+6. [AAAI 2021] TS2Vec: Towards Universal Representation of Time Series [[paper]](https://www.aaai.org/AAAI22Papers/AAAI-8809.YueZ.pdf)
+7. [PAKDD 2021] SST-GNN: Simplified Spatio-temporal Traffic forecasting model using Graph Neural Network [[paper]](https://arxiv.org/abs/2104.00055)
+8. [IJCNN 2021] Unified Spatio-Temporal Modeling for Traffic Forecasting using Graph Neural Network [[paper]](https://arxiv.org/abs/2104.12518)
+9. [arXiv 2021] Graph Neural Network for Traffic Forecasting: A Survey [[paper]](https://arxiv.org/abs/2101.11174)
+10. [arXiv 2021] Spatio-temporal joint graph convolutional networks for traffic forecasting [[paper]](https://arxiv.org/abs/2111.13684)
+11. [arXiv 2021] Time Series is a Special Sequence: Forecasting with Sample Convolution and Interaction [[paper]](https://arxiv.org/pdf/2106.09305v2.pdf) [[code]](https://github.com/cure-lab/SCINet)
 
 #### 2022
 
-1. [KDD 2022] Pre-training Enhanced Spatial-temporal Graph Neural Network [[paper]](https://arxiv.org/pdf/2206.09113.pdf)
+1. [KDD 2022] Pre-training Enhanced Spatial-temporal Graph Neural Network [[paper]](https://arxiv.org/pdf/2206.09113.pdf) [[code]](https://github.com/GestaltCogTeam/STEP)
 2. [TITS 2022] 2F-TP:Learning Flexible Spatiotemporal Dependency for Flexible Traffic Prediction [[paper]](https://doi.org/10.1109/tits.2022.3146899)
 3. [TR-C 2022] A Deep Learning Approach for Network-wide Dynamic Traffic Prediction during Hurricane Evacuation [[paper]](https://doi.org/10.1016/j.trc.2023.104126)
 4. [TKDE 2022] A Graph and Attentive Multi-Path Convolutional Network for Traffic Prediction [[paper]](http://arxiv.org/abs/2205.15218v1)
 5. [TKDE 2022] A Lightweight and Accurate Spatial-Temporal Transformer for Traffic Forecasting [[paper]](https://arxiv.org/pdf/2201.00008.pdf)
 6. [TITS 2022] Automated Dilated Spatio-Temporal Synchronous Graph Modeling for Traffic Prediction [[paper]](http://arxiv.org/abs/2207.10830v1)
-7. [CIKM 2022] Enhancing the Robustness via Adversarial Learning and Joint Spatial-Temporal Embeddings in Traffic Forecasting [[paper]](https://doi.org/10.1145/3583780.3614868)
-8. [TITS 2022] Exploring Human Mobility for Multi-Pattern Passenger Prediction: A Graph Learning Framework [[paper]](http://arxiv.org/abs/2202.10339v1)
-9. [TITS 2022] Few-Sample Traffic Prediction with Graph Networks using Locale as Relational Inductive Biases [[paper]](http://arxiv.org/abs/2203.03965v2)
-10. [Information Fusion 2022] Multi-Spatio-temporal Fusion Graph Recurrent Network for Traffic forecasting [[paper]](http://arxiv.org/abs/2205.01480v2)
-11. [TITS 2022] PGCN: Progressive Graph Convolutional Networks for Spatial-Temporal Traffic Forecasting [[paper]](http://arxiv.org/abs/2202.08982v3)
-12. [AAAI 2022] Spatio-Temporal Meta-Graph Learning for Traffic Forecasting [[paper]](https://doi.org/10.1609/aaai.v37i7.25976)
-13. [AAAI 2022] Spatio-Temporal Self-Supervised Learning for Traffic Flow Prediction [[paper]](https://doi.org/10.1609/aaai.v37i4.25555)
-14. [ICDE 2022] Uncertainty Quantification for Traffic Forecasting: A Unified Approach [[paper]](https://doi.org/10.1109/icde55515.2023.00081)
-15. [Neural Networks 2022] A Graph-based U-Net Model for Predicting Traffic in unseen Cities [[paper]](http://arxiv.org/abs/2202.06725v4)
-16. [DMKD 2022] Graph Convolutional Networks for Traffic Forecasting with Missing Values [[paper]](http://arxiv.org/abs/2212.06419v1)
-17. [SSCI 2022] Simpler is better: Multilevel Abstraction with Graph Convolutional Recurrent Neural Network Cells for Traffic Prediction [[paper]](http://arxiv.org/abs/2209.03858v1)
-18. [CCIS 2022] Spatial-Temporal Adaptive Graph Convolution with Attention Network for Traffic Forecasting [[paper]](https://doi.org/10.1007/978-981-19-8915-5_8)
-19. [Applied Intelligence 2022] Spatial-temporal graph neural network for traffic forecasting: An overview and open research issues [[paper]](https://doi.org/10.1007/s10489-021-02587-w)
-20. [Neural Networks 2022] Spatio-Temporal Latent Graph Structure Learning for Traffic Forecasting [[paper]](https://doi.org/10.1109/ijcnn55064.2022.9892191)
-21. [LNCS 2022] STLGRU: Spatio-Temporal Lightweight Graph GRU for Traffic Flow Prediction [[paper]](https://doi.org/10.1007/978-981-97-2266-2_23)
-22. [arXiv 2022] A spatial-temporal short-term traffic flow prediction model based on dynamical-learning graph convolution mechanism [[paper]](http://arxiv.org/abs/2205.04762v1)
-23. [arXiv 2022] Accurate non-stationary short-term traffic flow prediction method [[paper]](http://arxiv.org/abs/2205.00517v1)
-24. [arXiv 2022] Adaptive Graph Spatial-Temporal Transformer Network for Traffic Flow Forecasting [[paper]](http://arxiv.org/abs/2207.05064v1)
-25. [arXiv 2022] Deep-Ensemble-Based Uncertainty Quantification in Spatiotemporal Graph Neural Networks for Traffic Forecasting [[paper]](http://arxiv.org/abs/2204.01618v2)
-26. [arXiv 2022] Domain Adversarial Spatial-Temporal Network: A Transferable Framework for Short-term Traffic Forecasting across Cities [[paper]](http://arxiv.org/abs/2202.03630v2)
-27. [arXiv 2022] Efficient Traffic State Forecasting using Spatio-Temporal Network Dependencies: A Sparse Graph Neural Network Approach [[paper]](http://arxiv.org/abs/2211.03033v1)
-28. [arXiv 2022] Explainable Graph Pyramid Autoformer for Long-Term Traffic Forecasting [[paper]](http://arxiv.org/abs/2209.13123v1)
-29. [arXiv 2022] Hierarchical Graph Pooling is an Effective Citywide Traffic Condition Prediction Model [[paper]](http://arxiv.org/abs/2209.03629v1)
-30. [arXiv 2022] Hierarchical Graph Structures for Congestion and ETA Prediction [[paper]](http://arxiv.org/abs/2211.11762v1)
-31. [arXiv 2022] Learning spatiotemporal features from incomplete data for traffic flow prediction using hybrid deep neural networks [[paper]](http://arxiv.org/abs/2204.10222v1)
-32. [arXiv 2022] NodeTrans: A Graph Transfer Learning Approach for Traffic Prediction [[paper]](http://arxiv.org/abs/2207.01301v1)
-33. [arXiv 2022] Spatial-Temporal Graph Convolutional Gated Recurrent Network for Traffic Forecasting [[paper]](http://arxiv.org/abs/2210.02737v1)
-34. [arXiv 2022] Spatial-Temporal Interactive Dynamic Graph Convolution Network for Traffic Forecasting [[paper]](http://arxiv.org/abs/2205.08689v5)
-35. [arXiv 2022] STCGAT: A Spatio-temporal Causal Graph Attention Network for traffic flow prediction in Intelligent Transportation Systems [[paper]](http://arxiv.org/abs/2203.10749v3)
-36. [arXiv 2022] STGC-GNNs: A GNN-based traffic prediction framework with a spatial-temporal Granger causality graph [[paper]](https://doi.org/10.2139/ssrn.4378318)
-37. [arXiv 2022] SwinUNet3D -- A Hierarchical Architecture for Deep Traffic Prediction using Shifted Window Transformers [[paper]](http://arxiv.org/abs/2201.06390v1)
-38. [arXiv 2022] Towards Spatio-Temporal Cross-Platform Graph Embedding Fusion for Urban Traffic Flow Prediction [[paper]](http://arxiv.org/abs/2208.06947v2)
-39. [arXiv 2022] Traffic-Twitter Transformer: A Nature Language Processing-joined Framework For Network-wide Traffic Forecasting [[paper]](http://arxiv.org/abs/2206.11078v3)
+7. [TKDE 2022] Deep Learning for Spatio-Temporal Data Mining: A Survey [[paper]](https://doi.org/10.1109/TKDE.2020.3025580)
+8. [CIKM 2022] Enhancing the Robustness via Adversarial Learning and Joint Spatial-Temporal Embeddings in Traffic Forecasting [[paper]](https://doi.org/10.1145/3583780.3614868)
+9. [TITS 2022] Exploring Human Mobility for Multi-Pattern Passenger Prediction: A Graph Learning Framework [[paper]](http://arxiv.org/abs/2202.10339v1)
+10. [TITS 2022] Few-Sample Traffic Prediction with Graph Networks using Locale as Relational Inductive Biases [[paper]](http://arxiv.org/abs/2203.03965v2)
+11. [Information Fusion 2022] Multi-Spatio-temporal Fusion Graph Recurrent Network for Traffic forecasting [[paper]](http://arxiv.org/abs/2205.01480v2)
+12. [TITS 2022] PGCN: Progressive Graph Convolutional Networks for Spatial-Temporal Traffic Forecasting [[paper]](http://arxiv.org/abs/2202.08982v3)
+13. [AAAI 2022] Spatio-Temporal Meta-Graph Learning for Traffic Forecasting [[paper]](https://doi.org/10.1609/aaai.v37i7.25976)
+14. [AAAI 2022] Spatio-Temporal Self-Supervised Learning for Traffic Flow Prediction [[paper]](https://doi.org/10.1609/aaai.v37i4.25555)
+15. [ICDE 2022] Uncertainty Quantification for Traffic Forecasting: A Unified Approach [[paper]](https://doi.org/10.1109/icde55515.2023.00081)
+16. [Neural Networks 2022] A Graph-based U-Net Model for Predicting Traffic in unseen Cities [[paper]](http://arxiv.org/abs/2202.06725v4)
+17. [DMKD 2022] Graph Convolutional Networks for Traffic Forecasting with Missing Values [[paper]](http://arxiv.org/abs/2212.06419v1)
+18. [SSCI 2022] Simpler is better: Multilevel Abstraction with Graph Convolutional Recurrent Neural Network Cells for Traffic Prediction [[paper]](http://arxiv.org/abs/2209.03858v1)
+19. [CCIS 2022] Spatial-Temporal Adaptive Graph Convolution with Attention Network for Traffic Forecasting [[paper]](https://doi.org/10.1007/978-981-19-8915-5_8)
+20. [Applied Intelligence 2022] Spatial-temporal graph neural network for traffic forecasting: An overview and open research issues [[paper]](https://doi.org/10.1007/s10489-021-02587-w)
+21. [Neural Networks 2022] Spatio-Temporal Latent Graph Structure Learning for Traffic Forecasting [[paper]](https://doi.org/10.1109/ijcnn55064.2022.9892191)
+22. [LNCS 2022] STLGRU: Spatio-Temporal Lightweight Graph GRU for Traffic Flow Prediction [[paper]](https://doi.org/10.1007/978-981-97-2266-2_23)
+23. [arXiv 2022] A spatial-temporal short-term traffic flow prediction model based on dynamical-learning graph convolution mechanism [[paper]](http://arxiv.org/abs/2205.04762v1)
+24. [arXiv 2022] Accurate non-stationary short-term traffic flow prediction method [[paper]](http://arxiv.org/abs/2205.00517v1)
+25. [arXiv 2022] Adaptive Graph Spatial-Temporal Transformer Network for Traffic Flow Forecasting [[paper]](http://arxiv.org/abs/2207.05064v1)
+26. [arXiv 2022] Deep-Ensemble-Based Uncertainty Quantification in Spatiotemporal Graph Neural Networks for Traffic Forecasting [[paper]](http://arxiv.org/abs/2204.01618v2)
+27. [arXiv 2022] Domain Adversarial Spatial-Temporal Network: A Transferable Framework for Short-term Traffic Forecasting across Cities [[paper]](http://arxiv.org/abs/2202.03630v2)
+28. [arXiv 2022] Efficient Traffic State Forecasting using Spatio-Temporal Network Dependencies: A Sparse Graph Neural Network Approach [[paper]](http://arxiv.org/abs/2211.03033v1)
+29. [arXiv 2022] Explainable Graph Pyramid Autoformer for Long-Term Traffic Forecasting [[paper]](http://arxiv.org/abs/2209.13123v1)
+30. [arXiv 2022] Hierarchical Graph Pooling is an Effective Citywide Traffic Condition Prediction Model [[paper]](http://arxiv.org/abs/2209.03629v1)
+31. [arXiv 2022] Hierarchical Graph Structures for Congestion and ETA Prediction [[paper]](http://arxiv.org/abs/2211.11762v1)
+32. [arXiv 2022] Learning spatiotemporal features from incomplete data for traffic flow prediction using hybrid deep neural networks [[paper]](http://arxiv.org/abs/2204.10222v1)
+33. [arXiv 2022] NodeTrans: A Graph Transfer Learning Approach for Traffic Prediction [[paper]](http://arxiv.org/abs/2207.01301v1)
+34. [arXiv 2022] Spatial-Temporal Graph Convolutional Gated Recurrent Network for Traffic Forecasting [[paper]](http://arxiv.org/abs/2210.02737v1)
+35. [arXiv 2022] Spatial-Temporal Interactive Dynamic Graph Convolution Network for Traffic Forecasting [[paper]](http://arxiv.org/abs/2205.08689v5)
+36. [arXiv 2022] STCGAT: A Spatio-temporal Causal Graph Attention Network for traffic flow prediction in Intelligent Transportation Systems [[paper]](http://arxiv.org/abs/2203.10749v3)
+37. [arXiv 2022] STGC-GNNs: A GNN-based traffic prediction framework with a spatial-temporal Granger causality graph [[paper]](https://doi.org/10.2139/ssrn.4378318)
+38. [arXiv 2022] SwinUNet3D -- A Hierarchical Architecture for Deep Traffic Prediction using Shifted Window Transformers [[paper]](http://arxiv.org/abs/2201.06390v1)
+39. [arXiv 2022] Towards Spatio-Temporal Cross-Platform Graph Embedding Fusion for Urban Traffic Flow Prediction [[paper]](http://arxiv.org/abs/2208.06947v2)
+40. [arXiv 2022] Traffic-Twitter Transformer: A Nature Language Processing-joined Framework For Network-wide Traffic Forecasting [[paper]](http://arxiv.org/abs/2206.11078v3)
 
 #### 2023
 
-1. [arXiv 2023] STAEformer: Spatio-Temporal Adaptive Embedding Makes Vanilla Transformer SOTA for Traffic Forecasting [[paper]](http://arxiv.org/abs/2308.10425v5)
+1. [CIKM 2023] Spatio-Temporal Adaptive Embedding Makes Vanilla Transformer SOTA for Traffic Forecasting [[paper]](https://doi.org/10.1145/3583780.3615160) [[code]](https://github.com/XDZhelheim/STAEformer)
 2. [CIKM 2023] Cross-city Few-Shot Traffic Forecasting via Traffic Pattern Bank [[paper]](http://arxiv.org/abs/2308.09727v1)
 3. [ICDE 2023] Dynamic Hypergraph Structure Learning for Traffic Flow Forecasting [[paper]](https://arxiv.org/abs/2309.12028)
 4. [CIKM 2023] Mask- and Contrast-Enhanced Spatio-Temporal Learning for Urban Flow Prediction [[paper]](https://doi.org/10.1145/3583780.3614958) [[code]](https://github.com/CodeZx6/MCSTL)
@@ -238,7 +282,7 @@
 
 #### 2024
 
-1. [KDD 2024] UniST: A Prompt-Empowered Universal Model for Urban Spatio-Temporal Prediction [[paper]](https://arxiv.org/abs/2402.11838)
+1. [KDD 2024] UniST: A Prompt-Empowered Universal Model for Urban Spatio-Temporal Prediction [[paper]](https://arxiv.org/abs/2402.11838) [[code]](https://github.com/tsinghua-fib-lab/UniST)
 2. [Information Fusion 2024] COOL: A Conjoint Perspective on Spatio-Temporal Graph Neural Network for Traffic Forecasting [[paper]](https://arxiv.org/abs/2403.01091)
 3. [Advanced Engineering Informatics 2024] Multimodal joint prediction of traffic spatial-temporal data with graph sparse attention mechanism and bidirectional temporal convolutional network [[paper]](http://arxiv.org/abs/2412.19842v1)
 4. [ISPRS IJGI 2024] Traffic Flow Prediction Based on Federated Learning and Spatio-Temporal Graph Neural Networks [[paper]](https://doi.org/10.3390/ijgi13060210)
@@ -302,54 +346,8 @@
 30. [arXiv 2026] Spectral Adaptive Graph Transformer for Efficient and Scalable Traffic Forecasting [[paper]](http://arxiv.org/abs/2610.25140v1)
 31. [arXiv 2026] STMemoLLM: A Spatial-Temporal Memory-Augmented LLM for Robust Traffic Forecasting [[paper]](http://arxiv.org/abs/2611.30148v1)
 32. [arXiv 2026] Structure-Guided Spatiotemporal Attention Graph Neural Network for Traffic Flow Prediction [[paper]](http://arxiv.org/abs/2608.14177v1)
+
 <!-- END AUTO RECENT PAPERS -->
-
-### 重点整理（近年）
-
-该小节将近三年交通流预测论文按任务和方法标签做结构化整理，便于快速筛选与对比。
-方法标签为便于检索的轻量人工标注。
-
-<!-- START AUTO CURATED DIGEST TABLE -->
-| 年份 | 论文 | 任务 | 方法标签 | 代码 | 备注 |
-| --- | --- | --- | --- | --- | --- |
-| 2017 | [Deep Spatio-Temporal Residual Networks](https://arxiv.org/pdf/1610.00081.pdf) | Traffic forecasting | Temporal Convolution | N/A | AAAI · ST-ResNet：首次把残差时空网络用于全城网格人流预测，后续网格类方法的标准参照。 |
-| 2018 | [Diffusion Convolutional Recurrent](https://arxiv.org/abs/1707.01926) | Traffic forecasting | Diffusion | [code](https://github.com/liyaguang/DCRNN) | ICLR · DCRNN：首次用有向图上的扩散过程建模交通，并确立了 METR-LA / PEMS-BAY 评测协议。 |
-| 2018 | [STGCN](https://doi.org/10.24963/ijcai.2018/505) | Traffic forecasting | Graph Convolution, STGNN | [code](https://github.com/VeritasYin/STSGCN) | IJCAI · STGCN：用图上的纯卷积替代循环结构，是 STGNN 的标准基线。 |
-| 2019 | [Attention Based Spatial-Temporal Graph](https://doi.org/10.1609/aaai.v33i01.3301922) | Traffic flow prediction | Graph Convolution, Graph Attention, Transformer | [code](https://github.com/guoshnBJTU/ASTGCN-r-pytorch) | AAAI · ASTGCN：把空间与时间注意力引入图结构预测。 |
-| 2019 | [Graph WaveNet for Deep](https://doi.org/10.24963/ijcai.2019/264) | Traffic forecasting | Graph Convolution, Temporal Convolution, Adaptive Graph, STGNN | [code](https://github.com/nnzhan/Graph-WaveNet) | IJCAI · Graph WaveNet：膨胀因果卷积 + 可学习的自适应邻接矩阵，长期是默认对比基线。 |
-| 2019 | [Urban Traffic Prediction from](https://doi.org/10.1145/3292500.3330884) | Traffic forecasting | Meta-Learning, STGNN, Adaptive Graph | [code](https://github.com/panzheyi/ST-MetaNet) | KDD · ST-MetaNet：用元学习生成图结构，摆脱人工邻接矩阵。 |
-| 2020 | [Adaptive Graph Convolutional Recurrent](https://arxiv.org/abs/2007.02842) | Traffic forecasting | Graph Convolution, Adaptive Graph | [code](https://github.com/LeiBAI/AGCRN) | NeurIPS · AGCRN：节点自适应参数化，参数量不再随图规模增长。 |
-| 2020 | [GMAN](https://arxiv.org/abs/1911.08415) | Traffic forecasting | Transformer | [code](https://github.com/zhengchuanpan/GMAN) | AAAI · GMAN：在时空图上做多头注意力，开启了 attention 路线。 |
-| 2022 | [Pre-training Enhanced Spatial-temporal](https://arxiv.org/pdf/2206.09113.pdf) | Traffic forecasting | STGNN, Foundation Model | N/A | KDD · STEP：时空图的预训练范式，通往可迁移时空模型的第一步。 |
-| 2023 | [STAEformer](http://arxiv.org/abs/2308.10425v5) | Traffic forecasting | Adaptive Graph, Transformer | N/A | arXiv · STAEformer：证明配好时空自适应嵌入的朴素 Transformer 就能超过复杂 STGNN。 |
-| 2024 | [UniST](https://arxiv.org/abs/2402.11838) | 城市时空预测 | Foundation Model | N/A | KDD · UniST：单一提示驱动模型跨多城市数据集训练，是转向基础模型的标志性工作。 |
-| 2020 | [Spatial-Temporal Synchronous Graph](https://ojs.aaai.org/index.php/AAAI/article/view/5438) | Traffic forecasting | Graph Convolution | [code](https://github.com/Davidham3/STSGCN) | AAAI · — |
-| 2015 | [Convolutional LSTM Network](https://doi.org/10.48550/arxiv.1506.04214) | Nowcasting | RNN / LSTM | N/A | NeurIPS · — |
-| 2015 | [Traffic Flow Prediction With Big Data](https://doi.org/10.1109/tits.2014.2345663) | Traffic flow prediction | Autoencoder | N/A | TITS · — |
-| 2020 | [Spatial-Temporal Fusion Graph Neural](https://arxiv.org/abs/2012.09641) | Traffic flow prediction | STGNN | [code](https://github.com/MengzhangLI/STFGNN) | arXiv · — |
-<!-- END AUTO CURATED DIGEST TABLE -->
-
-
-### 基于统计的交通预测方法
-
-#### 2018
-
-1. [TITS 2018] Probabilistic Data Fusion for Short-Term Traffic Prediction With Semiparametric Density Ratio Model [[paper]](https://ieeexplore.ieee.org/document/8479367)
-
-#### 2019
-
-1. [TRPET 2019] A generalized Bayesian traffic model [[paper]](https://www.sciencedirect.com/science/article/pii/S0968090X18318199)
-
-### 时间序列预测
-
-1. [ICLR 2019] Context-aware Forecasting for Multivariate Stationary Time-series [[paper]](https://openreview.net/pdf?id=B1xHUiC5tm)
-2. [Arxiv 2020] Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting [[paper]](https://arxiv.org/pdf/2012.07436.pdf) [[code]](https://github.com/zhouhaoyi/Informer2020)
-
-### 时序网络嵌入
-
-#### 2021
-
-1. [KDD 2021] [Discrete-time Temporal Network Embedding via Implicit Hierarchical Learning in Hyperbolic Space](https://dl.acm.org/doi/abs/10.1145/3447548.3467422)
 
 ## 0x01 教程
 
@@ -359,7 +357,6 @@
 2. [Traffic Flow Dynamics: Data, Models and Simulation](https://link.springer.com/book/10.1007/978-3-642-32460-4)
 3. [Transportation Network Analysis](https://link.springer.com/book/10.1007/978-1-4419-6142-6)
 4. [Fundamentals of Transportation and Traffic Operations](https://www.elsevier.com/books/fundamentals-of-transportation-and-traffic-operations/garber/978-0-08-102671-7)
-5. ……
 
 ### 博客
 
@@ -369,90 +366,74 @@
 4. [DCRNN Official Repository](https://github.com/liyaguang/DCRNN)
 5. [Traffic-Benchmark (KDD 2021)](https://github.com/tsinghua-fib-lab/Traffic-Benchmark)
 6. [PyTorch Geometric Temporal Documentation](https://pytorch-geometric-temporal.readthedocs.io/en/latest/)
-7. ……
 
 ## 0x02 数据源
 
 ### 数据集
 
-#### Traffic Dataset in Non-China Region
+<!-- START AUTO DATASETS -->
 
-1. [Cityscapes](https://www.cityscapes-dataset.com/login/)
+#### 中国以外地区
 
-2. [New York City](https://www.kaggle.com/c/nyc-taxi-trip-duration/overview)
+- [METR-LA](https://github.com/liyaguang/DCRNN) · [使用说明](datasets/METR.md) — 207 个传感器，每 5 分钟记录一次车速。与 DCRNN 对比时使用作者发布的版本。
+- [PEMS-BAY](https://github.com/liyaguang/DCRNN) · [使用说明](datasets/PEMS.md) — 325 个传感器，每 5 分钟记录一次车速。与 DCRNN 对比时使用作者发布的版本。
+- [NYC-Bike](https://citibikenyc.com/system-data) · [使用说明](datasets/NYC-Bike.md) — Citi Bike 行程。站点计数与 BikeNYC 网格版本需分开评测。
+- [NYC-Taxi](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) · [使用说明](datasets/NYC-Taxi.md) — TLC 行程。注明车型、分区或网格版本及聚合窗口。
+- [PEMS03](https://github.com/Davidham3/STSGCN) — STSGCN 和 STFGNN 实验使用的 358 个传感器的 5 分钟流量。
+- [PEMS04](https://github.com/XDZhelheim/STAEformer) — 307 个传感器，5 分钟流量。需与速度基准分开比较。
+- [PEMS07](https://github.com/XDZhelheim/STAEformer) — 883 个传感器，5 分钟流量。需与速度基准分开比较。
+- [PEMS08](https://github.com/XDZhelheim/STAEformer) — 170 个传感器，5 分钟流量。需与速度基准分开比较。
+- [PeMSD7(M)](https://github.com/VeritasYin/STGCN_IJCAI-18) — STGCN 使用的 228 站点车速基准，与 PEMS07 流量数据不同。
+- [PeMSD7(L)](https://github.com/VeritasYin/STGCN_IJCAI-18) — STGCN 使用的 1026 站点车速基准，与 PEMS07 流量数据不同。
+- [NYC-TOD2018](https://doi.org/10.1016/j.eswa.2025.130095) — 纽约起讫点需求，2018 年版本。
+- [NYC-TOD2019](https://doi.org/10.1016/j.eswa.2025.130095) — 纽约起讫点需求，2019 年版本。
+- [PEMS-SF (UCI)](https://archive.ics.uci.edu/dataset/204/pems+sf) — 各站点的占有率，与 PEMS-BAY 车速序列不同。
+- [Seattle Loop Detector](https://github.com/zhiyongc/Seattle-Loop-Data) — 感应线圈车速与流量。
+- [Queensland road data](https://www.data.qld.gov.au/dataset/road-location-and-traffic-data) — 道路位置与交通量。
+- [Cityscapes](https://www.cityscapes-dataset.com) — 城市街景理解。
+- [Grand Central Station](https://www.ee.cuhk.edu.hk/~xgwang/grandcentral.html) — 火车站行人轨迹。
+- [LEHD](https://lehd.ces.census.gov/data/) — 就业与居住地之间的通勤流。
+- [PLUTO](https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page) — 土地用途与地块属性。
 
-3. [NYC Bike](https://www.citibikenyc.com/system-data)
+#### 中国
 
-4. [NYC Taxi](https://www.kaggle.com/c/nyc-taxi-trip-duration)
+- [BJER4](https://arxiv.org/abs/1709.04875) — STGCN 使用的北京环路车速数据。
+- [TaxiBJ](https://arxiv.org/abs/1610.00081) — 网格出租车流入和流出量。需核对使用的时间段。
+- [BJ_FLOW](https://github.com/panzheyi/ST-MetaNet) — ST-MetaNet 发布的北京 32 × 32 网格小时流量。
+- [Xiamen](https://arxiv.org/abs/1911.08415) — GMAN 使用的 95 个传感器交通流量。
+- [HZMetro](https://github.com/CodeZx6/BiST-IF) — 地铁起讫站需求。
+- [ApolloScape](https://github.com/ApolloScapeAuto/dataset-api/tree/master/trajectory_prediction) — 不同光照与交通条件下的图像、激光雷达点云和标注轨迹。
+- [DiDi Gaia Initiative](https://outreach.didichuxing.com/) — 路网、道路属性和路况。
+- [Baidu Open Data](https://ai.baidu.com/broad/download?dataset=traffic) — 交通流数据。
+- [HZJTD](http://www.hzjtydzs.com/index2.html) — 202 条城市道路的速度、交通量与拥堵指数。
 
-5. [Train Station Dataset](http://www.ee.cuhk.edu.hk/~xgwang/grandcentral.html)
-
-6. [Apolloscape](http://apolloscape.auto/trajectory.html)
-   
-   该轨迹数据集由基于摄像头的图像、激光雷达扫描的点云和人工标注的轨迹组成。该数据集是在中国北京各种光照条件和交通密度下收集的。更具体地说，它包含了高度复杂的交通流，混合了车辆、乘客和行人。
-
-7. [data.world.traffic](https://data.world/datasets/traffic)
-
-8. [PEMS-SF Dataset From UCI](https://archive.ics.uci.edu/ml/datasets/PEMS-SF)
-   
-   每个属性都描述了测量站在一天中的某个时间戳记录的捕获器位置的占用率测量值（在0和1之间）。每个测站的ID在 stations_list文本文件中给出。更多关于每个测量站的位置(GPS, 公路, 方向)的信息请参考PEMS网站。每条记录有963个（站点）x144个（时间戳）=138.672个属性。
-
-9. [Seattle Inductive Loop Detector Dataset](https://github.com/zhiyongc/Seattle-Loop-Data)
-
-10. [Road location and traffic data](https://www.data.qld.gov.au/dataset/road-location-and-traffic-data)
-
-11. [INRIX – Driving Intelligence](https://datarade.ai/data-providers/inrix/profile)
-    
-    Charged Data
-
-12. [Los Angeles (METR-LA)](datasets/METR.md)
-
-13. ……
-
-#### Traffic Dataset in China
-
-1. [百度开放数据](https://ai.baidu.com/broad/download?dataset=traffic)
-
-2. [滴滴盖亚计划](https://outreach.didichuxing.com/)
-   
-   西安市脱敏路况预测数据，包括路网拓扑、道路属性、历史和实时车流等信息
-
-3. [HZJTD](http://www.hzjtydzs.com/index2.html)
-
-   杭州综合交通研究中心收集的数据，包括杭州主城区202条道路的交通状况、速度、拥堵指数。
-
-#### Commute flow
-
-1. [Longitudinal Employer-Household Dynamics](https://lehd.ces.census.gov/data/)
-2. ……
-
-#### Point of Interest/Land use
-
-1. [PLUTO](https://www1.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page)
-   
-   provide landuse data organized in .csv format, including more than 70 fields managed by city insititution.
-
-2. ……
-
-### 轨迹
+<!-- END AUTO DATASETS -->
 
 ### ETA
 
-1. [深圳网约车行程轨迹数据-SIGSPATISL 2021 GISCUP 预估到达时间数据集](https://outreach.didichuxing.com/app-vue/DatasetProjectDetail?id=1028)
+1. [深圳网约车行程轨迹数据-SIGSPATIAL 2021 GISCUP 预估到达时间数据集](https://outreach.didichuxing.com/app-vue/DatasetProjectDetail?id=1028)
 
 ### 网站
 
-1. [Welcome to PeMS](http://pems.dot.ca.gov)
-2. ……
+- [Caltrans PeMS](https://pems.dot.ca.gov/)
+- [NYC Taxi Trip Duration](https://www.kaggle.com/c/nyc-taxi-trip-duration)
+- [data.world](https://data.world/datasets/traffic)
+- [INRIX](https://datarade.ai/data-providers/inrix/profile) — 付费数据
 
 ## 0x03 工具库
 
-1. [Open Source Routing Machine](http://project-osrm.org)
-2. [PyG Temporal](https://pytorch-geometric-temporal.readthedocs.io/en/latest/)
-3. [LibCity](https://libcity.ai)
-4. [OpenSTL](https://github.com/chengtan9907/OpenSTL)
-5. [Traffic-Benchmark](https://github.com/tsinghua-fib-lab/Traffic-Benchmark)
-6. [UrbanPy](https://github.com/EL-BID/urbanpy)
+<!-- START AUTO TOOLKITS -->
+
+- [LibCity](https://libcity.ai) — 统一平台：60+ 交通预测模型、数据与评测
+- [PyTorch Geometric Temporal](https://pytorch-geometric-temporal.readthedocs.io/en/latest/) — 基于 PyG 的时空图网络层
+- [Traffic-Benchmark](https://github.com/tsinghua-fib-lab/Traffic-Benchmark) — KDD 2021 基准与可复现流水线
+- [BasicTS](https://github.com/GestaltCogTeam/BasicTS) — 时序预测标准评测套件
+- [OpenSTL](https://github.com/chengtan9907/OpenSTL) — 时空预测学习基准
+- [Open Source Routing Machine](http://project-osrm.org) — 路网寻路 / ETA 后端
+- [UrbanPy](https://github.com/EL-BID/urbanpy) — 城市数据下载与可达性分析
+- [transdim](https://github.com/xinychen/transdim) — 时空插补与预测基线
+
+<!-- END AUTO TOOLKITS -->
 
 ## 0x04 会议与期刊
 
@@ -464,50 +445,33 @@
 
 ### 公司
 
-1. http://urban-computing.com/yuzheng
-2. [DeepMind](https://deepmind.com/about/deepmind-for-google)
-3. [Waymo Research](https://waymo.com/research/)
-4. [百度 Apollo](https://apollo.auto/)
-5. ……
+<!-- START AUTO COMPANIES -->
+
+- [城市计算](http://urban-computing.com/yuzheng)
+- [Google DeepMind](https://deepmind.google/)
+- [Waymo Research](https://waymo.com/research/)
+- [百度 Apollo](https://apollo.auto/)
+
+<!-- END AUTO COMPANIES -->
 
 ### 高校
 
-1. [北京交通大学 万怀宇老师团队](http://faculty.bjtu.edu.cn/8793/)
-   
-   Research Interest: Data mining and information extraction. e.g. Spatio-temporal data mining, social network mining, text information extraction and application of knowledge graph.
-2. [清华大学 未来智能实验室 (FIB)](https://fi.ee.tsinghua.edu.cn/)
-   
-   方向：城市科学、时空建模与大规模 AI 系统。
-3. [同济大学 ITS 研究中心（杨晓光团队）](https://itscenter.tongji.edu.cn/)
-   
-   方向：交通系统工程、交通控制、公共交通系统与智能交通。
-4. [同济大学 STEP Lab（杜豫川团队）](https://steps.tongji.edu.cn/)
-   
-   方向：交通感知、交通基础设施智能化与交通 AI。
-5. [中南大学 智能测控与信息技术研究所](https://stte.csu.edu.cn/info/1031/5767.htm)
-   
-   方向：交通系统感知、诊断与智能协同。
-6. [中南大学 综合运输智能仿真与决策研究所](https://stte.csu.edu.cn/info/1031/5764.htm)
-   
-   方向：交通优化、仿真与数据驱动决策。
-7. [西南交通大学 复杂交通系统智能设计实验室](https://idctslab.swjtu.edu.cn/)
-   
-   方向：复杂交通系统的数据驱动与人工智能方法。
-8. [加州大学伯克利分校 交通研究所 (ITS)](https://its.berkeley.edu/)
-   
-   方向：交通系统分析、智能交通系统、交通运行与出行研究。
-9. [加州大学伯克利分校 PATH](https://its.berkeley.edu/research-centers/path)
-   
-   方向：智能交通、车路协同与自动驾驶相关交通系统研究。
-10. [麻省理工学院 Senseable City Lab](https://senseable.mit.edu/)
-    
-    方向：数据驱动城市计算、出行行为分析与实时城市感知。
-11. [伦敦大学学院 CASA](https://www.ucl.ac.uk/casa)
-    
-    方向：城市分析、时空建模与计算城市科学。
-12. [新加坡南洋理工大学 TRC](https://www.ntu.edu.sg/trc)
-    
-    方向：陆路交通系统、公共交通与数据驱动出行研究。
+<!-- START AUTO COLLEGES -->
+
+- [北京交通大学 万怀宇老师团队](http://faculty.bjtu.edu.cn/8793/) — 时空数据挖掘、社交网络分析、信息抽取与知识图谱。
+- [清华大学 未来智能实验室 (FIB)](https://fi.ee.tsinghua.edu.cn/) — 城市科学、时空建模与大规模 AI 系统。
+- [同济大学 ITS 研究中心（杨晓光团队）](https://itscenter.tongji.edu.cn/) — 交通系统工程、交通控制、公共交通系统与智能交通。
+- [同济大学 STEP Lab（杜豫川团队）](https://steps.tongji.edu.cn/) — 交通感知、交通基础设施智能化与交通 AI。
+- [中南大学 智能测控与信息技术研究所](https://stte.csu.edu.cn/info/1031/5767.htm) — 交通系统感知、诊断与智能协同。
+- [中南大学 综合运输智能仿真与决策研究所](https://stte.csu.edu.cn/info/1031/5764.htm) — 交通优化、仿真与数据驱动决策。
+- [西南交通大学 复杂交通系统智能设计实验室](https://idctslab.swjtu.edu.cn/) — 复杂交通系统的数据驱动与人工智能方法。
+- [加州大学伯克利分校 交通研究所 (ITS)](https://its.berkeley.edu/) — 交通系统分析、智能交通系统、交通运行与出行研究。
+- [加州大学伯克利分校 PATH](https://its.berkeley.edu/research-centers/path) — 智能交通、车路协同与自动驾驶相关交通系统研究。
+- [麻省理工学院 Senseable City Lab](https://senseable.mit.edu/) — 数据驱动城市计算、出行行为分析与实时城市感知。
+- [伦敦大学学院 CASA](https://www.ucl.ac.uk/casa) — 城市分析、时空建模与计算城市科学。
+- [新加坡南洋理工大学 TRC](https://www.ntu.edu.sg/trc) — 陆路交通系统、公共交通与数据驱动出行研究。
+
+<!-- END AUTO COLLEGES -->
 
 ## 0x06 相关仓库
 
@@ -520,8 +484,8 @@
 4. [traffic_prediction](https://github.com/aprbw/traffic_prediction)
 
 5. [transdim](https://github.com/xinychen/transdim)
-   
-   This project aim at provide accurate and efficient solution for spatio-temporal data prediction.
+
+   时空数据缺失值填补与预测工具。
 
 6. [城市数据派](https://www.udparty.com/index.php/lists/cases?page=0&keyword=交通)
 
@@ -534,7 +498,7 @@
 10. [Discovering millions of datasets on the web](https://blog.google/products/search/discovering-millions-datasets-web/)
 
 11. [LibCity](https://libcity.ai)
-    An open-source research platform for intergrating several algorithms, data, and evalution metrics for traffic prediction.
+    集成交通预测模型、数据集与评测指标的开源平台。
 
 12. [GNN4Traffic](https://github.com/jwwthu/GNN4Traffic)
 
@@ -543,8 +507,6 @@
 14. [AGC-net](https://github.com/zhengdaoli/AGC-net)
 
 15. [Forecasting on New Roads](https://github.com/mattchrlw/forecasting-on-new-roads)
-
-16. ……
 
 ## 0x07 基准与评测
 
@@ -556,21 +518,38 @@
 
 ### 基准矩阵
 
-| 数据集 | 区域 | 预测信号 | 节点/传感器 | 时间粒度 | 常见预测步长 | 常用指标 | 划分方式 |
+<!-- START AUTO BENCHMARK -->
+
+| 数据集 | 区域 | 预测信号 | 空间单元 | 时间粒度 | 示例步长 | 指标 | 切分 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| METR-LA | 美国洛杉矶 | 交通速度 | 207 传感器 | 5 分钟 | 15/30/60 分钟 | MAE, RMSE, MAPE | 按时间顺序 |
-| PEMS-BAY | 美国湾区 | 交通速度 | 325 传感器 | 5 分钟 | 15/30/60 分钟 | MAE, RMSE, MAPE | 按时间顺序 |
-| NYC-Bike | 美国纽约 | 单车需求/行程 | 站点图 | 依论文设置 | 常见 30/60 分钟 | MAE, RMSE, MAPE | 按时间顺序 |
-| NYC-Taxi | 美国纽约 | 出租车需求/OD | 区域图或网格 | 依论文设置 | 常见 30/60 分钟 | MAE, RMSE, MAPE | 按时间顺序 |
+| [METR-LA](datasets/METR.md) | 美国洛杉矶 | 速度 | 207 | 5 分钟 | 15/30/60 分钟 | MAE, RMSE, MAPE | 按时间顺序 |
+| [PEMS-BAY](datasets/PEMS.md) | 美国旧金山湾区 | 速度 | 325 | 5 分钟 | 15/30/60 分钟 | MAE, RMSE, MAPE | 按时间顺序 |
+| [NYC-Bike](datasets/NYC-Bike.md) | 美国纽约 | 单车需求 | 站点或网格 | 依论文而定 | 30/60 分钟 | MAE, RMSE, MAPE | 依论文而定 |
+| [NYC-Taxi](datasets/NYC-Taxi.md) | 美国纽约 | 出租车需求 / OD | 分区或网格 | 依论文而定 | 30/60 分钟 | MAE, RMSE, MAPE | 依论文而定 |
 
-跨论文对比时建议统一指标定义与缺失值掩码策略。
+<!-- END AUTO BENCHMARK -->
 
-### 自动趋势可视化
+按 [DCRNN 数据处理脚本](https://github.com/liyaguang/DCRNN/blob/master/scripts/generate_training_data.py)，按时间排序的样本窗口约按 70%、10%、20% 划分为训练、验证和测试集。请记录时间边界和缺失值掩码。纽约行程数据的聚合、预测步长和切分取决于具体研究。
 
-- 月度候选列表：`updates/monthly-paper-candidates.md`
-- 词云与Top术语：`updates/wordcloud/`
-- 年度热点与主题趋势：`updates/hotspots/`
-- 生成流水线：`.github/workflows/monthly-paper-search.yml`（产物变化时自动提PR待人工审核）
+## 0x08 研究趋势
+
+[查看交互趋势图](https://coolgiserz.github.io/Awesome-Traffic-Prediction/zh/trends/)。月度图表使用[待审核候选论文](updates/monthly-paper-candidates.md)。年度图表按论文 ID 去重，仅反映本库收录样本。
+
+最新月度论文标题词云：
+
+![月度论文词云](updates/wordcloud/monthly-paper-wordcloud-latest.png)
+
+最新 Top-K 术语频次图：
+
+![月度Top术语](updates/wordcloud/monthly-paper-wordcloud-topk-latest.png)
+
+按年份热点对比图：
+
+![年度热点趋势](updates/hotspots/yearly-hotspots-trend.png)
+
+按年份主题线图：
+
+![年度主题趋势](updates/hotspots/yearly-theme-trends.png)
 
 ## 贡献
 

@@ -3,7 +3,7 @@
     "id": "traffic-flow-prediction-with-big-data-a-deep-lea-2015",
     "year": 2015,
     "order": 1,
-    "section": "reviews",
+    "section": "deep_learning",
     "title": "Traffic Flow Prediction With Big Data: A Deep Learning Approach",
     "title_zh": null,
     "venue": "TITS",
@@ -30,7 +30,7 @@
     ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
-    "task_zh": null,
+    "task_zh": "交通流量预测",
     "method_tags": [
       "Autoencoder"
     ],
@@ -38,7 +38,7 @@
     "note_zh": null,
     "datasets": [],
     "layers": [
-      "survey"
+      "classic_baseline"
     ],
     "direction_tags": [],
     "featured": false,
@@ -46,7 +46,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -57,14 +57,11 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2015
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "notable",
       "role": "Early demonstration that stacked autoencoders beat classical baselines on traffic flow.",
-      "role_zh": null,
+      "role_zh": "用堆叠自编码器学习交通流特征，并与传统预测方法比较。",
       "track": "early_deep"
     }
   },
@@ -89,7 +86,7 @@
     "doi": "10.48550/arxiv.1506.04214",
     "arxiv_id": null,
     "openalex_id": "W1485009520",
-    "short_name": null,
+    "short_name": "ConvLSTM",
     "authors": [
       "Xingjian Shi",
       "Zhourong Chen",
@@ -100,7 +97,7 @@
     ],
     "affiliations": [],
     "task_en": "Nowcasting",
-    "task_zh": null,
+    "task_zh": "临近预报",
     "method_tags": [
       "RNN / LSTM"
     ],
@@ -116,7 +113,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -127,11 +124,11 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "notable",
       "role": "Introduced the ConvLSTM cell used by grid-based spatio-temporal models.",
-      "role_zh": null,
+      "role_zh": "提出 ConvLSTM 单元，用卷积保留网格序列中的空间结构，后续用于城市时空预测。",
       "track": "early_deep"
     }
   }

@@ -16,7 +16,7 @@ export function withBase(p = '/') {
 }
 
 /** Locale-aware route builder. en is unprefixed, zh lives under /zh/. */
-export function localePath(lang, p = '/') {
+export function localePath(lang: 'en' | 'zh', p = '/') {
   const clean = p.startsWith('/') ? p : `/${p}`;
   return lang === 'zh' ? withBase(`/zh${clean === '/' ? '/' : clean}`) : withBase(clean);
 }

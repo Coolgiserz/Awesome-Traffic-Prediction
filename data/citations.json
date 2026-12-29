@@ -1,5 +1,5 @@
 {
-  "_comment": "Dated citation snapshot. Not used at build time; committed so a number always carries the date it was true.",
+  "_comment": "Dated citation snapshot. The site displays the retrieval date so a number always carries the date it was true.",
   "source": "OpenAlex",
   "retrieved_at": "2026-11-24T14:48:23Z",
   "retrieved_on": "2026-11-24",

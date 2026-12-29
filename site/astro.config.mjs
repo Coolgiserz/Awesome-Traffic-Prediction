@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 
 /**
  * Deployment knobs are environment-driven so the same config works for:
- *   - local dev / preview      -> SITE_BASE default '/'
+ *   - local dev / preview      -> Project Pages path by default
  *   - GitHub Project Pages     -> SITE_BASE=/Awesome-Traffic-Prediction/
  *   - custom domain / user page-> SITE_BASE=/
  *

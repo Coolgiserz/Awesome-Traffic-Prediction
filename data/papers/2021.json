@@ -547,7 +547,7 @@
     "venue": "KDD",
     "venue_id": "kdd",
     "venue_type": "conference",
-    "paper_url": "https://dl.acm.org/doi/abs/10.1145/3447548.3467422",
+    "paper_url": "https://doi.org/10.1145/3447548.3467422",
     "alt_urls": {},
     "code_url": null,
     "code_links": [],
@@ -559,7 +559,7 @@
     "short_name": null,
     "authors": [],
     "affiliations": [],
-    "task_en": "Traffic forecasting",
+    "task_en": "Temporal network embedding",
     "task_zh": null,
     "method_tags": [
       "Embedding"
@@ -573,12 +573,13 @@
     "direction_tags": [],
     "featured": false,
     "in_digest": false,
-    "status": "dead_link",
+    "status": "active",
     "verification": {
       "checked_at": null,
       "link_ok": null,
       "metadata_source": "readme_migration",
-      "confidence": "low"
+      "confidence": "low",
+      "link_checked_at": "2026-12-29"
     },
     "provenance": {
       "source": "readme_migration",
@@ -587,12 +588,87 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
     }
+  },
+  {
+    "id": "spatial-temporal-fusion-graph-neural-networks-fo-2020",
+    "year": 2021,
+    "order": 11,
+    "section": "deep_learning",
+    "title": "Spatial-Temporal Fusion Graph Neural Networks for Traffic Flow Forecasting",
+    "title_zh": null,
+    "venue": "AAAI",
+    "venue_id": "aaai",
+    "venue_type": "conference",
+    "paper_url": "https://arxiv.org/abs/2012.09641",
+    "alt_urls": {},
+    "code_url": "https://github.com/MengzhangLI/STFGNN",
+    "code_links": [
+      {
+        "label": "code",
+        "url": "https://github.com/MengzhangLI/STFGNN",
+        "kind": "official"
+      }
+    ],
+    "data_url": null,
+    "project_url": null,
+    "doi": "10.1609/aaai.v35i5.16542",
+    "arxiv_id": "2012.09641",
+    "openalex_id": "W3174022889",
+    "short_name": "STFGNN",
+    "authors": [
+      "Mengzhang Li",
+      "Zhanxing Zhu"
+    ],
+    "affiliations": [],
+    "task_en": "Traffic flow prediction",
+    "task_zh": "交通流量预测",
+    "method_tags": [
+      "STGNN"
+    ],
+    "note_en": null,
+    "note_zh": null,
+    "datasets": [
+      "pems03",
+      "pems04",
+      "pems07",
+      "pems08"
+    ],
+    "layers": [
+      "sota_core"
+    ],
+    "direction_tags": [],
+    "featured": false,
+    "in_digest": false,
+    "status": "active",
+    "verification": {
+      "checked_at": "2026-12-29",
+      "link_ok": null,
+      "metadata_source": "manual",
+      "confidence": "high"
+    },
+    "provenance": {
+      "source": "readme_migration",
+      "readme_line": 156,
+      "legacy_id": null,
+      "migrated_at": "2026-11-24"
+    },
+    "created_at": "2026-11-24",
+    "updated_at": "2026-12-29",
+    "impact": {
+      "tier": "notable",
+      "role": "STFGNN: fuses multiple spatio-temporal similarity graphs inside one layer.",
+      "role_zh": "在同一层融合多种时空相似性图。",
+      "track": "graph_basics"
+    },
+    "alt_years": [
+      2020
+    ]
   }
 ]

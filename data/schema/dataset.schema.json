@@ -5,7 +5,9 @@
   "description": "Benchmark / data source record. One record per dataset, merged across mirrors and papers.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "signal_type", "region", "access_type"],
+  "required": ["id", "name", "signal_type", "region", "region_zh", "access_type", "url", "description_en", "description_zh"],
+  "if": {"required": ["local_doc"], "properties": {"local_doc": {"type": "string"}}},
+  "then": {"required": ["spatial_unit", "common_horizons_minutes", "metrics", "split_policy"]},
   "properties": {
     "id": {
       "type": "string",
@@ -18,6 +20,7 @@
     },
     "name_zh": {"type": ["string", "null"]},
     "aliases": {"type": "array", "items": {"type": "string"}},
+    "region_zh": {"type": "string"},
     "region": {
       "type": "string",
       "description": "City / province / region, e.g. Los Angeles, US; Bay Area, US; Xi'an, CN."
@@ -76,7 +79,7 @@
       "type": "string",
       "enum": ["open", "registration", "request", "charged", "unknown"]
     },
-    "url": {"type": ["string", "null"], "pattern": "^https?://"},
+    "url": {"type": "string", "pattern": "^https?://"},
     "local_doc": {
       "type": ["string", "null"],
       "pattern": "^datasets/.*\\.md$",

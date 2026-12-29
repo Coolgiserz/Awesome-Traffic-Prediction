@@ -44,7 +44,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -55,10 +55,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -118,7 +115,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -129,7 +126,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -151,14 +148,20 @@
     "alt_urls": {
       "paper-original": "https://arxiv.org/pdf/2206.09113.pdf"
     },
-    "code_url": null,
-    "code_links": [],
+    "code_url": "https://github.com/GestaltCogTeam/STEP",
+    "code_links": [
+      {
+        "label": "code",
+        "url": "https://github.com/GestaltCogTeam/STEP",
+        "kind": "official"
+      }
+    ],
     "data_url": null,
     "project_url": null,
     "doi": "10.1145/3534678.3539396",
     "arxiv_id": "2206.09113",
     "openalex_id": "W4283315029",
-    "short_name": null,
+    "short_name": "STEP",
     "authors": [
       "Zezhi Shao",
       "Zhao Zhang",
@@ -167,14 +170,19 @@
     ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
-    "task_zh": null,
+    "task_zh": "交通预测",
     "method_tags": [
-      "STGNN",
-      "Foundation Model"
+      "Self-Supervised",
+      "Transformer",
+      "STGNN"
     ],
     "note_en": null,
     "note_zh": null,
-    "datasets": [],
+    "datasets": [
+      "metr-la",
+      "pems-bay",
+      "pems04"
+    ],
     "layers": [
       "sota_core"
     ],
@@ -183,12 +191,13 @@
     ],
     "featured": false,
     "in_digest": false,
-    "status": "dead_link",
+    "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
       "link_ok": true,
       "metadata_source": "openalex",
-      "confidence": "high"
+      "confidence": "high",
+      "link_checked_at": "2026-12-29"
     },
     "provenance": {
       "source": "readme_migration",
@@ -197,11 +206,11 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "landmark",
-      "role": "STEP: pre-training for spatio-temporal graphs, the first step toward transferable ST models.",
-      "role_zh": "STEP：时空图的预训练范式，通往可迁移时空模型的第一步。",
+      "role": "Pretrains a masked time-series encoder to supply long-range context to a forecasting graph network.",
+      "role_zh": "先用掩码任务预训练时序编码器，再为预测图网络提供长期上下文。",
       "track": "foundation_model"
     }
   },
@@ -259,7 +268,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -270,7 +279,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -324,7 +333,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -335,7 +344,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -391,7 +400,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -402,7 +411,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -578,7 +587,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -589,7 +598,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -702,7 +711,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -713,7 +722,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -768,7 +777,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -779,7 +788,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -833,7 +842,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -844,7 +853,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -898,7 +907,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -909,7 +918,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -962,7 +971,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -973,7 +982,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1027,7 +1036,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1038,7 +1047,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1089,7 +1098,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1100,7 +1109,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1152,7 +1161,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1163,7 +1172,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1215,7 +1224,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1226,10 +1235,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1284,7 +1290,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1295,7 +1301,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1348,7 +1354,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1359,10 +1365,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1415,7 +1418,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1426,7 +1429,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1483,7 +1486,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1494,7 +1497,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1670,7 +1673,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1681,7 +1684,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1741,7 +1744,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1752,10 +1755,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1811,7 +1811,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1822,10 +1822,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1938,7 +1935,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1949,10 +1946,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -2004,7 +1998,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -2015,10 +2009,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -2252,7 +2243,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -2263,10 +2254,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -2316,7 +2304,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -2327,10 +2315,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -2506,7 +2491,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -2517,15 +2502,81 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2022
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
     }
+  },
+  {
+    "id": "deep-learning-for-spatio-temporal-data-mining-a-2020",
+    "year": 2022,
+    "order": 40,
+    "section": "reviews",
+    "title": "Deep Learning for Spatio-Temporal Data Mining: A Survey",
+    "title_zh": null,
+    "venue": "TKDE",
+    "venue_id": "tkde",
+    "venue_type": "journal",
+    "paper_url": "https://doi.org/10.1109/TKDE.2020.3025580",
+    "alt_urls": {
+      "paper-original": "https://ieeexplore.ieee.org/abstract/document/9204396/"
+    },
+    "code_url": null,
+    "code_links": [],
+    "data_url": null,
+    "project_url": null,
+    "doi": "10.1109/tkde.2020.3025580",
+    "arxiv_id": "1906.04928",
+    "openalex_id": null,
+    "short_name": null,
+    "authors": [
+      "Senzhang Wang",
+      "Jiannong Cao",
+      "Philip S. Yu"
+    ],
+    "affiliations": [],
+    "task_en": "Survey",
+    "task_zh": null,
+    "method_tags": [
+      "Survey"
+    ],
+    "note_en": null,
+    "note_zh": null,
+    "datasets": [],
+    "layers": [
+      "survey"
+    ],
+    "direction_tags": [],
+    "featured": false,
+    "in_digest": false,
+    "status": "active",
+    "verification": {
+      "checked_at": "2026-12-29",
+      "link_ok": null,
+      "metadata_source": "manual",
+      "confidence": "high",
+      "note": "IEEE TKDE 34(8), 2022. Online in 2020. The original URL slug is retained.",
+      "link_checked_at": "2026-12-29"
+    },
+    "provenance": {
+      "source": "readme_migration",
+      "readme_line": 65,
+      "legacy_id": null,
+      "migrated_at": "2026-11-24"
+    },
+    "created_at": "2026-11-24",
+    "updated_at": "2026-12-29",
+    "impact": {
+      "tier": "standard",
+      "role": null,
+      "role_zh": null,
+      "track": null
+    },
+    "alt_years": [
+      2020
+    ]
   }
 ]

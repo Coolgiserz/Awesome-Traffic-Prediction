@@ -6,6 +6,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ui, type Lang } from '../lib/i18n';
 import { lineage, stats } from '../lib/papers';
+import { localePath } from '../lib/url';
+import { Content as English } from '../../../research-lineage.md';
+import { Content as Chinese } from '../../../research-lineage.zh.md';
 
 interface Props {
   lang: Lang;
@@ -22,24 +25,26 @@ const timeline = lineage();
   route="lineage"
 >
   <div class="wrap" style="padding-top:28px">
-    <h2>{t.lineage.title}</h2>
+    <div class="guide">
+      {lang === 'zh' ? <Chinese /> : <English />}
+      <a href={localePath(lang, '/landmarks/')}>{t.landmarks.title} →</a>
+    </div>
+    <h2>{lang === 'zh' ? '按年阅读' : 'Browse by year'}</h2>
     <p class="section-lead">{t.lineage.lead} · {stats.minYear}–{stats.maxYear}</p>
 
-    <ol class="timeline">
+    <ol class="timeline" data-pagefind-ignore>
       {
         timeline.map((bucket) => (
           <li>
             <div class="year">
-              {bucket.year} <span class="pill">{bucket.papers.length}</span>
+              <a href={localePath(lang, `/papers/?y=${bucket.year}`)}>{bucket.year}</a> <span class="pill">{bucket.papers.length}</span>
             </div>
             <ul>
               {bucket.papers.map((p) => (
                 <li>
-                  {p.paperUrl ? (
-                    <a href={p.paperUrl} target="_blank" rel="noopener nofollow">{p.shortName || p.title}</a>
-                  ) : (
-                    p.shortName || p.title
-                  )}{' '}
+                  <a href={localePath(lang, `/papers/${p.id}/`)}>
+                    {p.shortName || (lang === 'zh' ? p.titleZh ?? p.title : p.title)}
+                  </a>{' '}
                   <span class="pill">{p.venue}</span>
                   {p.codeUrl && (
                     <a class="badge code" href={p.codeUrl} target="_blank" rel="noopener nofollow">
@@ -55,3 +60,9 @@ const timeline = lineage();
     </ol>
   </div>
 </BaseLayout>
+
+<style>
+  .guide { max-width: 84ch; margin-bottom: 36px; }
+  .guide :global(h2) { margin-top: 24px; font-size: 18px; }
+  .guide :global(ul) { padding-inline-start: 22px; }
+</style>

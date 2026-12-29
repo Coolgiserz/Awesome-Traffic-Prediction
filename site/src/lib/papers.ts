@@ -1,20 +1,23 @@
 /**
  * papers.ts — single accessor for the generated paper dataset.
  *
- * The JSON is produced by scripts/prepare-data.mjs (prebuild step) from either
- * data/papers/*.json or a README scrape. Pages must not import the repo files
+ * The JSON is produced by scripts/prepare-data.mjs (prebuild step) from
+ * the validated catalog under data/. Pages must not import the repo files
  * directly: Vite would either fail to resolve them (outside project root) or
  * bundle a second copy per page.
  */
+import { taskGroup, localizeTask, localizeMethodTag, localizeDirection } from './i18n';
 import generated from '../data/papers.generated.json';
 
 export interface CodeLink {
+  kind?: 'official' | 'reimplementation';
   label: string;
   url: string;
 }
 
 export interface Verification {
   checked_at?: string | null;
+  link_checked_at?: string | null;
   link_ok?: boolean | null;
   metadata_source?: string | null;
   confidence?: string | null;
@@ -37,6 +40,7 @@ export interface Impact {
 
 export interface Paper {
   id: string;
+  aliases: string[];
   lang: string | null;
   year: number | null;
   altYears: number[];
@@ -81,15 +85,12 @@ export interface Paper {
 }
 
 export interface Dataset {
-  generatedUtc: string;
   /** ISO date the citation snapshot was taken, so the UI can show its age. */
   citationsRetrievedOn: string | null;
   provenance: {
     source: string;
     files: string[];
-    degraded?: boolean;
-    en?: number;
-    zh?: number;
+    readmeCount: number;
   };
   count: number;
   papers: Paper[];
@@ -98,29 +99,33 @@ export interface Dataset {
 const data = generated as unknown as Dataset;
 
 export const provenance = data.provenance;
-export const generatedUtc = data.generatedUtc;
+
 export const citationsRetrievedOn = data.citationsRetrievedOn;
 
-/** Deduplicate by normalized title: the same paper can appear under both
- *  year-shifted headings or in both README languages after a merge. */
-function dedupe(list: Paper[]): Paper[] {
-  const seen = new Map<string, Paper>();
-  for (const p of list) {
-    const key = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '');
-    const prev = seen.get(key);
-    if (!prev) {
-      seen.set(key, p);
-      continue;
-    }
-    // Keep the richer record (more badges/links, has year).
-    const score = (x: Paper) =>
-      (x.codeUrl ? 2 : 0) + (x.dataUrl ? 1 : 0) + (x.year ? 1 : 0) + (x.paperUrl ? 1 : 0);
-    if (score(p) > score(prev)) seen.set(key, p);
-  }
-  return [...seen.values()];
+export const datasets = generated.datasets;
+export const datasetById = new Map(datasets.map(d => [d.id, d]));
+export const toolkits = generated.toolkits;
+export const groups = generated.groups;
+
+export function datasetTerms(ids: string[]): string[] {
+  return ids.flatMap((id) => {
+    const entry = datasetById.get(id);
+    return entry ? [entry.id, entry.name, ...(entry.aliases ?? [])] : [id];
+  });
 }
 
-export const papers: Paper[] = dedupe(data.papers).sort(
+export function paperKeywords(p: Paper): string {
+  return [
+    p.title, p.titleZh, p.shortName, ...p.aliases, p.venue, p.doi, p.arxivId, ...p.authors,
+    p.task, p.taskZh, localizeTask(p.task, 'zh'), taskGroup(p.task),
+    ...p.methodTags.flatMap(tag => [tag, localizeMethodTag(tag, 'zh')]),
+    ...p.directionTags.flatMap(tag => [localizeDirection(tag, 'en'), localizeDirection(tag, 'zh')]),
+    ...datasetTerms(p.datasets),
+  ].filter(Boolean).join(' ');
+}
+
+// IDs are validated before rendering. Never drop distinct records by title.
+export const papers: Paper[] = [...data.papers].sort(
   (a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title),
 );
 
@@ -130,7 +135,7 @@ export const years = [...new Set(papers.map((p) => p.year).filter(Boolean))].sor
 
 export const venues = [...new Set(papers.map((p) => p.venue))].sort();
 
-export const tasks = [...new Set(papers.map((p) => p.task))].sort();
+export const tasks = [...new Set(papers.map((p) => taskGroup(p.task)))].sort();
 
 export const methodTags = [...new Set(papers.flatMap((p) => p.methodTags))].sort();
 
@@ -162,7 +167,10 @@ export function byVenue(limit = 15): Array<[string, number]> {
 
 export function byTask(): Array<[string, number]> {
   const m = new Map<string, number>();
-  for (const p of papers) m.set(p.task, (m.get(p.task) ?? 0) + 1);
+  for (const p of papers) {
+    const group = taskGroup(p.task);
+    m.set(group, (m.get(group) ?? 0) + 1);
+  }
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
 
@@ -182,8 +190,7 @@ export function lineage(): Array<{ year: number; papers: Paper[] }> {
 /**
  * Index every paper by id for the detail route.
  *
- * Ids come from data/papers and are guaranteed unique (validated by
- * `migrate_readme_to_json.py --check`); a duplicate here would silently shadow
+ * Ids are validated by prepare-data.mjs; a duplicate here would silently shadow
  * a page, so the build-time generator is the one place that has to enforce it.
  */
 export const paperById: Map<string, Paper> = new Map(papers.map((p) => [p.id, p]));
