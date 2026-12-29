@@ -139,43 +139,38 @@ Ordering is significance first, then venue tier, then recency. Without the venue
 tier step a freshly-posted arXiv preprint outranks an AAAI paper of the same
 significance, which is exactly the failure this ordering exists to prevent.
 
-```bash
-# render 5 recent years, up to 12 entries each
-python3 scripts/render_curated_recent.py --recent-window-years 5
-
-# CI gate
-python3 scripts/render_curated_recent.py --recent-window-years 5 --check
-```
-
-- Input: `updates/curated/recent-papers.json`
-- Output targets:
-  - `README.md`
-  - `README.zh.md`
-- Controlled blocks:
-  - `<!-- START AUTO RECENT PAPERS --> ...`
-  - `<!-- START AUTO CURATED DIGEST TABLE --> ...`
-- Default behavior:
-  - Recent year blocks: latest 2 years in JSON (`--recent-window-years 2`)
-  - Digest rows: featured papers from latest 3 years (`--digest-window-years 3`)
-
-### Example
+### Full render and CI check
 
 ```bash
-python3 scripts/render_curated_recent.py \
-  --data updates/curated/recent-papers.json \
-  --readme-en README.md \
-  --readme-zh README.zh.md
+# Write both README auto-blocks using the repository's full-view configuration.
+python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0
+
+# Check without writing (the exact CI gate).
+python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check
 ```
 
-### Check-only mode (CI)
+- Inputs: `data/papers/*.json` (`--data-dir data/papers`) and
+  `data/venues.json` (`--venues data/venues.json`).
+- Output targets: `README.md` and `README.zh.md`; only the two marked auto-blocks
+  are replaced.
+- Without options the recent papers view is limited to the latest 3 years,
+  up to 12 entries per year. The digest cap defaults to 20 rows.
+  Passing 0 for both recent-year and per-year options renders all years and
+  all qualifying paper entries.
+- For a limited preview, render into temporary copies of both READMEs using
+  `--readme-en` and `--readme-zh`, e.g. with `--recent-window-years 5`.
+  Do not commit the limited preview over the full README files.
+
+### Migration regression checks
 
 ```bash
-python3 scripts/render_curated_recent.py \
-  --data updates/curated/recent-papers.json \
-  --readme-en README.md \
-  --readme-zh README.zh.md \
-  --check
+python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+python3 scripts/migrate_readme_to_json.py --all --check
 ```
+
+The migration must keep unchanged records byte-identical across dates; a new
+or changed record receives a new `updated_at`. The regression tests use
+isolated temporary data and do not modify the paper catalog.
 
 ## Monthly GitHub Action
 
@@ -202,7 +197,7 @@ python3 scripts/render_curated_recent.py \
 
 - Workflow file: `.github/workflows/curated-render-check.yml`
 - Trigger: pull requests (and pushes to `main`) that touch curated JSON, renderer script, or README files.
-- Check command: `python3 scripts/render_curated_recent.py --data updates/curated/recent-papers.json --check`
+- Check command: `python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check`
 
 ## `migrate_readme_to_json.py`
 

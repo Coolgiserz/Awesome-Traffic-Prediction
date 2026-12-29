@@ -766,7 +766,15 @@ def main() -> int:
                 record["provenance"]["migrated_at"] = today
             if not record["created_at"]:
                 record["created_at"] = today
-            record["updated_at"] = today
+            # Stamp updates only when the resulting record actually changes.
+            # Otherwise the same README produces different JSON on every date.
+            if (
+                not prev
+                or not prev.get("updated_at")
+                or {k: v for k, v in record.items() if k != "updated_at"}
+                != {k: v for k, v in prev.items() if k != "updated_at"}
+            ):
+                record["updated_at"] = today
             records.append(record)
             stats["records"] += 1
             stats["with_doi"] += 1 if record["doi"] else 0
