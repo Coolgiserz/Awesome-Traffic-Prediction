@@ -286,6 +286,22 @@
       ],
       "default": "active"
     },
+    "field_evidence": {
+      "type": "object",
+      "description": "Provenance of individual values. An existing entry protects that field from automatic edits.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "status", "checked_at"],
+        "properties": {
+          "source": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "pattern": "^https?://"},
+          "location": {"type": "string"},
+          "checked_at": {"type": "string", "format": "date"},
+          "status": {"enum": ["matched", "verified", "inferred", "pending_review", "conflict", "unavailable", "not_applicable"]}
+        }
+      }
+    },
     "verification": {
       "type": "object",
       "additionalProperties": false,

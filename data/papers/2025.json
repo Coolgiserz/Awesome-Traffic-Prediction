@@ -4,7 +4,7 @@
     "year": 2025,
     "order": 1,
     "section": "deep_learning",
-    "title": "GraphSparseNet: a Novel Method for Large Scale Trafffic Flow Prediction",
+    "title": "GraphSparseNet: a Novel Method for Large Scale Traffic Flow Prediction",
     "title_zh": null,
     "venue": "arXiv",
     "venue_id": "arxiv",
@@ -16,10 +16,15 @@
     "data_url": null,
     "project_url": null,
     "doi": null,
-    "arxiv_id": null,
+    "arxiv_id": "2502.19823",
     "openalex_id": null,
     "short_name": "GraphSparseNet",
-    "authors": [],
+    "authors": [
+      "Weiyang Kong",
+      "Kaiqi Wu",
+      "Sen Zhang",
+      "Yubao Liu"
+    ],
     "affiliations": [],
     "task_en": "Large-scale traffic flow prediction",
     "task_zh": "大规模交通流预测",
@@ -50,12 +55,32 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2502.19823v2",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "arxiv_id": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2502.19823",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "title": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2502.19823v2",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -80,7 +105,7 @@
     "data_url": null,
     "project_url": null,
     "doi": "10.48550/arxiv.2503.14980",
-    "arxiv_id": null,
+    "arxiv_id": "2503.14980",
     "openalex_id": "W4414902504",
     "short_name": "Contrastive Pre-training",
     "authors": [
@@ -125,6 +150,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "arxiv_id": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2503.14980",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -603,7 +636,14 @@
     "arxiv_id": "2503.13540v1",
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Weiyang Geng",
+      "Yiming Pan",
+      "Zhecong Xing",
+      "Dongyu Liu",
+      "Rui Liu",
+      "Yuan Zhu"
+    ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
     "task_zh": null,
@@ -635,12 +675,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2503.13540v1",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -798,7 +846,7 @@
     "project_url": null,
     "doi": "10.1016/j.neunet.2024.106900",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W4404443084",
     "short_name": "MR-UPF",
     "authors": [
       "Xu Zhang",
@@ -848,6 +896,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W4404443084",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -873,7 +929,7 @@
     "project_url": null,
     "doi": "10.1016/j.eswa.2024.125679",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W4404634789",
     "short_name": "BiST-IF",
     "authors": [
       "Piao Yu",
@@ -924,6 +980,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W4404634789",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-29T03:31:35.848566+00:00",
+  "generated_utc": "2026-12-29T06:49:14.066087+00:00",
   "topk": 12,
   "years": {
     "2015": [
@@ -199,26 +199,56 @@
     "2020": [
       {
         "term": "graph",
-        "count": 15
+        "count": 14
       },
       {
         "term": "flow",
-        "count": 10
-      },
-      {
-        "term": "convolutional",
         "count": 9
       },
       {
         "term": "traffic flow",
-        "count": 8
-      },
-      {
-        "term": "spatial-temporal",
         "count": 7
       },
       {
+        "term": "convolutional",
+        "count": 7
+      },
+      {
+        "term": "spatial-temporal",
+        "count": 6
+      },
+      {
         "term": "attention",
+        "count": 4
+      },
+      {
+        "term": "transformer",
+        "count": 3
+      },
+      {
+        "term": "spatio-temporal",
+        "count": 3
+      },
+      {
+        "term": "spatial",
+        "count": 3
+      },
+      {
+        "term": "temporal",
+        "count": 3
+      },
+      {
+        "term": "transfer",
+        "count": 2
+      },
+      {
+        "term": "gcn",
+        "count": 2
+      }
+    ],
+    "2021": [
+      {
+        "term": "graph",
         "count": 6
       },
       {
@@ -230,70 +260,40 @@
         "count": 4
       },
       {
-        "term": "transformer",
+        "term": "convolutional",
         "count": 3
       },
       {
-        "term": "gcn",
+        "term": "attention",
         "count": 3
-      },
-      {
-        "term": "spatial",
-        "count": 3
-      },
-      {
-        "term": "urban",
-        "count": 2
-      }
-    ],
-    "2021": [
-      {
-        "term": "graph",
-        "count": 6
-      },
-      {
-        "term": "spatio-temporal",
-        "count": 4
       },
       {
         "term": "gnn",
         "count": 3
       },
       {
-        "term": "temporal",
-        "count": 3
+        "term": "flow",
+        "count": 2
+      },
+      {
+        "term": "traffic flow",
+        "count": 2
+      },
+      {
+        "term": "spatial-temporal",
+        "count": 2
+      },
+      {
+        "term": "speed",
+        "count": 2
+      },
+      {
+        "term": "traffic speed",
+        "count": 2
       },
       {
         "term": "spatial",
         "count": 2
-      },
-      {
-        "term": "series",
-        "count": 2
-      },
-      {
-        "term": "convolutional",
-        "count": 2
-      },
-      {
-        "term": "survey",
-        "count": 1
-      },
-      {
-        "term": "attention",
-        "count": 1
-      },
-      {
-        "term": "wavenet",
-        "count": 1
-      },
-      {
-        "term": "considering",
-        "count": 1
-      },
-      {
-        "term": "dependencies",
-        "count": 1
       }
     ],
     "2022": [
@@ -307,7 +307,7 @@
       },
       {
         "term": "spatio-temporal",
-        "count": 9
+        "count": 10
       },
       {
         "term": "flow",
@@ -349,7 +349,7 @@
     "2023": [
       {
         "term": "graph",
-        "count": 7
+        "count": 8
       },
       {
         "term": "spatio-temporal",
@@ -358,6 +358,14 @@
       {
         "term": "flow",
         "count": 4
+      },
+      {
+        "term": "convolutional",
+        "count": 3
+      },
+      {
+        "term": "recurrent",
+        "count": 2
       },
       {
         "term": "traffic flow",
@@ -385,14 +393,6 @@
       },
       {
         "term": "contrastive learning",
-        "count": 2
-      },
-      {
-        "term": "information",
-        "count": 2
-      },
-      {
-        "term": "convolutional",
         "count": 2
       }
     ],
@@ -453,7 +453,7 @@
       },
       {
         "term": "traffic flow",
-        "count": 8
+        "count": 9
       },
       {
         "term": "spatio-temporal",
@@ -547,5 +547,5 @@
       }
     ]
   },
-  "source_hash": "0368c335186d7956f35a08b91b4f32d3720661f21f68d3d46029e6d50c9b54cc"
+  "source_hash": "13665bbe41e3f2e9e8900d8439608cc855a3ef8e8b1313399907f9e0806acdb2"
 }

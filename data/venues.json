@@ -485,6 +485,15 @@
     ]
   },
   {
+    "id": "tkdd",
+    "short_name": "TKDD",
+    "tier": "mid",
+    "type": "journal",
+    "aliases": [
+      "acm transactions on knowledge discovery from data"
+    ]
+  },
+  {
     "id": "tkde",
     "short_name": "TKDE",
     "tier": "top",
@@ -492,6 +501,15 @@
     "aliases": [
       "tkde",
       "ieee transactions on knowledge and data engineering"
+    ]
+  },
+  {
+    "id": "transportmetrica-b",
+    "short_name": "Transportmetrica B",
+    "tier": "mid",
+    "type": "journal",
+    "aliases": [
+      "transportmetrica b: transport dynamics"
     ]
   },
   {

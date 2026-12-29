@@ -1,94 +1,84 @@
-name: Monthly Paper Search
+name: Discover paper candidates
 
 on:
   schedule:
-    - cron: "0 2 1 * *"
+    - cron: "0 2 * * 1"
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+
+concurrency:
+  group: paper-discovery
+  cancel-in-progress: false
 
 jobs:
   refresh-paper-candidates:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
         with:
-          python-version: "3.x"
-
-      - name: Install dependencies
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search by topic and citations and compare with the catalog
+        shell: bash
         run: |
-          python -m pip install --upgrade pip
-          pip install wordcloud matplotlib
-
-      - name: Validate domain config
-        run: |
+          python3 -m pip install "jsonschema>=4.18,<5" wordcloud matplotlib
           python3 scripts/validate_domain_config.py scripts/configs/traffic-monthly.json
-
-      - name: Run monthly search
-        run: |
-          mkdir -p updates
           python3 scripts/paper_search.py \
-            --config scripts/configs/traffic-monthly.json \
-            --out /tmp/monthly_papers.md \
-            --report-json /tmp/monthly_papers_report.json
-
-          cp README.md README.zh.md "$RUNNER_TEMP/"
-          python3 scripts/render_curated_recent.py \
-            --readme-en "$RUNNER_TEMP/README.md" --readme-zh "$RUNNER_TEMP/README.zh.md"
-          python3 scripts/dedupe_readme_papers.py \
-            --input /tmp/monthly_papers.md \
-            --readme "$RUNNER_TEMP/README.md" "$RUNNER_TEMP/README.zh.md" \
-            --out /tmp/monthly_papers_dedup.md \
-            --report-json /tmp/monthly_papers_dedup_report.json
-
-          {
-            echo "# Monthly Paper Candidates"
-            echo
-            echo "Generated on: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-            echo
-            echo "These are auto-collected candidates after README dedup (title + DOI keys). Please manually verify relevance and quality before adding them to data/papers."
-            echo
-            cat /tmp/monthly_papers_dedup.md
-            echo
-          } > updates/monthly-paper-candidates.md
-
-      - name: Generate word cloud
-        run: |
-          python3 scripts/paper_wordcloud.py \
-            --input updates/monthly-paper-candidates.md \
-            --out-dir updates/wordcloud \
-            --prefix monthly-paper-wordcloud \
-            --extra-noise "paper,traffic,forecasting,prediction,method,model,framework"
-
-      - name: Detect changes
-        id: changes
-        run: |
-          if git diff --quiet -- updates/monthly-paper-candidates.md updates/wordcloud; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Create pull request
-        if: steps.changes.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v6
+            --config scripts/configs/traffic-monthly.json --arxiv-max-pages 1 \
+            --catalog data/papers --decisions updates/reviews/decisions.json \
+            --candidates updates/candidates/pending.json \
+            --report-json "$RUNNER_TEMP/discovery.json" \
+            --out "$RUNNER_TEMP/papers.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/render_curated_recent.py
+          python3 scripts/check_catalog.py
+      - uses: actions/upload-artifact@v4
         with:
-          commit-message: "chore: refresh monthly paper candidates and visuals"
+          name: discovery-report
+          path: ${{ runner.temp }}/discovery.json
+          if-no-files-found: error
+      - name: Prepare the review summary and candidate visuals
+        id: review
+        run: |
+          if [ ! -s "$RUNNER_TEMP/papers.md" ]; then
+            echo "No candidates. Keep the previous queue." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "# Paper candidates"
+            echo
+            echo "Review [matches and evidence](candidates/pending.json) before adding papers to the catalog."
+            echo
+            cat "$RUNNER_TEMP/papers.md"
+          } > updates/monthly-paper-candidates.md
+          if grep -qE '^[0-9]+\. ' "$RUNNER_TEMP/papers.md"; then
+            python3 scripts/paper_wordcloud.py \
+              --input updates/monthly-paper-candidates.md \
+              --out-dir updates/wordcloud --prefix monthly-paper-wordcloud \
+              --extra-noise "paper,traffic,forecasting,prediction,method,model,framework"
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: peter-evans/create-pull-request@v6
+        if: steps.review.outputs.ready == 'true'
+        with:
+          commit-message: "chore: refresh paper candidates and visuals"
           branch: automation/monthly-paper-refresh
           base: main
-          title: "chore: refresh monthly paper candidates and visuals"
+          add-paths: |
+            updates/candidates/pending.json
+            updates/monthly-paper-candidates.md
+            updates/wordcloud/
+          title: "chore: review paper candidates and possible publication upgrades"
           body: |
-            This PR was generated automatically by the monthly refresh workflow.
-
-            Updated artifacts:
-            - `updates/monthly-paper-candidates.md`
-            - `updates/wordcloud/*`
-
-            Please review candidate relevance before merging.
+            Review the matches, conflicts and sources in updates/candidates/pending.json.
+            The [discovery report](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) lists source failures and duplicates.
+            Merging this queue leaves the published catalog unchanged.
           delete-branch: true

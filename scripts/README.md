@@ -2,13 +2,17 @@
 
 Run these commands from the repository root. The [contribution guide](../CONTRIBUTION.md) describes the catalog and review process.
 
+## Reusable package
+
+[PaperKit](paperkit/README.md) installs independently with `python3.12 -m pip install ./scripts`. It includes the metadata parsers, HTTP client, search, comparison, citation snapshots and field evidence. The library accepts other disciplines without this repository. Run the offline [astronomy example](examples/astronomy.json) with [sample results](examples/results.json) to test a different subject. The scripts below provide the catalog-specific paths and defaults.
+
 ## `check_catalog.py`
 
 Install `jsonschema` in your Python environment. The validator checks paper and resource schemas, foreign keys, citation references, implementation URLs, duplicate identifiers, landmark annotations and complete yearly lists in both languages. It runs offline. Pass a local Git ref to see changes to the set of published IDs.
 
 ```sh
 python3 scripts/check_catalog.py
-python3 scripts/check_catalog.py --compare origin/main
+python3 scripts/check_catalog.py --compare origin/main --quality /tmp/quality.json
 ```
 
 ## `yearly_hotspots.py`
@@ -50,7 +54,8 @@ python3 scripts/paper_search.py \
 ```bash
 python3 scripts/paper_search.py \
   --config scripts/configs/traffic-monthly.json \
-  --out /tmp/traffic_papers.md \
+  --catalog data/papers --decisions updates/reviews/decisions.json \
+  --candidates /tmp/pending.json --out /tmp/traffic_papers.md \
   --report-json /tmp/traffic_papers_report.json
 ```
 
@@ -84,7 +89,7 @@ python3 scripts/paper_search.py \
 
 - Schema reference: `scripts/configs/domain-config-v2.schema.json`
 - Logic guide: `scripts/configs/README.md`
-- Traffic monthly workflow config: `scripts/configs/traffic-monthly.json`
+- Traffic discovery workflow config: `scripts/configs/traffic-monthly.json`
 
 ## `validate_domain_config.py`
 
@@ -97,6 +102,8 @@ python3 scripts/validate_domain_config.py scripts/configs/traffic-monthly.json
 ```
 
 ## `dedupe_readme_papers.py`
+
+Legacy import utility for external Markdown lists. The discovery workflow checks structured catalog records directly.
 
 Deduplicates candidate paper lists against existing README entries using dual keys:
 
@@ -163,19 +170,22 @@ python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 
 These tests use temporary inputs for migration dates, field validation, annual coverage, metadata checks and counting. They leave the catalog untouched.
 
-## Monthly GitHub Action
+## Automated discovery and review
 
-- Workflow file: `.github/workflows/monthly-paper-search.yml`
-- Schedule: monthly at `02:00 UTC` on day 1 (`cron: 0 2 1 * *`)
-- Pipeline:
-  1. Validate domain config (`scripts/validate_domain_config.py`)
-  2. Search candidate papers (`scripts/paper_search.py --config scripts/configs/traffic-monthly.json`)
-  3. Deduplicate against README (`scripts/dedupe_readme_papers.py`, title + DOI)
-  4. Write `updates/monthly-paper-candidates.md`
-  5. Generate candidate word clouds and term charts
-- Word cloud outputs: `updates/wordcloud/monthly-paper-wordcloud-latest.png` and monthly archive png.
-- Top-K terms chart: `updates/wordcloud/monthly-paper-wordcloud-topk-latest.png`
-- The workflow opens a pull request when outputs change.
+[Discovery](../.github/workflows/monthly-paper-search.yml) runs on Monday at 02:00 UTC and on demand. It reads [subject rules](configs/traffic-monthly.json), queries OpenAlex, arXiv and Crossref and looks up papers citing catalog landmarks. The file names for the candidate digest and monthly word cloud stay compatible with the site.
+
+1. Compare search results with all catalog years, including DOI and arXiv identifiers embedded in primary links. Flag conflicting bylines and publisher versions for review before limiting the number of new candidates.
+2. Read the job artifact for source failures and duplicate decisions. The queue PR has a short human-readable list and structured matches in `updates/candidates/pending.json`. Only new titles feed the candidate word cloud. An empty run leaves the previous files in place.
+3. Check each work against the original byline, complete citation and implementation links. Store the chosen outcome in [decisions.json](../updates/reviews/decisions.json). Use one row per candidate ID, a reason and an ISO review date. The [schema](../data/schema/decisions.schema.json) supports `accept`, `reject`, `defer`, `merge`, `upgrade` and `related`. The last three require the existing paper ID. A rejection suppresses that identity in later searches. Changed identity evidence can yield a new candidate ID.
+4. Edit the formal JSON records in a reviewed catalog PR. An acceptance alone never inserts a paper. Retain the published ID when correcting publication years and file journal articles under their formal issue year. Rerun the catalog and site checks.
+
+## 元数据与审核
+
+通用命令和接口见 [PaperKit 使用说明](paperkit/README.md)。交通领域的检索策略放在 [检索配置](configs/traffic-monthly.json)。换领域时可复制 [天文学样例](examples/astronomy.json)，替换主题词和规则。工具包可在任意目录安装运行。
+
+每周一检索论文，候选和版本冲突通过独立 PR 审核。每周二、论文或快照变化时，[补全任务](../.github/workflows/metadata-enrichment.yml) 检查空字段，生成带证据的 PR。审核记录不会自动写入正式论文库。更新正式数据并合并后，原有工作流会重建双语目录、引用快照、年度图表、静态站点和搜索索引。
+
+查看 Actions 的 `catalog-quality` 获取字段覆盖率和缺失清单，`metadata-review` 包含补全建议、冲突和来源错误，`discovery-report` 列出候选、排重结果和失败的查询。未匹配、查询失败和已确认无数据应分别核查。
 
 ## README Sync GitHub Action
 
@@ -202,28 +212,17 @@ Review the proposed changes and the `URL_FIXES` mapping before writing any recor
 
 ## `enrich_openalex.py`
 
-Fills metadata the README never carried: DOI, OpenAlex work id, author list, venue type,
-and verification stamps. OpenAlex is queried first; Crossref is the fallback when
-OpenAlex rate-limits (HTTP 429), which happens often on shared CI IPs.
+A thin wrapper for PaperKit with the local paper directory and citation snapshot. Identifiers from URLs can guide a lookup. A compatible OpenAlex snapshot supplies its dated work ID, never an incomplete list of affiliated authors. A pinned arXiv record uses that exact version for attribution. For a title-only lookup, require the same normalized title, DOI and ordered byline from both Crossref and OpenAlex.
 
-- Only metadata fields are written. Notes, tags, layers and featured flags are untouched.
-- `verification.metadata_source` records which provider answered, so a later run can
-  skip already-verified records.
-- Existing primary links are preserved. A new DOI may fill an empty URL. A metadata match updates `checked_at`. Only a separate paper URL check should set `link_ok` and `link_checked_at`.
-
-```bash
-# coverage report, no network
+```sh
 python3 scripts/enrich_openalex.py --report
-
-# enrich (dry run first, then --apply)
-python3 scripts/enrich_openalex.py --limit 40
-python3 scripts/enrich_openalex.py --apply
-
-# re-verify records that were already stamped
-python3 scripts/enrich_openalex.py --apply --refresh --year 2026
+python3 scripts/enrich_openalex.py --offline --report-json /tmp/snapshot-suggestions.json
+python3 scripts/enrich_openalex.py --limit 40 --report-json /tmp/suggestions.json
+python3 scripts/enrich_openalex.py --apply --report-json /tmp/changes.json
+python3 scripts/enrich_openalex.py --refresh --year 2020 --report-json /tmp/recheck.json
 ```
 
-The importer and metadata enrichment scripts use the Python standard library.
+The writer only fills blank identifiers and author lists. Existing field evidence protects a value from automated changes. A link check keeps its own date. Review version, venue and date corrections separately. Use `field_evidence` for a source URL, observation date, verification status and optional page or section. Keep the entire author order. Do not derive a byline from affiliation lists or use automatically assigned topics as author keywords.
 
 ## `check_venue_consistency.py`
 

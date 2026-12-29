@@ -1,10 +1,14 @@
 {
   "source": "OpenAlex",
   "retrieved_on": "2026-12-29",
-  "count": 143,
+  "count": 168,
   "institutions": {
     "I101407740": {
       "name": "Chandigarh University",
+      "type": "education"
+    },
+    "I102322142": {
+      "name": "Rutgers, The State University of New Jersey",
       "type": "education"
     },
     "I103635307": {
@@ -17,6 +21,10 @@
     },
     "I106165777": {
       "name": "University of Central Florida",
+      "type": "education"
+    },
+    "I107077323": {
+      "name": "Worcester Polytechnic Institute",
       "type": "education"
     },
     "I110440473": {
@@ -67,6 +75,10 @@
       "name": "University of Iowa",
       "type": "education"
     },
+    "I126520041": {
+      "name": "University of Science and Technology of China",
+      "type": "education"
+    },
     "I1282105669": {
       "name": "Argonne National Laboratory",
       "type": "facility"
@@ -94,6 +106,10 @@
     "I130769515": {
       "name": "Pennsylvania State University",
       "type": "education"
+    },
+    "I1316064682": {
+      "name": "LinkedIn (United States)",
+      "type": "company"
     },
     "I1319829091": {
       "name": "Ohio Department of Transportation",
@@ -239,12 +255,20 @@
       "name": "Tianjin University",
       "type": "education"
     },
+    "I164389053": {
+      "name": "Fordham University",
+      "type": "education"
+    },
     "I165143802": {
       "name": "The University of Queensland",
       "type": "education"
     },
     "I165779595": {
       "name": "The University of Melbourne",
+      "type": "education"
+    },
+    "I165932596": {
+      "name": "National University of Singapore",
       "type": "education"
     },
     "I16609230": {
@@ -277,6 +301,10 @@
     },
     "I172980758": {
       "name": "Kennesaw State University",
+      "type": "education"
+    },
+    "I174167972": {
+      "name": "British Columbia Institute of Technology",
       "type": "education"
     },
     "I176601375": {
@@ -349,6 +377,14 @@
     },
     "I204250578": {
       "name": "University of California, Irvine",
+      "type": "education"
+    },
+    "I204831749": {
+      "name": "Southwestern University of Finance and Economics",
+      "type": "education"
+    },
+    "I204983213": {
+      "name": "Harbin Institute of Technology",
       "type": "education"
     },
     "I205237279": {
@@ -463,6 +499,10 @@
       "name": "University of California San Diego",
       "type": "education"
     },
+    "I37461747": {
+      "name": "Wuhan University",
+      "type": "education"
+    },
     "I37796252": {
       "name": "Beijing University of Technology",
       "type": "education"
@@ -490,6 +530,10 @@
     "I4210087059": {
       "name": "Technology Innovation Institute",
       "type": "facility"
+    },
+    "I4210087772": {
+      "name": "National Computer Network Emergency Response Technical Team/Coordination Center of Chinar",
+      "type": "nonprofit"
     },
     "I4210090176": {
       "name": "Institute of Computing Technology",
@@ -527,13 +571,25 @@
       "name": "Institute of Automation",
       "type": "facility"
     },
+    "I4210112270": {
+      "name": "Qingdao Academy of Intelligent Industries",
+      "type": "facility"
+    },
     "I4210113369": {
       "name": "Microsoft Research Asia (China)",
       "type": "company"
     },
+    "I4210114105": {
+      "name": "Tsinghua–Berkeley Shenzhen Institute",
+      "type": "facility"
+    },
     "I4210116924": {
       "name": "Chinese University of Hong Kong, Shenzhen",
       "type": "education"
+    },
+    "I4210118728": {
+      "name": "State Key Laboratory of Information Engineering in Surveying Mapping and Remote Sensing",
+      "type": "facility"
     },
     "I4210121459": {
       "name": "Pôle Léonard de Vinci",
@@ -555,6 +611,10 @@
       "name": "Neusoft (China)",
       "type": "company"
     },
+    "I4210136793": {
+      "name": "Peng Cheng Laboratory",
+      "type": "facility"
+    },
     "I4210137853": {
       "name": "Toyota Motor Corporation (Japan)",
       "type": "company"
@@ -569,6 +629,10 @@
     },
     "I4210142748": {
       "name": "Shandong Academy of Sciences",
+      "type": "education"
+    },
+    "I4210143016": {
+      "name": "Changchun Institute of Technology",
       "type": "education"
     },
     "I4210145761": {
@@ -634,6 +698,10 @@
     "I4405253479": {
       "name": "National Supercomputing Center in Jinan",
       "type": "facility"
+    },
+    "I4405259410": {
+      "name": "Meituan (China)",
+      "type": "company"
     },
     "I4405261251": {
       "name": "The Hong Kong University of Science and Technology (Guangzhou)",
@@ -2339,11 +2407,277 @@
       ]
     },
     {
+      "id": "context-aware-forecasting-for-multivariate-stati-2019",
+      "title": "Context-aware Forecasting for Multivariate Stationary Time-series",
+      "openalex_id": "W2912212343",
+      "cited_by_count": 2,
+      "authorships": []
+    },
+    {
+      "id": "urban-flow-prediction-from-spatiotemporal-data-u-2020",
+      "title": "Urban flow prediction from spatiotemporal data using machine learning: A survey",
+      "openalex_id": "W3000301417",
+      "cited_by_count": 354,
+      "authorships": [
+        {
+          "name": "Peng Xie",
+          "author_id": "A5101541956",
+          "institutions": [
+            "I4800084"
+          ]
+        },
+        {
+          "name": "Tianrui Li",
+          "author_id": "A5070559820",
+          "institutions": [
+            "I4800084"
+          ]
+        },
+        {
+          "name": "Jia Liu",
+          "author_id": "A5100409694",
+          "institutions": [
+            "I4800084"
+          ]
+        },
+        {
+          "name": "Shengdong Du",
+          "author_id": "A5101568332",
+          "institutions": [
+            "I4800084"
+          ]
+        },
+        {
+          "name": "Xin Yang",
+          "author_id": "A5059699243",
+          "institutions": [
+            "I204831749"
+          ]
+        },
+        {
+          "name": "Junbo Zhang",
+          "author_id": "A5100778479",
+          "institutions": [
+            "I4210103986",
+            "I4800084"
+          ]
+        }
+      ]
+    },
+    {
       "id": "spatial-temporal-transformer-networks-for-traffi-2020",
       "title": "Spatial-Temporal Transformer Networks for Traffic Flow Forecasting",
       "openalex_id": "W3000386982",
       "cited_by_count": 855,
       "authorships": []
+    },
+    {
+      "id": "bayesian-spatio-temporal-graph-convolutional-net-2020",
+      "title": "Bayesian Spatio-Temporal Graph Convolutional Network for Traffic Forecasting",
+      "openalex_id": "W3092860095",
+      "cited_by_count": 23,
+      "authorships": [
+        {
+          "name": "Jun Fu",
+          "author_id": "A5049402891",
+          "institutions": [
+            "I126520041"
+          ]
+        },
+        {
+          "name": "Wei Gang Zhou",
+          "author_id": "A5101665888",
+          "institutions": [
+            "I126520041"
+          ]
+        },
+        {
+          "name": "Zhibo Chen",
+          "author_id": "A5079572598",
+          "institutions": [
+            "I126520041"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic-transformer-2020",
+      "title": "Traffic transformer: Capturing the continuity and periodicity of time series for traffic forecasting",
+      "openalex_id": "W3034749137",
+      "cited_by_count": 481,
+      "authorships": [
+        {
+          "name": "Ling Cai",
+          "author_id": "A5077183319",
+          "institutions": [
+            "I154570441"
+          ]
+        },
+        {
+          "name": "Krzysztof Janowicz",
+          "author_id": "A5110930512",
+          "institutions": [
+            "I154570441"
+          ]
+        },
+        {
+          "name": "Gengchen Mai",
+          "author_id": "A5036007312",
+          "institutions": [
+            "I154570441"
+          ]
+        },
+        {
+          "name": "Bo Yan",
+          "author_id": "A5077311323",
+          "institutions": [
+            "I1316064682"
+          ]
+        },
+        {
+          "name": "Rui Zhu",
+          "author_id": "A5082809671",
+          "institutions": [
+            "I154570441"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic-prediction-in-optical-networks-using-gra-2020",
+      "title": "Traffic Prediction in Optical Networks Using Graph Convolutional Generative Adversarial Networks",
+      "openalex_id": "W3088014635",
+      "cited_by_count": 46,
+      "authorships": [
+        {
+          "name": "Connor Vinchoff",
+          "author_id": "A5054321204",
+          "institutions": [
+            "I174167972"
+          ]
+        },
+        {
+          "name": "Nathan Chung",
+          "author_id": "A5082827613",
+          "institutions": [
+            "I174167972"
+          ]
+        },
+        {
+          "name": "Tyler Gordon",
+          "author_id": "A5051060605",
+          "institutions": [
+            "I174167972"
+          ]
+        },
+        {
+          "name": "Liam Lyford",
+          "author_id": "A5065610239",
+          "institutions": [
+            "I174167972"
+          ]
+        },
+        {
+          "name": "Michał Aibin",
+          "author_id": "A5002311527",
+          "institutions": [
+            "I174167972"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spatio-temporal-graph-structure-learning-for-tra-2020",
+      "title": "Spatio-Temporal Graph Structure Learning for Traffic Forecasting",
+      "openalex_id": "W2998436408",
+      "cited_by_count": 373,
+      "authorships": [
+        {
+          "name": "Qi Zhang",
+          "author_id": "A5100665629",
+          "institutions": [
+            "I19820366"
+          ]
+        },
+        {
+          "name": "Jianlong Chang",
+          "author_id": "A5038083485",
+          "institutions": [
+            "I19820366"
+          ]
+        },
+        {
+          "name": "Gaofeng Meng",
+          "author_id": "A5100675867",
+          "institutions": [
+            "I19820366"
+          ]
+        },
+        {
+          "name": "Shiming Xiang",
+          "author_id": "A5040673285",
+          "institutions": [
+            "I19820366"
+          ]
+        },
+        {
+          "name": "Chunhong Pan",
+          "author_id": "A5100435212",
+          "institutions": [
+            "I19820366"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-geo-contextual-embeddings-for-commuting-2020",
+      "title": "Learning Geo-Contextual Embeddings for Commuting Flow Prediction",
+      "openalex_id": "W3023401249",
+      "cited_by_count": 133,
+      "authorships": [
+        {
+          "name": "Zhicheng Liu",
+          "author_id": "A5025271431",
+          "institutions": [
+            "I76569877"
+          ]
+        },
+        {
+          "name": "Fábio Miranda",
+          "author_id": "A5083220583",
+          "institutions": [
+            "I57206974"
+          ]
+        },
+        {
+          "name": "Weiting Xiong",
+          "author_id": "A5100988130",
+          "institutions": [
+            "I76569877"
+          ]
+        },
+        {
+          "name": "Junyan Yang",
+          "author_id": "A5021628863",
+          "institutions": [
+            "I76569877"
+          ]
+        },
+        {
+          "name": "Qiao Wang",
+          "author_id": "A5100442085",
+          "institutions": [
+            "I76569877"
+          ]
+        },
+        {
+          "name": "Claudio T. Silva",
+          "author_id": "A5003584200",
+          "institutions": [
+            "I57206974"
+          ]
+        }
+      ]
     },
     {
       "id": "spatial-temporal-synchronous-graph-convolutional-2020",
@@ -2377,6 +2711,153 @@
           "author_id": "A5065949777",
           "institutions": [
             "I21193070"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stgat-2020",
+      "title": "STGAT: Spatial-Temporal Graph Attention Networks for Traffic Flow Forecasting",
+      "openalex_id": "W3045202147",
+      "cited_by_count": 171,
+      "authorships": [
+        {
+          "name": "Xiangyuan Kong",
+          "author_id": "A5059157065",
+          "institutions": [
+            "I21193070"
+          ]
+        },
+        {
+          "name": "Weiwei Xing",
+          "author_id": "A5007723033",
+          "institutions": [
+            "I21193070"
+          ]
+        },
+        {
+          "name": "Xiang Wei",
+          "author_id": "A5053261798",
+          "institutions": [
+            "I21193070"
+          ]
+        },
+        {
+          "name": "Peng Bao",
+          "author_id": "A5101687575",
+          "institutions": [
+            "I21193070"
+          ]
+        },
+        {
+          "name": "Jian Zhang",
+          "author_id": "A5101989604",
+          "institutions": [
+            "I21193070"
+          ]
+        },
+        {
+          "name": "Wei Bing Lu",
+          "author_id": "A5100627858",
+          "institutions": [
+            "I21193070"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-wide-traffic-flow-forecasting-using-a-deep-2020",
+      "title": "City-Wide Traffic Flow Forecasting Using a Deep Convolutional Neural Network",
+      "openalex_id": "W2999045768",
+      "cited_by_count": 90,
+      "authorships": [
+        {
+          "name": "Shangyu Sun",
+          "author_id": "A5106406290",
+          "institutions": [
+            "I37461747",
+            "I4210118728"
+          ]
+        },
+        {
+          "name": "Huayi Wu",
+          "author_id": "A5030670883",
+          "institutions": [
+            "I37461747",
+            "I4210118728"
+          ]
+        },
+        {
+          "name": "Longgang Xiang",
+          "author_id": "A5089044672",
+          "institutions": [
+            "I37461747",
+            "I4210118728"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-is-the-human-mobility-in-a-new-city-transfe-2020",
+      "title": "What is the Human Mobility in a New City: Transfer Mobility Knowledge Across Cities",
+      "openalex_id": "W3012808657",
+      "cited_by_count": 82,
+      "authorships": [
+        {
+          "name": "Tianfu He",
+          "author_id": "A5019034106",
+          "institutions": [
+            "I204983213"
+          ]
+        },
+        {
+          "name": "Yanhua Li",
+          "author_id": "A5100630059",
+          "institutions": [
+            "I107077323"
+          ]
+        },
+        {
+          "name": "Song Li",
+          "author_id": "A5005759517",
+          "institutions": [
+            "I4405259410"
+          ]
+        },
+        {
+          "name": "Hui Xin He",
+          "author_id": "A5048182595",
+          "institutions": [
+            "I204983213"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic-graph-convolutional-recurrent-neural-net-2020",
+      "title": "Traffic Graph Convolutional Recurrent Neural Network: A Deep Learning Framework for Network-Scale Traffic Learning and Forecasting",
+      "openalex_id": "W2996451395",
+      "cited_by_count": 1166,
+      "authorships": [
+        {
+          "name": "Zhiyong Cui",
+          "author_id": "A5045024616",
+          "institutions": [
+            "I201448701"
+          ]
+        },
+        {
+          "name": "Ruimin Ke",
+          "author_id": "A5049143775",
+          "institutions": [
+            "I201448701"
+          ]
+        },
+        {
+          "name": "Yinhai Wang",
+          "author_id": "A5012268687",
+          "institutions": [
+            "I201448701"
           ]
         }
       ]
@@ -2461,6 +2942,577 @@
       ]
     },
     {
+      "id": "constgat-2020",
+      "title": "ConSTGAT: Contextual Spatial-Temporal Graph Attention Network for Travel Time Estimation at Baidu Maps",
+      "openalex_id": "W3080344546",
+      "cited_by_count": 216,
+      "authorships": [
+        {
+          "name": "Xiaomin Fang",
+          "author_id": "A5072385246",
+          "institutions": [
+            "I98301712"
+          ]
+        },
+        {
+          "name": "Jizhou Huang",
+          "author_id": "A5005312000",
+          "institutions": [
+            "I98301712"
+          ]
+        },
+        {
+          "name": "Fan Wang",
+          "author_id": "A5088784958",
+          "institutions": [
+            "I98301712"
+          ]
+        },
+        {
+          "name": "Lingke Zeng",
+          "author_id": null,
+          "institutions": [
+            "I98301712"
+          ]
+        },
+        {
+          "name": "Haijin Liang",
+          "author_id": "A5048582949",
+          "institutions": [
+            "I98301712"
+          ]
+        },
+        {
+          "name": "Haifeng Wang",
+          "author_id": "A5100386394",
+          "institutions": [
+            "I98301712"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic-flow-imputation-using-parallel-data-and-2020",
+      "title": "Traffic Flow Imputation Using Parallel Data and Generative Adversarial Networks",
+      "openalex_id": "W2941466173",
+      "cited_by_count": 172,
+      "authorships": [
+        {
+          "name": "Yuanyuan Chen",
+          "author_id": "A5100437870",
+          "institutions": [
+            "I19820366",
+            "I4210112150",
+            "I4210165038",
+            "I4391767837"
+          ]
+        },
+        {
+          "name": "Yisheng Lv",
+          "author_id": "A5116804599",
+          "institutions": [
+            "I19820366",
+            "I4210112150",
+            "I4210112270",
+            "I4391767837"
+          ]
+        },
+        {
+          "name": "Fei–Yue Wang",
+          "author_id": "A5113600509",
+          "institutions": [
+            "I19820366",
+            "I4210112150",
+            "I4210112270",
+            "I4391767837"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic-flow-prediction-via-spatial-temporal-gra-2020",
+      "title": "Traffic Flow Prediction via Spatial Temporal Graph Neural Network",
+      "openalex_id": "W3012562343",
+      "cited_by_count": 831,
+      "authorships": [
+        {
+          "name": "Xiaoyang Wang",
+          "author_id": "A5100334520",
+          "institutions": [
+            "I21193070"
+          ]
+        },
+        {
+          "name": "Yao Ma",
+          "author_id": "A5101568942",
+          "institutions": [
+            "I87216513"
+          ]
+        },
+        {
+          "name": "Yiqi Wang",
+          "author_id": "A5100731440",
+          "institutions": [
+            "I87216513"
+          ]
+        },
+        {
+          "name": "Wei Jin",
+          "author_id": "A5100758371",
+          "institutions": [
+            "I87216513"
+          ]
+        },
+        {
+          "name": "Xin Eric Wang",
+          "author_id": "A5100757553",
+          "institutions": [
+            "I4210143016"
+          ]
+        },
+        {
+          "name": "Jiliang Tang",
+          "author_id": "A5040639891",
+          "institutions": [
+            "I87216513"
+          ]
+        },
+        {
+          "name": "Caiyan Jia",
+          "author_id": "A5085282915",
+          "institutions": [
+            "I21193070"
+          ]
+        },
+        {
+          "name": "Jian Qiao Yu",
+          "author_id": "A5027501725",
+          "institutions": [
+            "I21193070"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spatial-temporal-incidence-dynamic-graph-neural-2020",
+      "title": "Spatial Temporal Incidence Dynamic Graph Neural Networks for Traffic Flow Forecasting",
+      "openalex_id": "W3001437801",
+      "cited_by_count": 385,
+      "authorships": [
+        {
+          "name": "Hao Ming Peng",
+          "author_id": "A5100740618",
+          "institutions": [
+            "I82880672"
+          ]
+        },
+        {
+          "name": "Hongfei Wang",
+          "author_id": "A5103000932",
+          "institutions": [
+            "I82880672"
+          ]
+        },
+        {
+          "name": "Bowen Du",
+          "author_id": "A5053487836",
+          "institutions": [
+            "I82880672"
+          ]
+        },
+        {
+          "name": "Md Zakirul Alam Bhuiyan",
+          "author_id": "A5086666436",
+          "institutions": [
+            "I164389053"
+          ]
+        },
+        {
+          "name": "Hongyuan Ma",
+          "author_id": "A5102295684",
+          "institutions": [
+            "I4210087772"
+          ]
+        },
+        {
+          "name": "Jianwei Liu",
+          "author_id": "A5100425107",
+          "institutions": [
+            "I82880672"
+          ]
+        },
+        {
+          "name": "Lihong Wang",
+          "author_id": "A5100443578",
+          "institutions": [
+            "I4210087772"
+          ]
+        },
+        {
+          "name": "Zeyu Yang",
+          "author_id": "A5100728275",
+          "institutions": [
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Linfeng Du",
+          "author_id": "A5088153231",
+          "institutions": [
+            "I82880672"
+          ]
+        },
+        {
+          "name": "Senzhang Wang",
+          "author_id": "A5035708362",
+          "institutions": [
+            "I9842412"
+          ]
+        },
+        {
+          "name": "Philip S. Yu",
+          "author_id": "A5036357902",
+          "institutions": [
+            "I39422238"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tssrgcn-2020",
+      "title": "TSSRGCN: Temporal Spectral Spatial Retrieval Graph Convolutional Network for Traffic Flow Forecasting",
+      "openalex_id": "W3126693873",
+      "cited_by_count": 43,
+      "authorships": [
+        {
+          "name": "Chen Xu",
+          "author_id": "A5100385729",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Yuanxing Zhang",
+          "author_id": "A5020022791",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Lun Du",
+          "author_id": "A5008387608",
+          "institutions": [
+            "I4210113369"
+          ]
+        },
+        {
+          "name": "Zheng Fang",
+          "author_id": "A5101665003",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Yi Ren",
+          "author_id": "A5075486968",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Kaigui Bian",
+          "author_id": "A5064314482",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Kunqing Xie",
+          "author_id": "A5100825074",
+          "institutions": [
+            "I20231570"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buildsensys-2020",
+      "title": "BuildSenSys: Reusing Building Sensing Data for Traffic Prediction with Cross-domain Learning",
+      "openalex_id": "W3008621121",
+      "cited_by_count": 76,
+      "authorships": [
+        {
+          "name": "Xiaochen Fan",
+          "author_id": "A5103169022",
+          "institutions": [
+            "I114017466"
+          ]
+        },
+        {
+          "name": "Chaocan Xiang",
+          "author_id": "A5062643597",
+          "institutions": [
+            "I158842170"
+          ]
+        },
+        {
+          "name": "Chao Chen",
+          "author_id": "A5100408399",
+          "institutions": [
+            "I158842170"
+          ]
+        },
+        {
+          "name": "Panlong Yang",
+          "author_id": "A5087967463",
+          "institutions": [
+            "I126520041"
+          ]
+        },
+        {
+          "name": "Liangyi Gong",
+          "author_id": "A5076665590",
+          "institutions": [
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Xudong Song",
+          "author_id": "A5101518389",
+          "institutions": [
+            "I114017466"
+          ]
+        },
+        {
+          "name": "Priyadarsi Nanda",
+          "author_id": "A5045431254",
+          "institutions": [
+            "I114017466"
+          ]
+        },
+        {
+          "name": "Xiangjian He",
+          "author_id": "A5006921134",
+          "institutions": [
+            "I114017466"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporal-multi-graph-convolutional-network-for-t-2020",
+      "title": "Temporal Multi-Graph Convolutional Network for Traffic Flow Prediction",
+      "openalex_id": "W3027664001",
+      "cited_by_count": 344,
+      "authorships": [
+        {
+          "name": "Mingqi Lv",
+          "author_id": "A5068773146",
+          "institutions": [
+            "I55712492"
+          ]
+        },
+        {
+          "name": "Zhaoxiong Hong",
+          "author_id": "A5081456666",
+          "institutions": [
+            "I55712492"
+          ]
+        },
+        {
+          "name": "Ling Chen",
+          "author_id": "A5100411139",
+          "institutions": [
+            "I76130692"
+          ]
+        },
+        {
+          "name": "Tieming Chen",
+          "author_id": "A5056827411",
+          "institutions": [
+            "I55712492"
+          ]
+        },
+        {
+          "name": "Tiantian Zhu",
+          "author_id": "A5029428788",
+          "institutions": [
+            "I55712492"
+          ]
+        },
+        {
+          "name": "Shouling Ji",
+          "author_id": "A5058611515",
+          "institutions": [
+            "I76130692"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-spatial-temporal-attention-approach-for-traffi-2020",
+      "title": "A Spatial-Temporal Attention Approach for Traffic Prediction",
+      "openalex_id": "W3015712039",
+      "cited_by_count": 239,
+      "authorships": [
+        {
+          "name": "Xiaoming Shi",
+          "author_id": "A5102824622",
+          "institutions": [
+            "I27357992"
+          ]
+        },
+        {
+          "name": "Heng Qi",
+          "author_id": "A5087744818",
+          "institutions": [
+            "I27357992"
+          ]
+        },
+        {
+          "name": "Yanming Shen",
+          "author_id": "A5026378565",
+          "institutions": [
+            "I27357992"
+          ]
+        },
+        {
+          "name": "Genze Wu",
+          "author_id": "A5023438128",
+          "institutions": [
+            "I27357992"
+          ]
+        },
+        {
+          "name": "Baocai Yin",
+          "author_id": "A5020527092",
+          "institutions": [
+            "I27357992",
+            "I37796252"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph-attention-temporal-convolutional-network-f-2020",
+      "title": "Graph attention temporal convolutional network for traffic speed forecasting on road networks",
+      "openalex_id": "W3087813748",
+      "cited_by_count": 84,
+      "authorships": [
+        {
+          "name": "Ke Zhang",
+          "author_id": "A5100365702",
+          "institutions": [
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Fang He",
+          "author_id": "A5101644622",
+          "institutions": [
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Zhengchao Zhang",
+          "author_id": "A5010877947",
+          "institutions": [
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Xi Lin",
+          "author_id": "A5106746347",
+          "institutions": [
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Meng Li",
+          "author_id": "A5100457416",
+          "institutions": [
+            "I99065089"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spatial-temporal-attention-wavenet-a-deep-learni-2021",
+      "title": "Spatial‐temporal attention wavenet: A deep learning framework for traffic prediction considering spatial‐temporal dependencies",
+      "openalex_id": "W3135694489",
+      "cited_by_count": 138,
+      "authorships": [
+        {
+          "name": "Chenyu Tian",
+          "author_id": "A5022520101",
+          "institutions": [
+            "I4210114105",
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Wai Kin Chan",
+          "author_id": "A5053833625",
+          "institutions": [
+            "I4210114105",
+            "I99065089"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamic-and-multi-faceted-spatio-temporal-deep-l-2021",
+      "title": "Dynamic and Multi-faceted Spatio-temporal Deep Learning for Traffic Speed Forecasting",
+      "openalex_id": "W3171958173",
+      "cited_by_count": 406,
+      "authorships": [
+        {
+          "name": "Liangzhe Han",
+          "author_id": "A5000608590",
+          "institutions": [
+            "I82880672"
+          ]
+        },
+        {
+          "name": "Bowen Du",
+          "author_id": "A5053487836",
+          "institutions": [
+            "I4210136793",
+            "I82880672"
+          ]
+        },
+        {
+          "name": "Leilei Sun",
+          "author_id": "A5081275566",
+          "institutions": [
+            "I4210136793",
+            "I82880672"
+          ]
+        },
+        {
+          "name": "Yanjie Fu",
+          "author_id": "A5032187620",
+          "institutions": [
+            "I106165777"
+          ]
+        },
+        {
+          "name": "Yisheng Lv",
+          "author_id": "A5076992681",
+          "institutions": [
+            "I19820366"
+          ]
+        },
+        {
+          "name": "Hui Xiong",
+          "author_id": "A5101862104",
+          "institutions": [
+            "I102322142"
+          ]
+        }
+      ]
+    },
+    {
       "id": "discrete-time-temporal-network-embedding-via-imp-2021",
       "title": "Discrete-time Temporal Network Embedding via Implicit Hierarchical Learning in Hyperbolic Space",
       "openalex_id": "W3177564060",
@@ -2521,6 +3573,120 @@
           "author_id": "A5045305860",
           "institutions": [
             "I20231570"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spatio-temporal-meta-learning-for-urban-traffic-2020",
+      "title": "Spatio-Temporal Meta Learning for Urban Traffic Prediction",
+      "openalex_id": "W3026400623",
+      "cited_by_count": 206,
+      "authorships": [
+        {
+          "name": "Zheyi Pan",
+          "author_id": "A5026844462",
+          "institutions": [
+            "I183067930"
+          ]
+        },
+        {
+          "name": "Wentao Zhang",
+          "author_id": "A5100459875",
+          "institutions": [
+            "I183067930"
+          ]
+        },
+        {
+          "name": "Yuxuan Liang",
+          "author_id": "A5018828723",
+          "institutions": [
+            "I165932596"
+          ]
+        },
+        {
+          "name": "Weinan Zhang",
+          "author_id": "A5090720315",
+          "institutions": [
+            "I183067930"
+          ]
+        },
+        {
+          "name": "Yong Hai Yu",
+          "author_id": "A5001571390",
+          "institutions": [
+            "I183067930"
+          ]
+        },
+        {
+          "name": "Junbo Zhang",
+          "author_id": "A5100778479",
+          "institutions": [
+            "I4210103986"
+          ]
+        },
+        {
+          "name": "Yu Zheng",
+          "author_id": "A5100681023",
+          "institutions": [
+            "I4210103986"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ts2vec-2021",
+      "title": "TS2Vec: Towards Universal Representation of Time Series",
+      "openalex_id": "W3199148273",
+      "cited_by_count": 1622,
+      "authorships": [
+        {
+          "name": "Zhihan Yue",
+          "author_id": "A5061664166",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Yujing Wang",
+          "author_id": "A5100776576",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Juanyong Duan",
+          "author_id": "A5020613204",
+          "institutions": [
+            "I1290206253"
+          ]
+        },
+        {
+          "name": "Tianmeng Yang",
+          "author_id": "A5070162914",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Congrui Huang",
+          "author_id": "A5027878846",
+          "institutions": [
+            "I1290206253"
+          ]
+        },
+        {
+          "name": "Yunhai Tong",
+          "author_id": "A5024097240",
+          "institutions": [
+            "I20231570"
+          ]
+        },
+        {
+          "name": "Bixiong Xu",
+          "author_id": "A5064924392",
+          "institutions": [
+            "I1290206253"
           ]
         }
       ]
@@ -3765,6 +4931,75 @@
           "author_id": "A5036357902",
           "institutions": [
             "I39422238"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamic-graph-convolutional-recurrent-network-fo-2021",
+      "title": "Dynamic Graph Convolutional Recurrent Network for Traffic Prediction: Benchmark and Solution",
+      "openalex_id": "W3158304688",
+      "cited_by_count": 992,
+      "authorships": [
+        {
+          "name": "Fuxian Li",
+          "author_id": "A5047511618",
+          "institutions": [
+            "I4405271667",
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Jie Feng",
+          "author_id": "A5100668035",
+          "institutions": [
+            "I4405271667",
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Huan Yan",
+          "author_id": "A5003434396",
+          "institutions": [
+            "I4405271667",
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Guangyin Jin",
+          "author_id": "A5018357954",
+          "institutions": [
+            "I170215575"
+          ]
+        },
+        {
+          "name": "Fan Yang",
+          "author_id": "A5045825296",
+          "institutions": [
+            "I2250653659"
+          ]
+        },
+        {
+          "name": "Funing Sun",
+          "author_id": "A5101439558",
+          "institutions": [
+            "I2250653659"
+          ]
+        },
+        {
+          "name": "Depeng Jin",
+          "author_id": "A5044100655",
+          "institutions": [
+            "I4405271667",
+            "I99065089"
+          ]
+        },
+        {
+          "name": "Yong Li",
+          "author_id": "A5100355277",
+          "institutions": [
+            "I4405271667",
+            "I99065089"
           ]
         }
       ]

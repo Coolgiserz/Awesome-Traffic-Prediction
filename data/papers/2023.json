@@ -1,5 +1,122 @@
 [
   {
+    "id": "dynamic-graph-convolutional-recurrent-network-fo-2021",
+    "year": 2023,
+    "order": 4,
+    "section": "deep_learning",
+    "title": "Dynamic Graph Convolutional Recurrent Network for Traffic Prediction: Benchmark and Solution",
+    "title_zh": null,
+    "venue": "TKDD",
+    "venue_id": "tkdd",
+    "venue_type": "journal",
+    "paper_url": "https://dl.acm.org/doi/10.1145/3532611",
+    "alt_urls": {},
+    "code_url": "https://github.com/tsinghua-fib-lab/Traffic-Benchmark",
+    "code_links": [
+      {
+        "label": "code",
+        "url": "https://github.com/tsinghua-fib-lab/Traffic-Benchmark"
+      }
+    ],
+    "data_url": null,
+    "project_url": null,
+    "doi": "10.1145/3532611",
+    "arxiv_id": "2104.14917",
+    "openalex_id": "W3158304688",
+    "short_name": null,
+    "authors": [
+      "Fuxian Li",
+      "Jie Feng",
+      "Huan Yan",
+      "Guangyin Jin",
+      "Fan Yang",
+      "Funing Sun",
+      "Depeng Jin",
+      "Yong Li"
+    ],
+    "affiliations": [],
+    "task_en": "Traffic forecasting",
+    "task_zh": null,
+    "method_tags": [
+      "Graph Convolution",
+      "Adaptive Graph"
+    ],
+    "note_en": null,
+    "note_zh": null,
+    "datasets": [],
+    "layers": [
+      "sota_core"
+    ],
+    "direction_tags": [
+      "dynamic_graph_learning",
+      "benchmark_reproducibility"
+    ],
+    "featured": false,
+    "in_digest": false,
+    "status": "active",
+    "verification": {
+      "checked_at": null,
+      "link_ok": null,
+      "metadata_source": "readme_migration",
+      "confidence": "low"
+    },
+    "provenance": {
+      "source": "readme_migration",
+      "readme_line": 159,
+      "legacy_id": null,
+      "migrated_at": "2026-11-24"
+    },
+    "created_at": "2026-11-24",
+    "updated_at": "2026-12-29",
+    "impact": {
+      "tier": "standard",
+      "role": null,
+      "role_zh": null,
+      "track": null
+    },
+    "field_evidence": {
+      "doi": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1145/3532611",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "authors": {
+        "source": "crossref",
+        "url": "https://doi.org/10.1145/3532611",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W3158304688",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      },
+      "year": {
+        "source": "crossref",
+        "url": "https://api.crossref.org/works/10.1145/3532611",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "venue_id": {
+        "source": "crossref",
+        "url": "https://api.crossref.org/works/10.1145/3532611",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      },
+      "arxiv_id": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2104.14917",
+        "status": "verified",
+        "checked_at": "2026-12-29"
+      }
+    },
+    "alt_years": [
+      2021
+    ]
+  },
+  {
     "id": "adaptive-graph-convolution-networks-for-traffic-2023",
     "year": 2023,
     "order": 1,
@@ -547,7 +664,11 @@
     "arxiv_id": "2310.16070v1",
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Chengzhi Yao",
+      "Zhi Li",
+      "Junbo Wang"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -580,12 +701,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2310.16070v1",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -870,7 +999,16 @@
     "arxiv_id": "2308.16818v3",
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Weijia Zhang",
+      "Le Zhang",
+      "Jindong Han",
+      "Hao Liu",
+      "Yanjie Fu",
+      "Jingbo Zhou",
+      "Yu Mei",
+      "Hui Xiong"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -901,12 +1039,20 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "authors": {
+        "source": "arxiv",
+        "url": "https://arxiv.org/abs/2308.16818v3",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1213,7 +1359,7 @@
     "project_url": null,
     "doi": "10.1145/3583780.3614958",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W4387846311",
     "short_name": "MC-STL",
     "authors": [
       "Xu Zhang",
@@ -1262,6 +1408,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W4387846311",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   },
   {
@@ -1287,7 +1441,7 @@
     "project_url": null,
     "doi": "10.1016/j.knosys.2023.111104",
     "arxiv_id": null,
-    "openalex_id": null,
+    "openalex_id": "W4387842152",
     "short_name": "ST-FCL",
     "authors": [
       "Xu Zhang",
@@ -1337,6 +1491,14 @@
       "role": null,
       "role_zh": null,
       "track": null
+    },
+    "field_evidence": {
+      "openalex_id": {
+        "source": "openalex",
+        "url": "https://openalex.org/W4387842152",
+        "status": "matched",
+        "checked_at": "2026-12-29"
+      }
     }
   }
 ]

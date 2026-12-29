@@ -12,6 +12,11 @@ from urllib.parse import urlsplit
 
 import jsonschema
 
+if __package__:
+    from .paperkit import identifiers, quality
+else:
+    from paperkit import identifiers, quality
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -42,6 +47,13 @@ def check_records(root: Path, files: list[Path], schema_name: str) -> dict[str, 
 
 def check_paper(p: dict, venues: dict, datasets: dict) -> None:
     key = p["id"]
+    declared = identifiers(p)
+    for field, value in identifiers({"url": p.get("paper_url")}).items():
+        if declared.get(field) != value:
+            raise ValueError(f"{key}: {field} contradicts paper URL")
+    for field, evidence in p.get("field_evidence", {}).items():
+        if evidence["status"] in {"verified", "matched"} and (not p.get(field) or not evidence.get("url")):
+            raise ValueError(f"{key}: missing {field} value or evidence URL")
     if p.get("venue_id") not in venues:
         raise ValueError(f"{key}: unknown venue {p.get('venue_id')}")
     unknown = set(p.get("datasets", [])) - datasets.keys()
@@ -111,9 +123,32 @@ def report_changes(ref: str, papers: dict[str, dict]) -> None:
         print(f"- Removed ID `{key}`")
 
 
+def check_reviews(root, papers):
+    for name, path, field in (
+        ("decisions", root / "updates/reviews/decisions.json", "candidate_id"),
+        ("candidates", root / "updates/candidates/pending.json", "id"),
+    ):
+        if not path.exists() and name == "candidates":
+            continue
+        rows = read(path)
+        schema = read(root / f"data/schema/{name}.schema.json")
+        jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(rows)
+        ids = {item[field] for item in rows}
+        if len(ids) != len(rows):
+            raise ValueError(f"Duplicate {name} key")
+        for row in rows:
+            if name == "decisions" and row.get("paper_id") and row["paper_id"] not in papers:
+                raise ValueError("Unknown review target " + row["paper_id"])
+            match = row.get("match", {})
+            allowed = ids if match.get("within_batch") else papers.keys()
+            if set(match.get("targets", [])) - allowed:
+                raise ValueError("Unknown match target " + row[field])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compare", help="Print added and removed paper counts against a local Git ref")
+    parser.add_argument("--quality", type=Path, help="Write offline field coverage and collision report")
     args = parser.parse_args()
     data = ROOT / "data"
     resources = {}
@@ -145,16 +180,19 @@ def main() -> None:
         for author in entry["authorships"]:
             if set(author["institutions"]) - snapshot["institutions"].keys():
                 raise ValueError(f"Unknown institution for {paper['id']}")
-    for field in ("doi", "arxiv_id", "openalex_id"):
-        values = set()
-        for p in papers.values():
-            if value := p.get(field):
-                norm = value.lower()
-                if field == "arxiv_id":
-                    norm = re.sub(r"v\d+$", "", norm)
-                if norm in values:
-                    raise ValueError(f"Duplicate {field}: {value}")
-                values.add(norm)
+    check_reviews(ROOT, papers)
+    report = quality(list(papers.values()), ["authors", "doi", "arxiv_id", "openalex_id", "method_tags",
+                                               "keywords", "datasets", "code_url", "direction_tags"])
+    report["coverage"]["citations"] = sum(e["cited_by_count"] is not None for e in snapshot["entries"])
+    report["coverage"]["institutions"] = sum(bool(e["authorships"]) for e in snapshot["entries"])
+    if args.quality:
+        args.quality.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("Coverage", report["coverage"])
+    for group in report["collisions"]:
+        if group["field"] == "title":
+            print("[WARN] Check similar titles", group["ids"])
+        else:
+            raise ValueError(f"Duplicate identifier: {group}")
     for file in ("README.md", "README.zh.md"):
         check_coverage((ROOT / file).read_text(encoding="utf-8"), papers)
     if args.compare:

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperkit-catalog"
+version = "0.1.0"
+description = "Discover, match and curate research papers using local JSON catalogs"
+readme = "paperkit/README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+paperkit = "paperkit.__main__:main"
+
+[tool.setuptools]
+packages = ["paperkit"]

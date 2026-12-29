@@ -10,6 +10,8 @@ on:
       - "scripts/render_resources.py"
       - "scripts/yearly_hotspots.py"
       - "scripts/audit_openalex.py"
+      - "scripts/paperkit/citations.py"
+      - "scripts/paperkit/identity.py"
       - "scripts/snapshot_citations.py"
       - ".github/workflows/catalog-refresh.yml"
   schedule:

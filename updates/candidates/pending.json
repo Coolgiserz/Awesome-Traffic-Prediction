@@ -1,0 +1,390 @@
+[
+  {
+    "title": "Spectral-Spatial Adaptive Graph Attention Network for Real-Time Multi-Step Traffic Speed Forecasting in Smart City Sensor Networks",
+    "year": 2026,
+    "venue": "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications",
+    "url": "https://doi.org/10.58346/jowua.2026.i4.353",
+    "source": "openalex",
+    "doi": "10.58346/jowua.2026.i4.353",
+    "authors": [
+      "S. Kanimozhi",
+      "Dr.T. Vimala",
+      "J. Ann Roseela"
+    ],
+    "openalex_id": "W7253940089",
+    "arxiv_id": "",
+    "cites": [
+      "W2903871660",
+      "W2997848713"
+    ],
+    "id": "6e0b80732dad2dd5def00979",
+    "match": {
+      "kind": "new"
+    },
+    "score": 5.533333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "method-boost",
+      "benchmark-evidence",
+      "road-task",
+      "cites_seed"
+    ],
+    "sources": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "Information-Preserving Subgraph Learning with Mamba for Scalable Traffic Speed Prediction",
+    "year": 2026,
+    "venue": "arXiv",
+    "url": "https://doi.org/10.48550/arxiv.2612.40837",
+    "source": "openalex",
+    "doi": "10.48550/arxiv.2612.40837",
+    "authors": [
+      "Bikram, Pritam",
+      "Das, Shubhajyoti",
+      "Biswas, Arindam",
+      "Bhattacharya, Bhargab B."
+    ],
+    "openalex_id": "W7254624163",
+    "arxiv_id": "2612.40837",
+    "cites": [
+      "W2756203131",
+      "W2768008502",
+      "W2903871660",
+      "W2965341826",
+      "W3038981236"
+    ],
+    "id": "75cceac3cf94e2c9a936803d",
+    "match": {
+      "kind": "new"
+    },
+    "score": 4.783333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "method-boost",
+      "road-task",
+      "cites_seed"
+    ],
+    "sources": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "From XXLTraffic to EvoXXLTraffic: Scaling Traffic Forecasting to Sensor-Evolving Networks",
+    "year": 2026,
+    "venue": "arXiv",
+    "url": "http://arxiv.org/abs/2605.29768v3",
+    "source": "arxiv",
+    "doi": "",
+    "authors": [
+      "Du Yin",
+      "Hao Xue",
+      "Arian Prabowo",
+      "Shuang Ao",
+      "Flora Salim"
+    ],
+    "openalex_id": "",
+    "arxiv_id": "2605.29768",
+    "cites": [],
+    "id": "cfa0b190ef32f80f694d9789",
+    "match": {
+      "kind": "new"
+    },
+    "score": 4.583333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "benchmark-evidence",
+      "road-task"
+    ],
+    "sources": [
+      "arxiv"
+    ]
+  },
+  {
+    "title": "CARD-OD: Structural Priors for Sparse Origin–Destination Taxi Demand Forecasting",
+    "year": 2026,
+    "venue": "Sensors",
+    "url": "https://doi.org/10.3390/s0004646292",
+    "source": "openalex",
+    "doi": "10.3390/s0004646292",
+    "authors": [
+      "Nuo Zheng",
+      "Ruiju Tong"
+    ],
+    "openalex_id": "W7254847005",
+    "arxiv_id": "",
+    "cites": [
+      "W2528639018",
+      "W2756203131",
+      "W2768008502",
+      "W2903871660",
+      "W2965341826",
+      "W2997848713",
+      "W3038981236"
+    ],
+    "id": "c6e344db26fbdb4c8fa0deb9",
+    "match": {
+      "kind": "new"
+    },
+    "score": 4.433333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "road-task",
+      "cites_seed"
+    ],
+    "sources": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "Large Language Model-Augmented Joint Forecasting of Exit Traffic Flow and Entrance-Specific Contributions at Expressway Toll Stations",
+    "year": 2026,
+    "venue": "Transportation Research Interdisciplinary Perspectives",
+    "url": "https://doi.org/10.1016/j.trip.2026.102459",
+    "source": "openalex",
+    "doi": "10.1016/j.trip.2026.102459",
+    "authors": [
+      "Jianhua Wang",
+      "Jianuo Hao",
+      "Xin Fu",
+      "Fengze Fan"
+    ],
+    "openalex_id": "W7253961567",
+    "arxiv_id": "",
+    "cites": [
+      "W2997848713"
+    ],
+    "id": "d7330aa111d7fd4633eafe35",
+    "match": {
+      "kind": "new"
+    },
+    "score": 4.433333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "road-task",
+      "cites_seed"
+    ],
+    "sources": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "A Spatio-Temporal Graph Transformer with Edge Intelligence for Real-Time Traffic Congestion and Anomaly Prediction",
+    "year": 2026,
+    "venue": "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications",
+    "url": "https://doi.org/10.58346/jowua.2026.i4.200",
+    "source": "openalex",
+    "doi": "10.58346/jowua.2026.i4.200",
+    "authors": [
+      "Bedhapuri Mamatha",
+      "M. Usha Rani"
+    ],
+    "openalex_id": "W7248759881",
+    "arxiv_id": "",
+    "cites": [
+      "W2768008502"
+    ],
+    "id": "0c878669ea7b808a08829796",
+    "match": {
+      "kind": "new"
+    },
+    "score": 3.983333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "method-boost",
+      "cites_seed"
+    ],
+    "sources": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "Sensor placement for urban traffic interpolation: Informing deployment decisions using a comparative benchmark",
+    "year": 2026,
+    "venue": "Transportation Research Interdisciplinary Perspectives",
+    "url": "https://doi.org/10.1016/j.trip.2026.102448",
+    "source": "openalex",
+    "doi": "10.1016/j.trip.2026.102448",
+    "authors": [
+      "Silke K. Kaiser"
+    ],
+    "openalex_id": "W7124771231",
+    "arxiv_id": "",
+    "cites": [],
+    "id": "9394ec4cfcec53f1878f8cbb",
+    "match": {
+      "kind": "new"
+    },
+    "score": 3.933333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "road-task"
+    ],
+    "sources": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "CoReFlow: Consistency-Relaxed Flow Maps for Probabilistic Traffic Forecasting",
+    "year": 2026,
+    "venue": "arXiv",
+    "url": "http://arxiv.org/abs/2611.05715v1",
+    "source": "arxiv",
+    "doi": "",
+    "authors": [
+      "Pengnan Chi",
+      "Zhiguo Zhang",
+      "Xiaoliang Ma"
+    ],
+    "openalex_id": "",
+    "arxiv_id": "2611.05715",
+    "cites": [],
+    "id": "c8c59b8b1a5a95dda84024cd",
+    "match": {
+      "kind": "new"
+    },
+    "score": 3.833333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "road-task"
+    ],
+    "sources": [
+      "arxiv"
+    ]
+  },
+  {
+    "title": "FedeRICo: Federated Region-Influenced Coupling for Traffic Flow Prediction",
+    "year": 2026,
+    "venue": "arXiv",
+    "url": "http://arxiv.org/abs/2609.20026v1",
+    "source": "arxiv",
+    "doi": "",
+    "authors": [
+      "Fermin Orozco",
+      "Man Luo",
+      "Johan Wahlström"
+    ],
+    "openalex_id": "",
+    "arxiv_id": "2609.20026",
+    "cites": [],
+    "id": "6b90f1aebb996d898cf6c7d3",
+    "match": {
+      "kind": "new"
+    },
+    "score": 3.833333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "road-task"
+    ],
+    "sources": [
+      "arxiv"
+    ]
+  },
+  {
+    "title": "A Novel Approach to Real-Time Short-Term Traffic Prediction based on Distributed Fiber-Optic Sensing and Data Assimilation with a Stochastic Cell-Automata Model",
+    "year": 2025,
+    "venue": "arXiv",
+    "url": "http://arxiv.org/abs/2501.03628v1",
+    "source": "arxiv",
+    "doi": "",
+    "authors": [
+      "Yoshiyuki Yajima",
+      "Hemant Prasad",
+      "Daisuke Ikefuji",
+      "Takemasa Suzuki",
+      "Shin Tominaga",
+      "Hitoshi Sakurai",
+      "Manabu Otani"
+    ],
+    "openalex_id": "",
+    "arxiv_id": "2501.03628",
+    "cites": [],
+    "id": "6bfda38097660352a81206cb",
+    "match": {
+      "kind": "new"
+    },
+    "score": 3.716667,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "road-task"
+    ],
+    "sources": [
+      "arxiv"
+    ]
+  },
+  {
+    "title": "Channel-Independent Federated Traffic Prediction",
+    "year": 2025,
+    "venue": "arXiv",
+    "url": "http://arxiv.org/abs/2508.04517v2",
+    "source": "arxiv",
+    "doi": "",
+    "authors": [
+      "Mo Zhang",
+      "Xiaoyu Li",
+      "Bin Xu",
+      "Meng Chen",
+      "Yongshun Gong"
+    ],
+    "openalex_id": "",
+    "arxiv_id": "2508.04517",
+    "cites": [],
+    "id": "2328967c0d92892424a07272",
+    "match": {
+      "kind": "new"
+    },
+    "score": 3.716667,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "road-task"
+    ],
+    "sources": [
+      "arxiv"
+    ]
+  },
+  {
+    "title": "Spatiotemporal Heterogeneity and Path-Supported Association Prediction for Expressway Traffic Monitoring: A Volume–Composition CP–HGT Framework",
+    "year": 2026,
+    "venue": "Applied System Innovation",
+    "url": "https://doi.org/10.3390/asi0004676840",
+    "source": "openalex",
+    "doi": "10.3390/asi0004676840",
+    "authors": [
+      "Tao Zhang",
+      "Nengchao Lyu",
+      "Sheng Pan",
+      "Yi Zou"
+    ],
+    "openalex_id": "W7254349219",
+    "arxiv_id": "",
+    "cites": [
+      "W2756203131",
+      "W4387846860"
+    ],
+    "id": "be78d01eca5a8924d5e62215",
+    "match": {
+      "kind": "new"
+    },
+    "score": 3.633333,
+    "matched_rules": [
+      "domain",
+      "intent",
+      "cites_seed"
+    ],
+    "sources": [
+      "openalex"
+    ]
+  }
+]

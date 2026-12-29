@@ -5,7 +5,7 @@ This directory contains extensible search configs used by `scripts/paper_search.
 ## Files
 
 - `domain-config-v2.schema.json`: schema reference
-- `traffic-monthly.json`: monthly config used by GitHub Action
+- `traffic-monthly.json`: traffic search policy for weekly discovery
 
 ## Core Logic
 
@@ -16,7 +16,9 @@ This directory contains extensible search configs used by `scripts/paper_search.
    - `required=true`: paper must match this rule.
    - `exclude=true`: if matched, paper is removed.
    - `weight`: score bonus for matched positive rules.
-3. Rank by score and keep top `search.output_limit`.
+3. Rank eligible works, compare identifiers and bylines with the catalog and the current batch, then limit new works to `search.output_limit`. Potential versions and conflicts remain in the review queue.
+
+`field` accepts `title`, `abstract`, `text` (title and abstract), `source` or `venue`. An optional `search.seed_filter` matches exact values at dotted paths in catalog records. Set `search.citation_seeds` from 1 to 50 to query papers citing the first matching OpenAlex IDs, or 0 to disable this query. Citation matches still pass through the subject rules.
 
 Score formula:
 
@@ -24,12 +26,13 @@ Score formula:
 score = sum(matched rule weights)
       + rank.recency_weight * normalized_recency
       + rank.source_weights[source]
+      + rank.citation_weight if a seed citation was confirmed
 ```
 
 Threshold:
 
 - `post.min_score` is a hard threshold on final score.
-- `rank` does not filter papers by itself; it only orders/scales results.
+- The score includes the ranking weights when testing the minimum.
 
 ## Why this is more extensible than a flat `filters` field
 
@@ -65,5 +68,5 @@ Polite runtime controls (`runtime` object):
 ## 中文说明
 
 - `post.min_score`：最终得分阈值，低于该值直接丢弃。
-- `rank`：排序与打分增益配置，不是“缺少字段”，而是“如何排序”的规则集合。
+- 排序权重计入阈值判断，引用命中仍需通过领域筛选。
 - `rules[]`：可扩展规则单元，后续新增子领域时通常只需改配置，不用改脚本。

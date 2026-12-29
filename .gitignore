@@ -6,3 +6,7 @@
 # python bytecode
 __pycache__/
 *.pyc
+
+# Local paperkit builds
+scripts/build/
+scripts/*.egg-info/

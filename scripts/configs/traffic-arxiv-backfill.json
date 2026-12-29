@@ -1,7 +1,7 @@
 {
   "version": 2,
   "name": "traffic-arxiv-backfill",
-  "description": "Backfill 2023+ coverage from arXiv. Complements traffic-monthly.json, which is OpenAlex-only and misses almost every conference paper after 2022.",
+  "description": "Backfill 2023+ coverage from arXiv. Uses a deeper arXiv-only search window than the regular multi-source discovery job.",
   "search": {
     "queries": [
       "traffic forecasting",

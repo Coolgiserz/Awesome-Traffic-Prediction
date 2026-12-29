@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T19:01:24.909670+00:00",
+  "generated_utc": "2026-12-29T07:00:18.906223+00:00",
   "input": "updates/monthly-paper-candidates.md",
   "phrase_rules": [
     "traffic flow",
@@ -21,39 +21,71 @@
   ],
   "top_words": [
     [
-      "spatio-temporal",
-      2
+      "traffic forecasting",
+      4
     ],
     [
-      "graph",
-      1
-    ],
-    [
-      "dual-stream",
-      1
-    ],
-    [
-      "convolutional",
-      1
-    ],
-    [
-      "speed",
-      1
-    ],
-    [
-      "ship",
-      1
+      "real-time",
+      3
     ],
     [
       "flow",
+      3
+    ],
+    [
+      "graph",
+      2
+    ],
+    [
+      "speed",
+      2
+    ],
+    [
+      "sensor",
+      2
+    ],
+    [
+      "expressway",
+      2
+    ],
+    [
+      "federated",
+      2
+    ],
+    [
+      "traffic speed",
+      2
+    ],
+    [
+      "traffic flow",
+      2
+    ],
+    [
+      "spectral-spatial",
       1
     ],
     [
-      "waterway",
+      "attention",
       1
     ],
     [
-      "knowledge-enhanced",
+      "multi-step",
+      1
+    ],
+    [
+      "smart",
+      1
+    ],
+    [
+      "city",
+      1
+    ],
+    [
+      "information-preserving",
+      1
+    ],
+    [
+      "subgraph",
       1
     ],
     [
@@ -61,11 +93,175 @@
       1
     ],
     [
-      "hybrid",
+      "scalable",
       1
     ],
     [
-      "machine",
+      "xxltraffic",
+      1
+    ],
+    [
+      "evoxxltraffic",
+      1
+    ],
+    [
+      "scaling",
+      1
+    ],
+    [
+      "sensor-evolving",
+      1
+    ],
+    [
+      "card-od",
+      1
+    ],
+    [
+      "structural",
+      1
+    ],
+    [
+      "priors",
+      1
+    ],
+    [
+      "sparse",
+      1
+    ],
+    [
+      "origin",
+      1
+    ],
+    [
+      "destination",
+      1
+    ],
+    [
+      "taxi",
+      1
+    ],
+    [
+      "demand",
+      1
+    ],
+    [
+      "large",
+      1
+    ],
+    [
+      "language",
+      1
+    ],
+    [
+      "model-augmented",
+      1
+    ],
+    [
+      "joint",
+      1
+    ],
+    [
+      "exit",
+      1
+    ],
+    [
+      "entrance-specific",
+      1
+    ],
+    [
+      "contributions",
+      1
+    ],
+    [
+      "toll",
+      1
+    ],
+    [
+      "stations",
+      1
+    ],
+    [
+      "spatio-temporal",
+      1
+    ],
+    [
+      "transformer",
+      1
+    ],
+    [
+      "edge",
+      1
+    ],
+    [
+      "intelligence",
+      1
+    ],
+    [
+      "congestion",
+      1
+    ],
+    [
+      "anomaly",
+      1
+    ],
+    [
+      "placement",
+      1
+    ],
+    [
+      "urban",
+      1
+    ],
+    [
+      "interpolation",
+      1
+    ],
+    [
+      "informing",
+      1
+    ],
+    [
+      "deployment",
+      1
+    ],
+    [
+      "decisions",
+      1
+    ],
+    [
+      "comparative",
+      1
+    ],
+    [
+      "benchmark",
+      1
+    ],
+    [
+      "coreflow",
+      1
+    ],
+    [
+      "consistency-relaxed",
+      1
+    ],
+    [
+      "maps",
+      1
+    ],
+    [
+      "probabilistic",
+      1
+    ],
+    [
+      "federico",
+      1
+    ],
+    [
+      "region-influenced",
+      1
+    ],
+    [
+      "coupling",
       1
     ],
     [
@@ -73,19 +269,67 @@
       1
     ],
     [
-      "mobile",
+      "distributed",
       1
     ],
     [
-      "traffic speed",
+      "fiber-optic",
       1
     ],
     [
-      "traffic flow",
+      "sensing",
       1
     ],
     [
-      "traffic forecasting",
+      "assimilation",
+      1
+    ],
+    [
+      "stochastic",
+      1
+    ],
+    [
+      "cell-automata",
+      1
+    ],
+    [
+      "channel-independent",
+      1
+    ],
+    [
+      "spatiotemporal",
+      1
+    ],
+    [
+      "heterogeneity",
+      1
+    ],
+    [
+      "path-supported",
+      1
+    ],
+    [
+      "association",
+      1
+    ],
+    [
+      "monitoring",
+      1
+    ],
+    [
+      "volume",
+      1
+    ],
+    [
+      "composition",
+      1
+    ],
+    [
+      "hgt",
+      1
+    ],
+    [
+      "graph transformer",
       1
     ]
   ]

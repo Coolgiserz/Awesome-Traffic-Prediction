@@ -7,15 +7,29 @@
       "traffic speed prediction spatio-temporal",
       "short-term traffic flow prediction",
       "probabilistic traffic forecasting",
-      "transferable traffic forecasting"
+      "transferable traffic forecasting",
+      "urban traffic demand prediction",
+      "traffic forecasting foundation model",
+      "traffic forecasting benchmark",
+      "federated traffic prediction",
+      "traffic forecasting diffusion",
+      "cross-city traffic prediction"
     ],
-    "sources": ["openalex"],
+    "sources": [
+      "openalex",
+      "arxiv",
+      "crossref"
+    ],
     "year_range": {
       "mode": "rolling",
       "lookback_years": 3
     },
     "limit_per_query": 25,
-    "output_limit": 25
+    "output_limit": 25,
+    "citation_seeds": 20,
+    "seed_filter": {
+      "impact.tier": "landmark"
+    }
   },
   "post": {
     "rules": [
@@ -23,7 +37,14 @@
         "id": "domain",
         "field": "title",
         "op": "any",
-        "keywords": ["traffic", "transport", "road", "mobility", "flow"],
+        "keywords": [
+          "traffic",
+          "transportation",
+          "road network",
+          "urban mobility",
+          "taxi demand",
+          "metro flow"
+        ],
         "required": true,
         "exclude": false,
         "weight": 1.4
@@ -32,7 +53,13 @@
         "id": "intent",
         "field": "title",
         "op": "any",
-        "keywords": ["forecast", "prediction", "predicting"],
+        "keywords": [
+          "forecast",
+          "predict",
+          "benchmark",
+          "survey",
+          "estimation"
+        ],
         "required": true,
         "exclude": false,
         "weight": 1.3
@@ -41,7 +68,13 @@
         "id": "method-boost",
         "field": "title",
         "op": "any",
-        "keywords": ["graph", "spatio-temporal", "transformer", "diffusion", "uncertainty"],
+        "keywords": [
+          "graph",
+          "spatio-temporal",
+          "transformer",
+          "diffusion",
+          "uncertainty"
+        ],
         "required": false,
         "exclude": false,
         "weight": 0.35
@@ -62,11 +95,61 @@
           "vessel",
           "power load",
           "ev load",
-          "microgrid"
+          "microgrid",
+          "ship traffic",
+          "waterway",
+          "mobile traffic",
+          "cellular traffic",
+          "network traffic",
+          "wireless traffic",
+          "internet traffic",
+          "data traffic",
+          "optical network",
+          "base station",
+          "telecommunication",
+          "packet traffic",
+          "web traffic",
+          "traffic sign",
+          "traffic light detection",
+          "traffic-accident",
+          "traffic accident",
+          "network management",
+          "logistics sector",
+          "traffic engineering",
+          "traffic classification"
         ],
         "required": false,
         "exclude": true,
         "weight": 0.0
+      },
+      {
+        "id": "benchmark-evidence",
+        "field": "text",
+        "op": "any",
+        "keywords": [
+          "metr-la",
+          "pems-bay",
+          "pems04",
+          "pems08",
+          "taxibj",
+          "loop detector"
+        ],
+        "weight": 0.75
+      },
+      {
+        "id": "road-task",
+        "field": "title",
+        "op": "any",
+        "keywords": [
+          "traffic speed",
+          "road traffic",
+          "urban traffic",
+          "traffic flow",
+          "traffic forecasting",
+          "traffic prediction",
+          "taxi demand"
+        ],
+        "weight": 0.8
       }
     ],
     "min_score": 2.0
@@ -77,17 +160,23 @@
       "openalex": 0.2,
       "arxiv": 0.1
     },
-    "tie_breakers": ["year_desc", "title_asc"]
+    "tie_breakers": [
+      "year_desc",
+      "title_asc"
+    ],
+    "citation_weight": 0.5
   },
   "runtime": {
     "max_requests": 80,
     "min_interval_seconds": 0.8,
     "max_retries": 2,
-    "retry_base_seconds": 2.0,
+    "retry_base_seconds": 8,
     "cache_dir": ".cache/paper-search-http",
     "cache_ttl_hours": 48,
     "source_min_interval_seconds": {
-      "openalex": 0.8
+      "openalex": 0.8,
+      "arxiv": 8.0,
+      "crossref": 1.1
     }
   }
 }
