@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.6.0...v1.7.0) (2026-12-29)
+
+
+### Features
+
+* **site:** explore institution activity and search publication affiliations ([db685b4](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/db685b482004d3e805ffa7599c4dc587dbf9af62))
+* **site:** 展示机构研究活动，支持按名称和简称搜索署名机构 ([9f93886](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/9f93886cb7630bf14d89df1a215c5526f28d6843))
+
 ## [1.6.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.5.0...v1.6.0) (2026-12-29)
 
 
