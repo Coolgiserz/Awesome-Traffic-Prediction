@@ -28,6 +28,11 @@
       "Ruiyuan Li",
       "Xiuwen Yi"
     ],
+    "keywords": [
+      "Deep Learning",
+      "Spatio-Temporal Data",
+      "Prediction"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -45,10 +50,12 @@
     "in_digest": false,
     "status": "active",
     "verification": {
-      "checked_at": "2026-11-24",
+      "checked_at": "2026-12-29",
       "link_ok": null,
       "metadata_source": "openalex",
-      "confidence": "high"
+      "confidence": "high",
+      "link_checked_at": "2026-12-29",
+      "note": "Authors and Keywords verified on page 1 of the repository PDF (papers/). DOI landing page returned HTTP 403. Original Microsoft PDF accessible."
     },
     "provenance": {
       "source": "readme_migration",

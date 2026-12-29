@@ -76,6 +76,7 @@ function normalizePaper(item, file, venues, citations) {
     arxivId: item.arxiv_id ?? null,
     openalexId: item.openalex_id ?? null,
     authors: Array.isArray(item.authors) ? item.authors : [],
+    keywords: item.keywords ?? [],
     datasets: Array.isArray(item.datasets) ? item.datasets : [],
     layers: Array.isArray(item.layers) ? item.layers : [],
     directionTags: Array.isArray(item.direction_tags) ? item.direction_tags : [],

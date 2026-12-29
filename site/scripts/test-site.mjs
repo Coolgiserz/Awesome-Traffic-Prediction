@@ -90,6 +90,47 @@ async function audit(page) {
   console.log(`Verified ${pages.size} pages, ${papers.length * 2} paper routes and ${links.length} internal references at ${base.pathname}`);
 }
 
+async function checkInsights(page, prefix) {
+  const go = route => page.goto(absolute(prefix + route));
+  const visibleIds = () => page.locator('.paper:not([hidden]) .title a')
+    .evaluateAll(links => links.map(link => link.pathname.split('/').at(-2)).sort());
+  const expectPapers = async expected => {
+    await page.waitForFunction(n => document.querySelectorAll('.paper:not([hidden])').length === n, expected.length);
+    assert.deepEqual(await visibleIds(), expected.map(p => p.id).sort());
+  };
+  for (const [field, key] of [['method_tags', 'm'], ['authors', 'a']]) {
+    await go('trends/');
+    const panel = page.locator(key === 'm' ? '[data-insight="methodTags"]' : '[data-insight="authors"]');
+    const links = await panel.locator('.joint').evaluateAll(nodes => nodes.map(a => [a.href, Number(a.textContent)]));
+    assert(links.length > 0);
+    for (const [url, count] of links) {
+      const values = new URL(url).searchParams.getAll(key);
+      assert.equal(new Set(values).size, 2);
+      assert.equal(count, papers.filter(p => values.every(v => p[field]?.includes(v))).length);
+    }
+    await panel.locator('.joint').first().click();
+    const values = new URL(page.url()).searchParams.getAll(key);
+    await expectPapers(papers.filter(p => values.every(v => p[field]?.includes(v))));
+    if (key === 'a') {
+      await page.locator('#exact-filters button').first().click();
+      await expectPapers(papers.filter(p => p.authors?.includes(values[1])));
+      await page.reload();
+      await expectPapers(papers.filter(p => p.authors?.includes(values[1])));
+    }
+    await page.click('#paper-reset');
+    await expectPapers(papers);
+    assert.equal(new URL(page.url()).search, '');
+  }
+  await go('trends/');
+  const keyword = 'Prediction'; // Many titles contain this, very few keyword lists do.
+  await page.locator(`[data-insight="keywords"] a[href$="?k=${keyword}"]`).click();
+  const expected = papers.filter(p => p.keywords?.includes(keyword));
+  await expectPapers(expected);
+  await page.locator('.paper:not([hidden]) .title a').first().click();
+  await page.getByRole('link', { name: keyword, exact: true }).click();
+  await expectPapers(expected);
+}
+
 async function interactions(page, prefix) {
   const go = route => page.goto(absolute(prefix + route));
   const search = page.locator('#site-search');
@@ -211,9 +252,10 @@ try {
   });
   await audit(page);
   for (const prefix of ['', 'zh/']) await interactions(page, prefix);
+  for (const prefix of ['', 'zh/']) await checkInsights(page, prefix);
   for (const prefix of ['', 'zh/']) await mobile(page, prefix);
   assert.deepEqual(errors, []);
-  console.log('Search, filters, datasets, related papers, heatmap and mobile navigation passed in both languages.');
+  console.log('Search, filters, datasets, related papers, insights, heatmap and mobile navigation passed in both languages.');
 } finally {
   await browser.close();
 }

@@ -1,0 +1,125 @@
+---
+import { localizeMethodTag, ui, type Lang } from '../lib/i18n';
+import { frequencies, repeatedPairs } from '../lib/insights';
+import { papers, lineage } from '../lib/papers';
+import { libraryPath } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const t = ui[lang];
+const panels = (['methodTags', 'authors'] as const).map(field => {
+  const method = field === 'methodTags';
+  const counts = new Map(frequencies(papers, field));
+  return {
+    field, counts,
+    key: method ? 'm' as const : 'a' as const,
+    title: method ? (zh ? '方法标签共现' : 'Method combinations') : (zh ? '重复合著' : 'Recurring coauthors'),
+    label: (value: string) => method ? localizeMethodTag(value, lang) : value,
+    pairs: repeatedPairs(papers, field).slice(0, 6),
+    covered: papers.filter(p => p[field].length).length,
+  };
+});
+const keywords = frequencies(papers, 'keywords');
+const withKeywords = papers.filter(p => p.keywords.length).length;
+const methods = panels[0];
+const example = methods.pairs[0];
+function share(tag: string) {
+  return Math.round(100 * example.count / methods.counts.get(tag)!) + '%';
+}
+const coverage = lineage().map(({ year, papers: group }) => [
+  year, group.length, ...(['methodTags', 'authors', 'keywords'] as const).map(field => group.filter(p => p[field].length).length),
+]);
+---
+
+<section id="paper-insights">
+  <h2>{zh ? '方法组合与作者合作' : 'Method combinations and coauthorship'}</h2>
+  <p>{zh ? '每篇论文中的同一组合只计一次，列出共同出现至少两次的前六组。点击标签或姓名查看对应论文，点击右侧篇数查看同时包含两项的论文。'
+    : 'Each pair counts once per paper. Up to six pairs with two or more papers are shown. Select a name or tag for all its papers, or the count on the right for the overlap.'}</p>
+  <div class="panels">
+    {panels.map(({ field, key, title, covered, pairs, label, counts }) => (
+      <section class="chart-card" data-insight={field}>
+        <div class="heading">
+          <h3>{title}</h3>
+          <span>{zh ? '已标注' : 'Coverage'} {covered} / {papers.length}</span>
+        </div>
+        {pairs.map(({ left, right, count }) => (
+          <div class="pair">
+            <div>
+              <a href={libraryPath(lang, key, left)}>{label(left)}&nbsp;<small>({counts.get(left)})</small></a>
+              <span> + </span>
+              <a href={libraryPath(lang, key, right)}>{label(right)}&nbsp;<small>({counts.get(right)})</small></a>
+            </div>
+            <a class="joint" href={libraryPath(lang, key, left, right)}
+              aria-label={`${label(left)} + ${label(right)} · ${count} ${zh ? '篇' : 'papers'}`}>
+              <span class="track"><i style={{ width: (100 * count / pairs[0].count) + '%' }}></i></span>
+              <b>{count}</b>
+            </a>
+          </div>
+        ))}
+        {!pairs.length && <p>{zh ? '暂无重复组合。' : 'No recurring pairs yet.'}</p>}
+        {field === 'methodTags' && example && (
+          <p>{zh
+            ? `以首行为例，这 ${example.count} 篇论文占「${label(example.left)}」论文的 ${share(example.left)}，占「${label(example.right)}」论文的 ${share(example.right)}。`
+            : `The first pair accounts for ${share(example.left)} of papers tagged ${example.left} and ${share(example.right)} of those tagged ${example.right}.`}</p>
+        )}
+        {field === 'authors' && (
+          <p>{zh ? '按完整署名匹配，未区分同名作者或合并异名。缺失署名的论文不参与合著统计。'
+            : 'Names match exactly. Different people can share a name, and spelling variants remain separate. Papers without bylines are excluded.'}</p>
+        )}
+        <details>
+          <summary>{field === 'authors' ? (zh ? '高频署名' : 'Frequent names') : (zh ? '高频方法标签' : 'Frequent tags')}</summary>
+          <div class="terms">
+            {[...counts].slice(0, 12).map(([item, n]) => <a href={libraryPath(lang, key, item)}>{label(item)} <b>{n}</b></a>)}
+          </div>
+        </details>
+      </section>
+    ))}
+  </div>
+  <section class="chart-card" data-insight="keywords">
+    <div class="heading">
+      <h3>{t.detail.keywords}</h3>
+      <span>{zh ? '已标注' : 'Coverage'} {withKeywords} / {papers.length}</span>
+    </div>
+    <p>{zh ? '仅统计原文 Keywords 栏的完整短语。未标注表示尚未收录，不能据此判断研究热度。'
+      : 'Exact phrases from the Keywords section of each paper. Missing entries mean unknown coverage. Counts alone cannot establish popularity.'}</p>
+    <div class="terms">
+      {keywords.slice(0, 12).map(([word, n]) => <a href={libraryPath(lang, 'k', word)}>{word} <b>{n}</b></a>)}
+    </div>
+  </section>
+
+  <details class="coverage">
+    <summary>{zh ? '逐年查看标注覆盖情况（篇）' : 'Metadata coverage by year (papers)'}</summary>
+    <div class="scroll-x">
+      <table class="data">
+        <thead><tr>{[t.papers.year, zh ? '总篇数' : 'Total', t.papers.method, t.detail.authors, t.detail.keywords].map(h => <th>{h}</th>)}</tr></thead>
+        <tbody>{coverage.map(row => <tr>{row.map(n => <td>{n}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<style>
+  #paper-insights { padding-block: 6px; }
+  h2 { font-size: 19px; margin: 6px 0 0; }
+  p, summary, .heading span, small { color: var(--fg-muted); font-size: 13px; }
+  p { margin: 4px 0 12px; }
+  .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 14px; margin-bottom: 14px; }
+  .chart-card { padding: 14px 16px; font-variant-numeric: tabular-nums; }
+  .heading, .pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .heading { flex-wrap: wrap; margin-bottom: 6px; }
+  .heading h3 { font-size: 16px; }
+  .pair { border-top: 1px solid var(--border); font-size: 14px; min-height: 42px; padding-block: 4px; }
+  .pair div a { color: var(--fg); }
+  .joint { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex: 0 0 24%; min-height: 34px; }
+  .track { flex: 1; background: var(--bg-soft); }
+  .track, i { display: block; height: 8px; border-radius: 4px; }
+  i { background: var(--accent); }
+  [data-insight="authors"] i { background: var(--ok); }
+  .joint b { min-width: 2ch; text-align: right; }
+  details { margin-top: 8px; }
+  .terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .terms a { padding: 4px 9px; border-radius: 6px; background: var(--bg-soft); font-size: 13px; }
+  .terms b { margin-left: 4px; color: var(--fg-muted); }
+  .coverage { margin-block: 12px; }
+</style>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrendChart from './TrendChart.astro';
+import PaperInsights from './PaperInsights.astro';
 import { ui, localizeTask, type Lang } from '../lib/i18n';
 import { byYear, byTask, byVenue } from '../lib/papers';
 import { localePath } from '../lib/url';
@@ -81,6 +82,8 @@ const table = {
       <TrendChart id="trend-task" title={t.trends.byTask} spec={bars(tasks)} height={320}
         tableLabel={t.fallbackTable} fallback={{ headers: [t.papers.task, quantity], rows: tasks }} />
     </div>
+
+    <PaperInsights lang={lang} />
 
     <TrendChart id="trend-hotspots" title={t.trends.hotspots}
       hint={(zh ? `每年标题中频率最高的 ${hotspots.topk} 个词，按名次从上到下排列。` :

@@ -4,6 +4,15 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { frequencies, repeatedPairs } from '../src/lib/insights.ts';
+
+const bylines = [
+  { authors: ['A', 'B', 'B', 'C'] },
+  { authors: ['B', 'A'] },
+  { authors: [] },
+];
+assert.deepEqual(frequencies(bylines, 'authors'), [['A', 2], ['B', 2], ['C', 1]]);
+assert.deepEqual(repeatedPairs(bylines, 'authors'), [{ left: 'A', right: 'B', count: 2 }]);
 
 const root = mkdtempSync(join(tmpdir(), 'traffic-catalog-'));
 const file = name => join(root, name);

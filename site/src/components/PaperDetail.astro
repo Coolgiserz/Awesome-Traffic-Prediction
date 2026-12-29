@@ -6,7 +6,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ui, pathFor, localizeTask, localizeLayer, localizeVenueType, localizeDirection, localizeMethodTag, type Lang } from '../lib/i18n';
-import { withBase } from '../lib/url';
+import { libraryPath, withBase } from '../lib/url';
 import { related, datasetById, paperKeywords, citationsRetrievedOn, type Paper } from '../lib/papers';
 
 interface Props {
@@ -89,7 +89,8 @@ const verified = p.verification?.checked_at ?? null;
       </p>
       {p.authors.length > 0 && (
         <p class="detail-authors">
-          <strong>{d.authors}:</strong> {p.authors.join(', ')}
+          <strong>{d.authors}:</strong>{' '}
+          {p.authors.map((name, i) => <>{i > 0 && ', '}<a href={libraryPath(lang, 'a', name)}>{name}</a></>)}
         </p>
       )}
     </header>
@@ -114,13 +115,19 @@ const verified = p.verification?.checked_at ?? null;
           </tbody>
         </table>
 
-        {(p.methodTags.length > 0 || p.directionTags.length > 0) && (
+        {(p.keywords.length > 0 || p.methodTags.length > 0 || p.directionTags.length > 0) && (
           <div class="tag-block">
+            {p.keywords.length > 0 && (
+              <p>
+                <strong>{d.keywords}:</strong>{' '}
+                {p.keywords.map(word => <a class="chip" href={libraryPath(lang, 'k', word)}>{word}</a>)}
+              </p>
+            )}
             {p.methodTags.length > 0 && (
               <p>
                 <strong>{d.methodTags}:</strong>{' '}
                 {p.methodTags.map((tag) => (
-                  <a class="chip" href={`${withBase(pathFor(lang, 'papers'))}?m=${encodeURIComponent(tag)}`}>{localizeMethodTag(tag, lang)}</a>
+                  <a class="chip" href={libraryPath(lang, 'm', tag)}>{localizeMethodTag(tag, lang)}</a>
                 ))}
               </p>
             )}

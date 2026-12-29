@@ -7,7 +7,7 @@
  *     see the full list.
  *   - Filtering is pure DOM attribute matching (data-year / data-venue /
  *     data-task / data-tag), so it stays fast well past 2k rows.
- *   - Filter state is mirrored into the URL query string (?y=&v=&t=&m=&q=),
+ *   - Filter state is mirrored into the URL query string (?y=&v=&t=&m=&a=&k=&q=),
  *     which makes every view shareable and restorable on reload.
  */
 import { ui, pathFor, taskGroup, localizeTask, localizeMethodTag, type Lang } from '../lib/i18n';
@@ -64,6 +64,8 @@ const leading = 12;
     <button class="btn" id="paper-copy" data-copied={t.papers.copied} type="button">{t.papers.copyLink}</button>
   </div>
 
+  <div id="exact-filters" class="facets" data-a={t.detail.authors} data-k={t.detail.keywords}
+    data-remove={lang === 'zh' ? '移除' : 'Remove'}></div>
   <details id="paper-filters" class="filter-panel">
     <summary>{t.papers.filters} <span id="active-filters"></span></summary>
     <div class="facet-group">
@@ -139,6 +141,8 @@ const leading = 12;
           data-venue={p.venue}
           data-task={taskGroup(p.task)}
           data-tag={(p.methodTags ?? []).join('|')}
+          data-a={JSON.stringify(p.authors)}
+          data-k={JSON.stringify(p.keywords)}
           data-sort-key={`${p.year ?? 0}|${p.venue}|${p.title.toLowerCase()}`}
           data-rank={p.impact?.tier ?? 'standard'}
           data-text={paperKeywords(p).toLowerCase()}
@@ -179,6 +183,9 @@ const leading = 12;
 
   <p class="result-count" id="paper-empty" hidden>{t.papers.empty}</p>
 </div>
+<style>
+  #exact-filters:empty { display: none; }
+</style>
 <script>
   import { taskGroup } from '../lib/i18n';
   interface State {
@@ -202,6 +209,9 @@ const leading = 12;
 
   const panel = document.querySelector<HTMLDetailsElement>('#paper-filters');
   const active = document.getElementById('active-filters');
+  const exactFilters = document.getElementById('exact-filters')!;
+  const exact = { a: new Set<string>(), k: new Set<string>() };
+  const fields = ['a', 'k'] as const;
   if (panel) panel.open = window.matchMedia('(min-width: 721px)').matches;
 
   if (list) {
@@ -223,6 +233,23 @@ const leading = 12;
       for (const v of p.getAll('v')) state.venues.add(v);
       for (const v of p.getAll('t')) state.tasks.add(taskGroup(v));
       for (const v of p.getAll('m')) state.tags.add(v);
+      for (const key of fields) {
+        for (const value of new Set(p.getAll(key))) {
+          exact[key].add(value);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'facet';
+          const label = `${exactFilters.dataset[key]} · ${value}`;
+          button.textContent = label + ' ×';
+          button.setAttribute('aria-label', exactFilters.dataset.remove + ' ' + label);
+          button.onclick = () => {
+            exact[key].delete(value);
+            button.remove();
+            render();
+          };
+          exactFilters.append(button);
+        }
+      }
       state.sort = p.get('s') ?? 'impact';
       if (searchEl) searchEl.value = state.q;
       if (sortEl) sortEl.value = state.sort;
@@ -242,6 +269,10 @@ const leading = 12;
       for (const v of state.venues) p.append('v', v);
       for (const v of state.tasks) p.append('t', v);
       for (const v of state.tags) p.append('m', v);
+      for (const key of fields) {
+        p.delete(key);
+        for (const value of exact[key]) p.append(key, value);
+      }
       if (state.sort !== 'impact') p.set('s', state.sort);
       const qs = p.toString();
       history.replaceState(null, '', qs ? `?${qs}` : u.pathname);
@@ -252,6 +283,11 @@ const leading = 12;
       if (state.years.size && !state.years.has(el.dataset.year ?? '')) return false;
       if (state.venues.size && !state.venues.has(el.dataset.venue ?? '')) return false;
       if (state.tasks.size && !state.tasks.has(el.dataset.task ?? '')) return false;
+      for (const key of fields) {
+        if (!exact[key].size) continue;
+        const own: string[] = JSON.parse(el.dataset[key]!);
+        for (const value of exact[key]) if (!own.includes(value)) return false;
+      }
       if (state.tags.size) {
         const own = new Set((el.dataset.tag ?? '').split('|').filter(Boolean));
         // Tags are AND-ed: narrowing with two tags is the common research query.
@@ -346,6 +382,8 @@ const leading = 12;
       state.venues.clear();
       state.tasks.clear();
       state.tags.clear();
+      for (const key of fields) exact[key].clear();
+      exactFilters.replaceChildren();
       state.sort = 'impact';
       if (searchEl) searchEl.value = '';
       if (sortEl) sortEl.value = 'impact';
