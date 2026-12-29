@@ -48,11 +48,18 @@ The script checks yearly paper-count alignment, digest row-count alignment, and 
 - Do not manually edit auto blocks in README files:
   - `<!-- START AUTO RECENT PAPERS --> ... <!-- END AUTO RECENT PAPERS -->`
   - `<!-- START AUTO CURATED DIGEST TABLE --> ... <!-- END AUTO CURATED DIGEST TABLE -->`
-- After JSON edits, render with:
+- After JSON edits, render **all years and papers** with the same options used by CI:
 
 ```bash
-python3 scripts/render_curated_recent.py
+python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0
+python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check
+python3 scripts/check_readme_sync.py --en README.md --zh README.zh.md
+python3 scripts/check_venue_consistency.py --strict
+python3 scripts/migrate_readme_to_json.py --all --check
 ```
+
+- The renderer without options is a limited preview (latest 3 years, 12 papers per year), not the CI configuration. Do not commit a preview over the full README.
+- When introducing a new venue, register its ID, name, type and tier in `data/venues.json` before rendering.
 
 ## Pull Request Checklist
 

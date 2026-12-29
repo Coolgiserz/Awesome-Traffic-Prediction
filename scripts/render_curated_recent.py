@@ -25,8 +25,11 @@ article does not outrank DCRNN.
 
 Usage
 -----
-    python3 scripts/render_curated_recent.py            # write
-    python3 scripts/render_curated_recent.py --check    # CI gate
+    python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0
+    python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check
+
+The default limited view (latest 3 years, up to 12 entries per year) is a
+preview, not the CI configuration. Use the full-view options above for commits.
 """
 
 from __future__ import annotations

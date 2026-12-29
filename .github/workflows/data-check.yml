@@ -18,6 +18,7 @@ on:
       - "README.md"
       - "README.zh.md"
       - "scripts/migrate_readme_to_json.py"
+      - "scripts/tests/**"
       - "scripts/enrich_openalex.py"
       - "updates/curated/recent-papers.json"
       - ".github/workflows/data-check.yml"
@@ -27,6 +28,9 @@ on:
       - "data/**"
       - "README.md"
       - "README.zh.md"
+      - "scripts/migrate_readme_to_json.py"
+      - "scripts/tests/**"
+      - ".github/workflows/data-check.yml"
 
 jobs:
   validate:
@@ -76,6 +80,9 @@ jobs:
 
       - name: Venue labels must agree with their links
         run: python3 scripts/check_venue_consistency.py --strict
+
+      - name: Migration date regression tests
+        run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 
       - name: Migration must be idempotent
         run: python3 scripts/migrate_readme_to_json.py --all --check
