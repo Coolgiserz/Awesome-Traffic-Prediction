@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.4.0...v1.5.0) (2026-12-29)
+
+
+### Features
+
+* **data:** refresh dated OpenAlex citations and publication affiliations in CI ([4ba0de2](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/4ba0de277bf6139f75cc7e9da5e86eb0b9f60a83))
+* show citations and affiliations and make research stages browsable ([eedf3c9](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/eedf3c977af784b717ef3d96963444140edcc6b9))
+* **site:** show citations and affiliations and link research stages to papers ([3c48346](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/3c48346785a2bdfd1d116502dd2bd43ed42b97d0))
+
 ## [1.4.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.3.2...v1.4.0) (2026-12-29)
 
 
