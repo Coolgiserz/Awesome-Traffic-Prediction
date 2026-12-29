@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.2](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.3.1...v1.3.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **catalog:** correct research references and generate consistent bilingual resources ([cb18273](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/cb18273625ec9c1e566bb18524b711a0ed3ff1d0))
+* restore bilingual search and align the research catalog, benchmarks and static site ([554c830](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/554c830588ea19e651c973cd0c6f1725a8d4df25))
+* **site:** restore bilingual search, navigation and trends with browser regression checks ([61023cb](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/61023cb747dc93283221a7b0b068a1da8c9da539))
+
+
+### Documentation
+
+* align maintenance and site instructions with the catalog workflow ([8959c4b](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/8959c4b47343525b2f52c5acdccee035d58cbefa))
+
 ## [1.3.1](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.3.0...v1.3.1) (2026-12-29)
 
 
