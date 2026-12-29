@@ -22,7 +22,7 @@ export function localePath(lang: 'en' | 'zh', p = '/') {
 }
 
 /** Repeated values narrow the library to papers containing every selection. */
-export function libraryPath(lang: 'en' | 'zh', key: 'a' | 'k' | 'm', ...values: string[]) {
+export function libraryPath(lang: 'en' | 'zh', key: 'a' | 'k' | 'm' | 'org' | 'type' | 'stage' | 'y' | 's', ...values: string[]) {
   const params = new URLSearchParams();
   for (const value of values) params.append(key, value);
   return `${localePath(lang, '/papers/')}?${params}`;

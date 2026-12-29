@@ -38,6 +38,13 @@ export interface Impact {
   track?: string | null;
 }
 
+export interface Institution {
+  id: string;
+  name: string;
+  type: string;
+  authors: string[];
+}
+
 export interface Paper {
   id: string;
   aliases: string[];
@@ -80,6 +87,9 @@ export interface Paper {
   venueTier: string | null;
   /** Citation count from the committed snapshot, or null when not snapshotted. */
   citations: number | null;
+  observedOn: string | null;
+  institutions: Institution[];
+  stages: string[];
   verification: Verification | null;
   provenance: Provenance | null;
   source: string;
@@ -102,6 +112,7 @@ const data = generated as unknown as Dataset;
 export const provenance = data.provenance;
 
 export const citationsRetrievedOn = data.citationsRetrievedOn;
+export const stages = generated.stages;
 
 export const datasets = generated.datasets;
 export const datasetById = new Map(datasets.map(d => [d.id, d]));
@@ -122,6 +133,7 @@ export function paperKeywords(p: Paper): string {
     ...p.methodTags.flatMap(tag => [tag, localizeMethodTag(tag, 'zh')]),
     ...p.directionTags.flatMap(tag => [localizeDirection(tag, 'en'), localizeDirection(tag, 'zh')]),
     ...datasetTerms(p.datasets),
+    ...p.institutions.flatMap(org => [org.name, ...org.authors]),
   ].filter(Boolean).join(' ');
 }
 
@@ -140,6 +152,10 @@ export const tasks = [...new Set(papers.map((p) => taskGroup(p.task)))].sort();
 
 export const methodTags = [...new Set(papers.flatMap((p) => p.methodTags))].sort();
 
+export const institutions = [...new Map(papers.flatMap(p => p.institutions)
+  .map(({ id, name, type }) => [id, { id, name, type }])).values()].sort((a, b) => a.name.localeCompare(b.name));
+export const institutionTypes = [...new Set(institutions.map(org => org.type))].sort();
+
 export const directionTags = [...new Set(papers.flatMap((p) => p.directionTags))].sort();
 
 export const stats = {
@@ -150,6 +166,8 @@ export const stats = {
   landmarks: papers.filter((p) => p.impact?.tier === 'landmark').length,
   withDoi: papers.filter((p) => p.doi).length,
   withAuthors: papers.filter((p) => p.authors.length).length,
+  withCitations: papers.filter(p => p.citations !== null).length,
+  withInstitutions: papers.filter(p => p.institutions.length).length,
   minYear: Math.min(...years),
   maxYear: Math.max(...years),
 };

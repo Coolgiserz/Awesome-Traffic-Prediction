@@ -1,0 +1,69 @@
+---
+import { institutionType, type Lang } from '../lib/i18n';
+import { byCitations, citationsRetrievedOn, institutions, institutionTypes, papers, stats } from '../lib/papers';
+import { libraryPath, localePath } from '../lib/url';
+import Citation from './Citation.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const top = byCitations(5);
+const counts = new Map<string, number>();
+const byType = new Map<string, number>();
+for (const paper of papers) {
+  for (const org of paper.institutions) counts.set(org.id, (counts.get(org.id) ?? 0) + 1);
+  for (const type of new Set(paper.institutions.map(org => org.type))) byType.set(type, (byType.get(type) ?? 0) + 1);
+}
+const leading = [...institutions].sort((a, b) => counts.get(b.id)! - counts.get(a.id)!).slice(0, 5);
+---
+<section id="publication-stats">
+  <h2>{zh ? '引用与署名机构' : 'Citations and affiliations'}</h2>
+  <p>OpenAlex · {citationsRetrievedOn} · {zh
+    ? '按本库论文统计。发表时间会影响累计引用量。机构按论文署名统计，同一篇可计入多个机构和类型。'
+    : 'Citation totals depend on publication age. Each paper can count toward several institutions and types, once per group.'}</p>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="head">
+        <h3>{zh ? '高被引论文' : 'Most cited papers'}</h3>
+        <span>{zh ? '引用覆盖' : 'Coverage'} {stats.withCitations} / {stats.total}</span>
+      </div>
+      {top.map(p => <div class="row">
+        <a href={localePath(lang, `/papers/${p.id}/`)}>{p.shortName || (zh && p.titleZh) || p.title} <small>· {p.year}</small></a>
+        <Citation paper={p} lang={lang} />
+      </div>)}
+      <a class="more" href={libraryPath(lang, 's', 'citations')}>{zh ? '按引用量浏览论文' : 'Browse by citation count'} →</a>
+    </div>
+    <div class="chart-card">
+      <div class="head">
+        <h3>{zh ? '常见署名机构' : 'Frequent affiliations'}</h3>
+        <span>{zh ? `${institutions.length} 家机构 · 覆盖论文` : `${institutions.length} institutions · Papers`} {stats.withInstitutions} / {stats.total}</span>
+      </div>
+      {leading.map(org => <div class="row">
+        <a href={libraryPath(lang, 'org', org.id)}>{org.name} <small>· {institutionType(org.type, lang)}</small></a>
+        <strong>{counts.get(org.id)} {zh ? '篇' : 'papers'}</strong>
+      </div>)}
+      <div class="types">
+        {institutionTypes.map(type => <a href={libraryPath(lang, 'type', type)}>{institutionType(type, lang)} · {byType.get(type)}</a>)}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: 4px 0; }
+  h2 { font-size: 19px; }
+  p, small, .head span { font-size: 13px; color: var(--fg-muted); }
+  p { margin: 4px 0 12px; }
+  .chart-card { padding: 14px 16px; }
+  .head, .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .head { flex-wrap: wrap; margin-bottom: 8px; }
+  .head h3 { font-size: 16px; }
+  .row { border-top: 1px solid var(--border); padding-block: 9px; font-size: 14px; }
+  .row > a { color: var(--fg); }
+  .row strong, .row :global(.citation) { flex-shrink: 0; font-size: 13px; }
+  .types { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .types a { font-size: 12px; background: var(--bg-soft); border-radius: 5px; padding: 4px 7px; }
+  .more { display: inline-block; margin-top: 10px; font-size: 14px; }
+  @media (max-width: 540px) {
+    .row :global(.citation) { flex-direction: column; align-items: flex-end; gap: 0; }
+  }
+</style>

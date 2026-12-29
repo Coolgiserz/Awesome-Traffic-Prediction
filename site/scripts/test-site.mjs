@@ -14,6 +14,9 @@ const files = readdirSync(dist, { recursive: true });
 const paths = files.filter(file => file.endsWith('index.html')).map(file => file.slice(0, -10));
 const papers = readdirSync('../data/papers').filter(file => file.endsWith('.json'))
   .flatMap(file => JSON.parse(read(`../data/papers/${file}`)));
+const snapshot = JSON.parse(read('../data/citations.json'));
+const byPaper = new Map(snapshot.entries.map(entry => [entry.id, entry]));
+const rules = JSON.parse(read('../data/lineage.json'));
 const dcrnn = papers.find(p => p.short_name === 'DCRNN');
 assert(dcrnn, 'Missing DCRNN fixture');
 const detail = `papers/${dcrnn.id}/`;
@@ -42,6 +45,12 @@ async function audit(page) {
         search: href('[data-search-trigger]'),
         year: filter('year'),
         venue: filter('venue'),
+        citations: doc.querySelector('.detail-head .citation')?.dataset.citations,
+        observed: doc.querySelector('.detail-head .citation time')?.dateTime,
+        institutions: Array.from(doc.querySelectorAll('.institutions li'), li => [
+          li.dataset.org, li.querySelector('a').textContent, li.querySelector('a.chip').getAttribute('href'),
+          li.querySelector('div').textContent,
+        ]),
         ids: Array.from(doc.querySelectorAll('[id]'), node => node.id),
         links: Array.from(doc.querySelectorAll('[href],[src],[action]'), node =>
           node.getAttribute('href') ?? node.getAttribute('src') ?? node.getAttribute('action')),
@@ -79,6 +88,16 @@ async function audit(page) {
       const page = pages.get(`${prefix}papers/${p.id}/`);
       assert.equal(page.year, String(p.year), p.id);
       assert.equal(page.venue, p.venue, p.id);
+      const entry = byPaper.get(p.id);
+      assert.equal(page.citations, entry?.cited_by_count?.toString(), p.id);
+      if (entry?.cited_by_count != null) assert.equal(page.observed, entry.retrieved_on ?? snapshot.retrieved_on);
+      const authors = entry?.authorships ?? [];
+      assert.equal(page.institutions.length, new Set(authors.flatMap(a => a.institutions)).size, p.id);
+      for (const [id, name, href, names] of page.institutions) {
+        assert.equal(name, snapshot.institutions[id].name);
+        assert.equal(new URL(href, base).searchParams.get('type'), snapshot.institutions[id].type);
+        assert.equal(names, authors.filter(a => a.institutions.includes(id)).map(a => a.name).join(' · '));
+      }
     }
   }
   const sitemap = await page.evaluate(xml => {
@@ -180,6 +199,65 @@ async function checkInsights(page, prefix) {
   await expectPapers(expected);
 }
 
+async function research(page, prefix) {
+  const go = route => page.goto(absolute(prefix + route));
+  const cards = page.locator('.paper:not([hidden])');
+  async function checkResults(expected) {
+    await page.locator('#paper-list[data-ready]').waitFor();
+    const ids = await cards.locator('.title a').evaluateAll(nodes => nodes.map(a => a.pathname.split('/').at(-2)));
+    assert.deepEqual(ids.sort(), expected.map(p => p.id).sort());
+  }
+
+  await go('trends/');
+  await page.locator('#publication-stats .more').click();
+  await checkResults(papers);
+  const sorted = await cards.evaluateAll(nodes => nodes.map(card => Number(card.dataset.citations ?? -1)));
+  assert.deepEqual(sorted, papers.map(p => byPaper.get(p.id)?.cited_by_count ?? -1).sort((a, b) => b - a));
+  assert.equal(await cards.locator('.citation').count(), snapshot.entries.filter(e => e.cited_by_count != null).length);
+  const orgLink = page.locator('.org a').first();
+  if (await orgLink.count()) {
+    const id = new URL(await orgLink.getAttribute('href'), base).searchParams.get('org');
+    await orgLink.click();
+    const hasOrg = test => papers.filter(p => byPaper.get(p.id)?.authorships.some(a => a.institutions.some(test)));
+    await checkResults(hasOrg(value => value === id));
+    await cards.locator('.title a').first().click();
+    await page.locator('.detail-head a[href="#institutions"]').click();
+    assert.equal(new URL(page.url()).hash, '#institutions');
+    await page.locator(`.institutions li[data-org="${id}"] a.chip`).click();
+    await checkResults(hasOrg(value => snapshot.institutions[value].type === snapshot.institutions[id].type));
+  }
+
+  await go('lineage/');
+  const current = page.locator('[data-stage-panel]:visible');
+  const latest = Math.max(...papers.map(p => p.year));
+  for (const rule of rules) {
+    await page.locator(`[data-stage-link="${rule.id}"]`).click();
+    assert.equal(await current.getAttribute('id'), rule.id);
+    const expected = papers.filter(p =>
+      (!rule.recentYears || p.year > latest - rule.recentYears) &&
+      (rule.sections?.includes(p.section) || rule.tracks?.includes(p.impact?.track)
+        || p.method_tags?.some(t => rule.methods.includes(t)) || p.direction_tags?.some(t => rule.directions?.includes(t))));
+    assert.equal(Number(await page.locator('[aria-current=step] small').textContent()), expected.length);
+    const picks = await current.locator('.pick a').evaluateAll(links => links.map(a => a.pathname.split('/').at(-2)));
+    assert.equal(picks.length, Math.min(3, expected.length));
+    for (const id of picks) assert(expected.some(p => p.id === id));
+    if (!expected.length) continue;
+    const tags = current.locator('.tags a');
+    if (await tags.count()) {
+      const tag = new URL(await tags.first().getAttribute('href'), base).searchParams.get('m');
+      await tags.first().click();
+      await checkResults(expected.filter(p => p.method_tags?.includes(tag)));
+      assert.equal(await page.locator('#paper-filters').getAttribute('open'), null);
+      await go('lineage/#' + rule.id);
+      await page.locator('#explorer.ready').waitFor();
+      assert.equal(await current.getAttribute('id'), rule.id);
+    }
+    await current.locator('[data-stage-all]').click();
+    await checkResults(expected);
+    await go('lineage/');
+  }
+}
+
 async function interactions(page, prefix) {
   const go = route => page.goto(absolute(prefix + route));
   const search = page.locator('#site-search');
@@ -230,11 +308,11 @@ async function interactions(page, prefix) {
   }
   const filters = 'papers/?' + new URLSearchParams({ y: String(dcrnn.year), v: dcrnn.venue });
   await go(filters);
-  await page.locator(`[data-value="${dcrnn.year}"][aria-pressed=true]`).waitFor();
+  await page.locator(`[data-value="${dcrnn.year}"][aria-pressed=true]`).waitFor({ state: 'attached' });
   await page.click('[data-language-switch]');
   const other = prefix ? '' : 'zh/';
   assert.equal(page.url(), absolute(other + filters));
-  await page.locator(`[data-value="${dcrnn.venue}"][aria-pressed=true]`).waitFor();
+  await page.locator(`[data-value="${dcrnn.venue}"][aria-pressed=true]`).waitFor({ state: 'attached' });
   await go('');
   await page.fill('.hero input', 'DCRNN');
   await page.click('.hero button');
@@ -279,6 +357,10 @@ async function mobile(page, prefix) {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         `Overflow at ${width}px on ${prefix}${route}`);
     }
+    await page.goto(absolute(prefix + 'lineage/'));
+    await page.selectOption('#stage-menu', rules.at(-1).id);
+    assert.equal(await page.locator('[data-stage-panel]:visible').getAttribute('id'), rules.at(-1).id);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.click('.mobile-menu summary');
     await page.click('.mobile-menu a[href$="/papers/"]');
     await page.click('#paper-filters summary');
@@ -310,6 +392,7 @@ try {
   await audit(page);
   for (const prefix of ['', 'zh/']) await interactions(page, prefix);
   for (const prefix of ['', 'zh/']) await checkInsights(page, prefix);
+  for (const prefix of ['', 'zh/']) await research(page, prefix);
   for (const prefix of ['', 'zh/']) await mobile(page, prefix);
   assert.deepEqual(errors, []);
   console.log('Search, filters, datasets, related papers, insights, heatmap and mobile navigation passed in both languages.');

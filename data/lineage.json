@@ -1,0 +1,41 @@
+[
+  {
+    "id": "statistical",
+    "sections": ["statistic"],
+    "methods": ["Statistical Model"]
+  },
+  {
+    "id": "deep",
+    "tracks": ["early_deep", "graph_basics"],
+    "methods": ["Autoencoder", "MLP", "RNN / LSTM", "BiLSTM", "Temporal Convolution"]
+  },
+  {
+    "id": "graph",
+    "tracks": ["adaptive_graph", "graph_basics"],
+    "methods": ["STGNN", "Graph Convolution", "Adaptive Graph", "Graph Attention", "Graph Learning", "Graph Pooling"],
+    "directions": ["dynamic_graph_learning"]
+  },
+  {
+    "id": "attention",
+    "tracks": ["transformer"],
+    "methods": ["Transformer", "Attention", "Graph Attention"],
+    "directions": ["long_horizon_transformer"]
+  },
+  {
+    "id": "transfer",
+    "methods": ["Transfer Learning", "Meta-Learning", "Few-Shot", "Self-Supervised", "Contrastive Learning", "Masked Pre-training"],
+    "directions": ["fewshot_transfer"]
+  },
+  {
+    "id": "privacy",
+    "methods": ["Federated Learning"],
+    "directions": ["privacy_federated"]
+  },
+  {
+    "id": "frontiers",
+    "recentYears": 4,
+    "tracks": ["foundation_model"],
+    "methods": ["Foundation Model", "Adaptive Graph", "Mamba / State Space", "Efficiency", "Knowledge Distillation"],
+    "directions": ["st_foundation_llm", "dynamic_graph_learning"]
+  }
+]

@@ -35,7 +35,13 @@ const en = {
   papers: {
     title: 'Paper library',
     lead: 'Filter by year, venue, prediction target and method. Select multiple methods to require all of them.',
-    search: 'Model, title, dataset or DOI',
+    search: 'Title, model, author, institution, dataset or DOI',
+    institution: 'Institution',
+    type: 'Institution type',
+    stage: 'Research stage',
+    sortCitations: 'Most cited first',
+    noCitations: 'Citations unavailable',
+    noInstitutions: 'No affiliations recorded',
     filters: 'Filters',
     year: 'Year',
     venue: 'Venue',
@@ -109,7 +115,7 @@ const en = {
     wordcloud: 'Monthly title terms',
     noJs: 'Charts need JavaScript to draw. The same numbers are listed below.',
   },
-  lineage: { title: 'Research lineage', lead: 'Follow the evolution of methods, then explore the papers from each year.' },
+  lineage: { title: 'Research lineage', lead: 'Explore research stages, defining methods and related papers.' },
   landmarks: {
     title: 'Landmarks',
     lead: 'The papers that defined how this field is done, in the order the ideas arrived. Start here.',
@@ -162,7 +168,13 @@ const zh: typeof en = {
   papers: {
     title: '论文库',
     lead: '按年份、来源、预测目标和方法筛选。选择多个方法标签时，仅显示同时满足这些条件的论文。',
-    search: '模型、论文、数据集或 DOI',
+    search: '论文、模型、作者、机构、数据集或 DOI',
+    institution: '署名机构',
+    type: '机构类型',
+    stage: '研究阶段',
+    sortCitations: '引用量优先',
+    noCitations: '引用量暂无数据',
+    noInstitutions: '暂无署名机构记录',
     filters: '筛选',
     year: '年份',
     venue: '会议/期刊',
@@ -236,7 +248,7 @@ const zh: typeof en = {
     wordcloud: '月度标题词频',
     noJs: '图表需要 JavaScript 绘制，同样的数据在下方以表格列出。',
   },
-  lineage: { title: '研究脉络', lead: '先了解方法演进，再按年份查阅论文。' },
+  lineage: { title: '研究脉络', lead: '按研究阶段查看方法特征、代表作和相关论文。' },
   landmarks: {
     title: '奠基论文',
     lead: '定义了这一领域做法的那批论文，按思想出现的顺序排列。建议从这里读起。',
@@ -396,6 +408,10 @@ const methodTagZh: Record<string, string> = {
   GAN: '生成对抗网络',
   'Graph Attention': '图注意力',
   'Graph Convolution': '图卷积',
+  'Graph Learning': '图学习',
+  Attention: '注意力机制',
+  'Masked Pre-training': '掩码预训练',
+  'Multi-task Learning': '多任务学习',
   'Graph Pooling': '图池化',
   'Knowledge Distillation': '知识蒸馏',
   MLP: '多层感知机',
@@ -419,6 +435,18 @@ const methodTagZh: Record<string, string> = {
 
 export function localizeMethodTag(tag: string, lang: Lang): string {
   return lang === 'zh' ? (methodTagZh[tag] ?? tag) : tag;
+}
+
+const orgLabels: Record<string, [string, string]> = {
+  education: ['Education', '教育机构'], facility: ['Facility', '科研设施'],
+  company: ['Company', '企业'], government: ['Government', '政府机构'],
+  healthcare: ['Healthcare', '医疗机构'], nonprofit: ['Nonprofit', '非营利组织'],
+  archive: ['Archive', '档案机构'], funder: ['Funder', '资助机构'],
+  other: ['Other', '其他'], unknown: ['Unknown', '类型未知'],
+};
+
+export function institutionType(type: string, lang: Lang) {
+  return orgLabels[type]?.[lang === 'zh' ? 1 : 0] ?? type;
 }
 
 export const ui = { en, zh } as const;
