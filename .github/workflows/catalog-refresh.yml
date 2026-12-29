@@ -1,0 +1,85 @@
+name: Refresh catalog outputs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "scripts/render_curated_recent.py"
+      - "scripts/render_resources.py"
+      - "scripts/yearly_hotspots.py"
+      - "scripts/audit_openalex.py"
+      - ".github/workflows/catalog-refresh.yml"
+  schedule:
+    - cron: "15 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild tracked views and verify the catalog
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python3 -m pip install "jsonschema>=4.18,<5" matplotlib
+          python3 scripts/render_curated_recent.py
+          python3 scripts/check_catalog.py
+          python3 scripts/check_readme_sync.py
+          python3 scripts/yearly_hotspots.py --out-dir updates/hotspots --skip-unchanged
+      - name: Save rendered files independently of PR permissions
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-outputs
+          path: |
+            README.md
+            README.zh.md
+            updates/hotspots/
+          if-no-files-found: error
+      - name: Propose generated changes for review
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: automation/catalog-outputs
+          base: main
+          add-paths: |
+            README.md
+            README.zh.md
+            updates/hotspots/
+          title: "chore: refresh catalog views and yearly charts"
+          commit-message: "chore: refresh catalog views and yearly charts"
+          body: "Regenerated from the current catalog. Review both annual lists and the yearly charts together."
+          delete-branch: true
+
+  openalex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check citation and affiliation coverage
+        run: python3 scripts/audit_openalex.py > openalex-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openalex-audit
+          path: openalex-audit.json
+          if-no-files-found: error

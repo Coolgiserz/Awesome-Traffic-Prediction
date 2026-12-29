@@ -61,6 +61,7 @@ export interface Paper {
   arxivId: string | null;
   openalexId: string | null;
   authors: string[];
+  keywords: string[];
   datasets: string[];
   layers: string[];
   directionTags: string[];
@@ -116,7 +117,7 @@ export function datasetTerms(ids: string[]): string[] {
 
 export function paperKeywords(p: Paper): string {
   return [
-    p.title, p.titleZh, p.shortName, ...p.aliases, p.venue, p.doi, p.arxivId, ...p.authors,
+    p.title, p.titleZh, p.shortName, ...p.aliases, p.venue, p.doi, p.arxivId, ...p.authors, ...p.keywords,
     p.task, p.taskZh, localizeTask(p.task, 'zh'), taskGroup(p.task),
     ...p.methodTags.flatMap(tag => [tag, localizeMethodTag(tag, 'zh')]),
     ...p.directionTags.flatMap(tag => [localizeDirection(tag, 'en'), localizeDirection(tag, 'zh')]),

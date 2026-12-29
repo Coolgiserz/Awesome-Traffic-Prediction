@@ -38,9 +38,12 @@ jobs:
             --out /tmp/monthly_papers.md \
             --report-json /tmp/monthly_papers_report.json
 
+          cp README.md README.zh.md "$RUNNER_TEMP/"
+          python3 scripts/render_curated_recent.py \
+            --readme-en "$RUNNER_TEMP/README.md" --readme-zh "$RUNNER_TEMP/README.zh.md"
           python3 scripts/dedupe_readme_papers.py \
             --input /tmp/monthly_papers.md \
-            --readme README.md README.zh.md \
+            --readme "$RUNNER_TEMP/README.md" "$RUNNER_TEMP/README.zh.md" \
             --out /tmp/monthly_papers_dedup.md \
             --report-json /tmp/monthly_papers_dedup_report.json
 
@@ -63,18 +66,10 @@ jobs:
             --prefix monthly-paper-wordcloud \
             --extra-noise "paper,traffic,forecasting,prediction,method,model,framework"
 
-      - name: Generate yearly hotspots
-        run: |
-          python3 scripts/yearly_hotspots.py \
-            --input data/papers \
-            --out-dir updates/hotspots \
-            --topk 12 \
-            --extra-noise "paper,traffic,forecasting,prediction,method,model,framework"
-
       - name: Detect changes
         id: changes
         run: |
-          if git diff --quiet -- updates/monthly-paper-candidates.md updates/wordcloud updates/hotspots; then
+          if git diff --quiet -- updates/monthly-paper-candidates.md updates/wordcloud; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -94,7 +89,6 @@ jobs:
             Updated artifacts:
             - `updates/monthly-paper-candidates.md`
             - `updates/wordcloud/*`
-            - `updates/hotspots/*`
 
             Please review candidate relevance before merging.
           delete-branch: true

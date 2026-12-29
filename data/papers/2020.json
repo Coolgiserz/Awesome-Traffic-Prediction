@@ -509,7 +509,14 @@
     "arxiv_id": null,
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Zhicheng Liu",
+      "Fabio Miranda",
+      "Weiting Xiong",
+      "Junyan Yang",
+      "Qiao Wang",
+      "Claudio T. Silva"
+    ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
     "task_zh": null,
@@ -527,10 +534,12 @@
     "in_digest": false,
     "status": "active",
     "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
+      "checked_at": "2026-12-29",
+      "link_ok": true,
+      "metadata_source": "manual",
+      "confidence": "high",
+      "link_checked_at": "2026-12-29",
+      "note": "Authors verified on page 1 of the repository PDF (papers/), AAAI 2020."
     },
     "provenance": {
       "source": "readme_migration",
@@ -539,7 +548,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -876,7 +885,21 @@
     "arxiv_id": null,
     "openalex_id": null,
     "short_name": null,
-    "authors": [],
+    "authors": [
+      "Tianfu He",
+      "Jie Bao",
+      "Ruiyuan Li",
+      "Sijie Ruan",
+      "Yanhua Li",
+      "Li Song",
+      "Hui He",
+      "Yu Zheng"
+    ],
+    "keywords": [
+      "Web of Things",
+      "Trajectory Data Mining",
+      "Urban Computing"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
     "task_zh": null,
@@ -896,10 +919,12 @@
     "in_digest": false,
     "status": "active",
     "verification": {
-      "checked_at": null,
-      "link_ok": null,
-      "metadata_source": "readme_migration",
-      "confidence": "low"
+      "checked_at": "2026-12-29",
+      "link_ok": true,
+      "metadata_source": "manual",
+      "confidence": "high",
+      "link_checked_at": "2026-12-29",
+      "note": "Authors and Keywords verified on page 1 of the repository PDF (papers/)."
     },
     "provenance": {
       "source": "readme_migration",
@@ -908,7 +933,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,

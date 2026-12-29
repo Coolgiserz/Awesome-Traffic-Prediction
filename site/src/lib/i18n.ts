@@ -68,6 +68,7 @@ const en = {
   detail: {
     overview: 'Overview',
     authors: 'Authors',
+    keywords: 'Author keywords',
     venue: 'Venue',
     year: 'Year',
     doi: 'DOI',
@@ -104,7 +105,7 @@ const en = {
     byYear: 'Papers per year',
     byVenue: 'Top venues',
     byTask: 'Task distribution',
-    hotspots: 'Yearly hotspot terms',
+    hotspots: 'Yearly title terms',
     wordcloud: 'Monthly title terms',
     noJs: 'Charts need JavaScript to draw. The same numbers are listed below.',
   },
@@ -194,6 +195,7 @@ const zh: typeof en = {
   detail: {
     overview: '基本信息',
     authors: '作者',
+    keywords: '作者关键词',
     venue: '期刊/会议',
     year: '年份',
     doi: 'DOI',
@@ -230,7 +232,7 @@ const zh: typeof en = {
     byYear: '逐年论文数',
     byVenue: '高频期刊/会议',
     byTask: '任务分布',
-    hotspots: '年度热点词',
+    hotspots: '年度标题词频',
     wordcloud: '月度标题词频',
     noJs: '图表需要 JavaScript 绘制，同样的数据在下方以表格列出。',
   },

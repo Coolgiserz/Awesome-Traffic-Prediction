@@ -4,7 +4,7 @@
 
 ## 本地验证
 
-使用 Node.js 22.23.4 或更高版本，以及 [package.json](package.json) 指定的 pnpm 版本。在仓库根目录执行以下命令。
+使用 Python 3.12（`python3`）、Node.js 22.23.4 或更高版本，以及 [package.json](package.json) 指定的 pnpm 版本。站点重算年度标题词频只用 Python 标准库。在仓库根目录执行以下命令。
 
 ```sh
 cd site
@@ -32,9 +32,22 @@ pnpm test
 
 - [prepare-data.mjs](scripts/prepare-data.mjs) 读取 `data/papers/*.json`、会议字典、引用快照、数据集、工具和研究团队。逐条比对两份 README 的年度目录，拦截空目录、部分年份、重复 ID、年份错放和标题或链接漂移。修复源数据后在仓库根目录运行 `python3 scripts/render_curated_recent.py`。
 - `src/data/papers.generated.json` 和 `public/_data.json` 为本地生成文件，均由 Git 忽略。引用量旁的日期来自 `data/citations.json` 的 `retrieved_on`。详情页地址沿用论文 ID。
-- 研究脉络页直接引用仓库根目录的两份 Markdown。数据集、工具库、研究团队及基准矩阵使用与 README 相同的资源目录。`updates/hotspots/` 按收录论文统计，`updates/wordcloud/` 汇总月度候选。
-- 论文库按静态卡片过滤。可分享的参数为 `q`、`y`、`v`、`t`、`m` 和 `s`，依次表示关键词、年份、来源、任务、方法和排序。同类年份或来源可多选，多个方法标签需同时匹配。
+- 研究脉络页直接引用仓库根目录的两份 Markdown。数据集、工具库、研究团队及基准矩阵使用与 README 相同的资源目录。站点每次准备数据时调用 `python3 scripts/yearly_hotspots.py --json-stdout`，直接从目录计算年度标题词频。`updates/hotspots/` 供 README 展示，`updates/wordcloud/` 汇总月度候选。
+- 论文库按静态卡片过滤。`q` 是自由文本，`y`、`v`、`t`、`m` 和 `s` 依次表示年份、来源、任务、方法和排序。`a` 精确匹配作者全名，`k` 精确匹配原文关键词短语。年份或来源可多选，方法、作者和原文关键词需同时匹配。例如 `papers/?a=Junbo+Zhang&a=Yu+Zheng` 只返回两人共同署名的论文。
 - 全站搜索使用 Pagefind 浏览器 API。详情页分别提供年份与来源，`q`、`year` 和 `venue` 驱动同一组结果和计数。开发模式和快速构建无索引，可使用论文库。搜索页自身不进入索引。
+
+## CI 更新流程
+
+- [Pages](../.github/workflows/pages.yml) 在 PR 和主分支构建中先重新生成双语目录并校验源数据，再计算统计、生成双语页面和搜索索引。主分支通过浏览器测试后部署，发布无需等待图表 PR。
+- [目录更新](../.github/workflows/catalog-refresh.yml) 将有变化的 README 和年度图表集中到一个自动更新的 PR，合并后才会改变仓库内的文件。手动修改 README 时仍校验生成区。月度候选单独更新。
+- OpenAlex 查询作为独立任务运行，报告保留在 Actions 构件中。站点仅采用已审核入库的引用快照，快照变化会触发重新构建。站点构建和读者访问均无需请求 OpenAlex。
+
+## 趋势页统计口径
+
+- [方法年度热力图](src/components/MethodTimeline.astro) 按论文主年份分列，默认展示总篇数最高的八个标签，可展开全部。数字可切换篇数和当年占比，颜色始终按占比着色。分母是当年收录论文总数，标签可重叠。单元格通过 `y` 和 `m` 联合筛选。小样本年份应结合篇数解读，最早出现的年份只代表本库记录。
+- [组合统计](src/lib/insights.ts) 在构建时读取同一批收录论文。每篇论文内去重，两两组合忽略先后顺序。方法标签可能来自人工标注或规则推断。合著按原始姓名匹配，不做身份消歧，也不推断作者贡献。两张图分别以本组最高篇数为满格。并列按原文名称排序。
+- 原文 `Keywords` 栏逐项录入 `keywords`，保留原始短语和大小写，在 `verification.note` 记录来源和页码。未核实可省略。标题词频、月度候选、数据库自动标引和 `Index Terms` 均不计入此字段。
+- [趋势页](src/components/PaperInsights.astro) 每年按有非空标注的论文数统计覆盖情况。跨年比较前应检查分母，例如合著统计只能覆盖当年已收录署名的论文。后续可在保留原词的基础上另建同义词映射，并用经过核验的 ORCID 或 OpenAlex 作者 ID 区分同名作者。
 
 ## 双语路由与部署
 

@@ -1,0 +1,98 @@
+---
+import { localizeMethodTag, type Lang } from '../lib/i18n';
+import { frequencies } from '../lib/insights';
+import { lineage, papers } from '../lib/papers';
+import { libraryPath } from '../lib/url';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const methods = frequencies(papers, 'methodTags');
+const years = lineage().map(({ year, papers: group }) => ({
+  year, total: group.length, counts: new Map(frequencies(group, 'methodTags')),
+}));
+const leading = 8;
+---
+
+<section id="method-timeline" class="chart-card">
+  <div class="heading">
+    <h2>{zh ? '方法标签的年度变化' : 'Methods over time'}</h2>
+    <div class="controls">
+      <label><input type="checkbox" id="method-share" />{zh ? '显示年度占比' : 'Show yearly share'}</label>
+      {methods.length > leading && <label><input type="checkbox" id="method-all" />
+        {zh ? `全部 ${methods.length} 种方法` : `All ${methods.length} methods`}</label>}
+    </div>
+  </div>
+  <p>{zh ? '每列按发表年份统计。颜色越深，带有该标签的论文占当年收录论文的比例越高。每篇可有多个标签。点击数字查看论文。'
+    : 'Each column is a publication year. Darker cells indicate a larger share of that year’s collection. A paper can have several tags. Select a value to see the papers.'}</p>
+  <div class="scroll-x" role="region" tabindex="0" aria-label={zh ? '方法与年份' : 'Methods by year'}>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{zh ? '方法标签' : 'Method tag'}</th>
+          {years.map(({ year }) => <th scope="col">{year}</th>)}
+        </tr>
+        <tr>
+          <th scope="row">{zh ? '当年收录篇数' : 'Papers in year'}</th>
+          {years.map(({ total }) => <td>{total}</td>)}
+        </tr>
+      </thead>
+      <tbody>
+        {methods.map(([tag, n], index) => (
+          <tr class:list={{ extra: index >= leading }}>
+            <th scope="row"><a href={libraryPath(lang, 'm', tag)}>{localizeMethodTag(tag, lang)} <small>({n})</small></a></th>
+            {years.map(({ year, total, counts }) => {
+              const count = counts.get(tag) ?? 0;
+              const pct = Math.round(1000 * count / total) / 10 + '%';
+              const hint = `${localizeMethodTag(tag, lang)} · ${year} · ${count}/${total} (${pct})`;
+              return <td>
+                {count ? (
+                  <a href={`${libraryPath(lang, 'm', tag)}&y=${year}`} aria-label={hint} title={hint}
+                    style={{ '--intensity': Math.round(80 * Math.sqrt(count / total)) + '%' }}>
+                    <span class="count">{count}</span><span class="share">{pct}</span>
+                  </a>
+                ) : <span class="zero">0</span>}
+              </td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{zh
+    ? '部分标签由标题规则推断。例如，历史规则把 Attention 和 Mamba 也归入 Transformer。图中首次出现的年份仅表示本库首次收录该标签。'
+    : 'Some tags come from title rules. Earlier rules also mapped Attention and Mamba to Transformer. The first year shown for a tag reflects only this collection.'}</p>
+</section>
+
+<style>
+  section.chart-card { padding: 15px; }
+  .heading, .controls, label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .heading { justify-content: space-between; }
+  h2 { font-size: 18px; margin: 0; }
+  label { gap: 4px; font-size: 13px; cursor: pointer; }
+  input { accent-color: var(--accent); }
+  p { font-size: 13px; color: var(--fg-muted); margin: 5px 0 12px; }
+  p.note { margin: 10px 0 0; }
+  .scroll-x { max-height: 520px; overflow: auto; }
+  table { width: 100%; border-spacing: 3px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  thead { position: sticky; top: 0; background: var(--bg-card); z-index: 2; }
+  th, td { text-align: center; padding: 0; }
+  th:first-child { position: sticky; left: 0; text-align: left; background: var(--bg-card); z-index: 1; width: 18%; min-width: 130px; padding-right: 6px; }
+  th a { display: block; padding-block: 6px; }
+  thead tr + tr, small { color: var(--fg-muted); font-weight: 400; }
+  thead tr + tr > * { padding-bottom: 6px; }
+  td { min-width: 56px; }
+  td a, .zero { display: block; line-height: 34px; border-radius: 4px; }
+  td a { background: color-mix(in srgb, var(--accent) var(--intensity), var(--bg-card)); color: var(--fg); font-weight: 600; }
+  td a:hover, td a:focus-visible { outline: 2px solid var(--fg); }
+  .zero { background: var(--bg-soft); color: var(--fg-muted); font-size: 12px; }
+  section:not(:has(#method-all:checked)) .extra, .share, section:has(#method-share:checked) .count { display: none; }
+  section:has(#method-share:checked) .share { display: inline; }
+  section:has(#method-share:checked) .zero::after { content: '%'; }
+  @media (max-width: 540px) {
+    section.chart-card { padding: 10px; }
+    th:first-child { min-width: 104px; }
+    table { font-size: 12px; }
+    td { min-width: 48px; }
+  }
+</style>

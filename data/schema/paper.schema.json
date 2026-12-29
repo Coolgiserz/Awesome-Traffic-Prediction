@@ -185,6 +185,12 @@
         "type": "string"
       }
     },
+    "keywords": {
+      "description": "Author keywords transcribed from the paper's Keywords section. Preserve spelling and phrases. Omit if unverified. Document the source in verification.note.",
+      "type": "array",
+      "items": {"type": "string", "pattern": "^\\S(?:.*\\S)?$"},
+      "uniqueItems": true
+    },
     "affiliations": {
       "type": "array",
       "items": {

@@ -21,6 +21,13 @@ export function localePath(lang: 'en' | 'zh', p = '/') {
   return lang === 'zh' ? withBase(`/zh${clean === '/' ? '/' : clean}`) : withBase(clean);
 }
 
+/** Repeated values narrow the library to papers containing every selection. */
+export function libraryPath(lang: 'en' | 'zh', key: 'a' | 'k' | 'm', ...values: string[]) {
+  const params = new URLSearchParams();
+  for (const value of values) params.append(key, value);
+  return `${localePath(lang, '/papers/')}?${params}`;
+}
+
 /** Normalize a pathname to its locale-agnostic canonical route (no base, no /zh). */
 export function canonicalRoutePath(pathname: string): string {
   const base = BASE || '';
