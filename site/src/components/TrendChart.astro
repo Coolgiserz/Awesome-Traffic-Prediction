@@ -72,13 +72,9 @@ const specJson = JSON.stringify(spec);
     core.use([
       charts.BarChart,
       charts.LineChart,
-      charts.PieChart,
       charts.HeatmapChart,
       components.GridComponent,
       components.TooltipComponent,
-      components.LegendComponent,
-      components.TitleComponent,
-      components.DataZoomComponent,
       components.VisualMapComponent,
       renderers.CanvasRenderer,
     ]);
@@ -91,14 +87,27 @@ const specJson = JSON.stringify(spec);
       } catch {
         continue;
       }
-      const chart = core.init(node, undefined, { renderer: 'canvas' });
+      if (node.dataset.chart === 'trend-hotspots') {
+        const zh = document.documentElement.lang.startsWith('zh');
+        spec.tooltip = {
+          confine: true,
+          formatter({ value }: { value: [number, number, number, string, string] }) {
+            const [, rank, count, term, year] = value;
+            const label = document.createElement('div');
+            label.textContent = `${year} · #${rank + 1} · ${term} · ${count}${zh ? ' 次' : ' occurrences'}`;
+            return label;
+          },
+        };
+      }
+      const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : undefined;
+      const chart = core.init(node, theme, { renderer: 'canvas' });
+      spec.backgroundColor = 'transparent';
       chart.setOption(spec as never);
       new ResizeObserver(() => chart.resize()).observe(node);
     }
   }
 
-  // Defer until a chart is near the viewport: the trends page has 4 charts and
-  // the home page 3, and none of them should block first paint.
+  // Defer loading ECharts until the first chart approaches the viewport.
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries, obs) => {

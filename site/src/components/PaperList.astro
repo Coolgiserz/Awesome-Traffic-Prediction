@@ -4,15 +4,15 @@
  *
  * Design decision (see docs/evolution/05-presentation.md):
  *   - All matching papers are in the HTML. Search engines and no-JS visitors
- *     see the full list; 170 rows is ~40 KB of HTML, cheaper than any API.
+ *     see the full list.
  *   - Filtering is pure DOM attribute matching (data-year / data-venue /
  *     data-task / data-tag), so it stays fast well past 2k rows.
  *   - Filter state is mirrored into the URL query string (?y=&v=&t=&m=&q=),
  *     which makes every view shareable and restorable on reload.
  */
-import { ui, pathFor, localizeTask, localizeMethodTag, type Lang } from '../lib/i18n';
+import { ui, pathFor, taskGroup, localizeTask, localizeMethodTag, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/url';
-import type { Paper } from '../lib/papers';
+import { paperKeywords, type Paper } from '../lib/papers';
 
 interface Props {
   lang: Lang;
@@ -29,14 +29,6 @@ const t = ui[lang];
 // /zh/papers/<id>/. pathFor already carries the /zh prefix.
 const detailBase = pathFor(lang, 'papers');
 
-/** Pagefind filter values are comma-separated: strip commas/quotes from venue names. */
-const facetVenue = (v: string) => v.replace(/[,"]/g, ' ').trim();
-
-/** Badge helper: keep the card readable while preserving every link. */
-const extraLinks = (p: Paper) => Object.keys(p.altUrls ?? {}).filter((k) => k !== 'paper-original');
-
-// Facet lists are capped: a 200-entry venue chip row is unusable. Top venues by
-// count are enough; the rest stay reachable through the search box.
 /** Facet counts, computed once at build time so the client never has to. */
 function countBy(keys: string[]): Map<string, number> {
   const m = new Map<string, number>();
@@ -44,147 +36,151 @@ function countBy(keys: string[]): Map<string, number> {
   return m;
 }
 const yearCount = countBy(papers.map((p) => String(p.year ?? '')));
-const taskCount = countBy(papers.map((p) => p.task));
+const taskCount = countBy(papers.map((p) => taskGroup(p.task)));
 const tagCount = countBy(papers.flatMap((p) => p.methodTags ?? []));
-// A facet value only appears once in a paper even if it carries the tag twice.
-const venueCount = new Map<string, number>();
-for (const p of papers) venueCount.set(p.venue, (venueCount.get(p.venue) ?? 0) + 1);
-const topVenues = [...venueCount.entries()]
-  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  .slice(0, 14)
-  .map(([v]) => v);
+const venueCount = countBy(papers.map(p => p.venue));
+const rankedVenues = [...venues].sort((a, b) =>
+  (venueCount.get(b) ?? 0) - (venueCount.get(a) ?? 0) || a.localeCompare(b)
+);
+const leading = 12;
 ---
 
-{/*
-  Pagefind facet source. `data-pagefind-index-attrs` tells Pagefind to read the
-  filter values off these hidden elements, so facets exist even though the
-  visible cards carry their own inline filters.
-*/}
-<span hidden data-pagefind-index-attrs="data-facet-year,data-facet-venue"></span>
-{years.map((y) => <span hidden data-facet-year={String(y)} />)}
-{topVenues.map((v) => <span hidden data-facet-venue={v} />)}
-
-<div class="paper-toolbar">
-  <input
-    type="search"
-    id="paper-search"
-    placeholder={t.papers.search}
-    aria-label={t.papers.search}
-    autocomplete="off"
-  />
-  <select id="paper-sort" aria-label={t.papers.sort}>
-    <option value="impact">{t.papers.sortImpact}</option>
-    <option value="newest">{t.papers.sortNewest}</option>
-    <option value="oldest">{t.papers.sortOldest}</option>
-    <option value="venue">{t.papers.sortVenue}</option>
-  </select>
-  <button class="btn" id="paper-reset" type="button">{t.papers.reset}</button>
-  <button class="btn" id="paper-copy" type="button">{t.papers.copyLink}</button>
-</div>
-
-<div class="facet-group">
-  <span class="facet-label">{t.papers.year}</span>
-  <div class="facets" role="group" aria-label={t.papers.year}>
-    {years.map((y) => (
-      <button class="facet" type="button" data-facet="year" data-value={String(y)} aria-pressed="false">
-        {y}<span class="n">{yearCount.get(String(y)) ?? 0}</span>
-      </button>
-    ))}
+<div data-pagefind-ignore>
+  <div class="paper-toolbar">
+    <input
+      type="search"
+      id="paper-search"
+      placeholder={t.papers.search}
+      aria-label={t.papers.search}
+      autocomplete="off"
+    />
+    <select id="paper-sort" aria-label={t.papers.sort}>
+      <option value="impact">{t.papers.sortImpact}</option>
+      <option value="newest">{t.papers.sortNewest}</option>
+      <option value="oldest">{t.papers.sortOldest}</option>
+      <option value="venue">{t.papers.sortVenue}</option>
+    </select>
+    <button class="btn" id="paper-reset" type="button">{t.papers.reset}</button>
+    <button class="btn" id="paper-copy" data-copied={t.papers.copied} type="button">{t.papers.copyLink}</button>
   </div>
-</div>
 
-<div class="facet-group">
-  <span class="facet-label">{t.papers.venue}</span>
-  <div class="facets" role="group" aria-label={t.papers.venue}>
-    {topVenues.map((v) => (
-      <button class="facet" type="button" data-facet="venue" data-value={v} aria-pressed="false">
-        {v}<span class="n">{venueCount.get(v) ?? 0}</span>
-      </button>
-    ))}
+  <details id="paper-filters" class="filter-panel">
+    <summary>{t.papers.filters} <span id="active-filters"></span></summary>
+    <div class="facet-group">
+      <span class="facet-label">{t.papers.year}</span>
+      <div class="facets" role="group" aria-label={t.papers.year}>
+        {years.map((y) => (
+          <button class="facet" type="button" data-facet="year" data-value={String(y)} aria-pressed="false">
+            {y}<span class="n">{yearCount.get(String(y)) ?? 0}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="facet-group">
+      <span class="facet-label">{t.papers.venue}</span>
+      <div class="facets" role="group" aria-label={t.papers.venue}>
+        {rankedVenues.slice(0, leading).map((v) => (
+          <button class="facet" type="button" data-facet="venue" data-value={v} aria-pressed="false">
+            {v}<span class="n">{venueCount.get(v) ?? 0}</span>
+          </button>
+        ))}
+      </div>
+      {rankedVenues.length > leading && (
+        <details id="other-venues">
+          <summary>{lang === 'zh' ? '更多来源' : 'More venues'} ({rankedVenues.length - leading})</summary>
+          <div class="facets">
+            {rankedVenues.slice(leading).sort().map(v => (
+              <button class="facet" type="button" data-facet="venue" data-value={v} aria-pressed="false">
+                {v}<span class="n">{venueCount.get(v)}</span>
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+
+    <div class="facet-group">
+      <span class="facet-label">{t.papers.task}</span>
+      <div class="facets" role="group" aria-label={t.papers.task}>
+        {tasks.map((task) => (
+          <button class="facet" type="button" data-facet="task" data-value={task} aria-pressed="false">
+            {localizeTask(task, lang)}<span class="n">{taskCount.get(task) ?? 0}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="facet-group">
+      <span class="facet-label">{t.papers.method}</span>
+      <div class="facets" role="group" aria-label={t.papers.method}>
+        {methodTags.map((tag) => (
+          <button class="facet" type="button" data-facet="tag" data-value={tag} aria-pressed="false">
+            {localizeMethodTag(tag, lang)}<span class="n">{tagCount.get(tag) ?? 0}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </details>
+
+  <p class="result-count" id="paper-count" aria-live="polite">
+    <span data-count>{papers.length}</span> {t.papers.shown}
+    · {t.papers.totalLabel} {papers.length}
+  </p>
+
+  <div class="paper-list" id="paper-list">
+    {
+      papers.map((p) => (
+        <article
+          class="paper"
+          data-tier={p.venueTier ?? ''}
+          data-impact={p.impact?.tier ?? ''}
+          data-year={p.year ?? ''}
+          data-venue={p.venue}
+          data-task={taskGroup(p.task)}
+          data-tag={(p.methodTags ?? []).join('|')}
+          data-sort-key={`${p.year ?? 0}|${p.venue}|${p.title.toLowerCase()}`}
+          data-rank={p.impact?.tier ?? 'standard'}
+          data-text={paperKeywords(p).toLowerCase()}
+        >
+          <div class="meta">
+            {p.year && <span class="pill year">{p.year}</span>}
+            <span class="pill" title={p.venue}>{p.venue}</span>
+            {p.venueTier === 'top' && <span class="pill tier-top">{t.papers.tierTop}</span>}
+            {p.venueTier === 'preprint' && <span class="pill tier-pre">{t.papers.tierPreprint}</span>}
+            {p.venueTier === 'low' && <span class="pill tier-pre">{t.papers.tierLow}</span>}
+            {p.impact?.tier === 'landmark' && <span class="pill landmark">{t.papers.landmark}</span>}
+            {(p.methodTags ?? []).slice(0, 4).map((tag) => (
+              <span class="pill">{localizeMethodTag(tag, lang)}</span>
+            ))}
+            <span class="badges">
+              {p.paperUrl && (
+                <a class="badge" href={p.paperUrl} target="_blank" rel="noopener nofollow">{t.papers.pdf}</a>
+              )}
+              {p.codeUrl && (
+                <a class="badge code" href={p.codeUrl} target="_blank" rel="noopener nofollow">{t.papers.code}</a>
+              )}
+              {p.dataUrl && (
+                <a class="badge data" href={p.dataUrl} target="_blank" rel="noopener nofollow">{t.papers.data}</a>
+              )}
+              {p.reviewUrl && (
+                <a class="badge" href={p.reviewUrl} target="_blank" rel="noopener nofollow">{t.papers.review}</a>
+              )}
+            </span>
+          </div>
+          <div class="title">
+            {p.shortName && !p.title.toLowerCase().startsWith(p.shortName.toLowerCase()) && <strong>{p.shortName} · </strong>}
+            <a href={withBase(`${detailBase}${p.id}/`)}>{lang === 'zh' ? (p.titleZh ?? p.title) : p.title}</a>
+          </div>
+        </article>
+      ))
+    }
   </div>
+
+  <p class="result-count" id="paper-empty" hidden>{t.papers.empty}</p>
 </div>
-
-<div class="facet-group">
-  <span class="facet-label">{t.papers.task}</span>
-  <div class="facets" role="group" aria-label={t.papers.task}>
-    {tasks.map((task) => (
-      <button class="facet" type="button" data-facet="task" data-value={task} aria-pressed="false">
-        {localizeTask(task, lang)}<span class="n">{taskCount.get(task) ?? 0}</span>
-      </button>
-    ))}
-  </div>
-</div>
-
-<div class="facet-group">
-  <span class="facet-label">{t.papers.method}</span>
-  <div class="facets" role="group" aria-label={t.papers.method}>
-    {methodTags.map((tag) => (
-      <button class="facet" type="button" data-facet="tag" data-value={tag} aria-pressed="false">
-        {localizeMethodTag(tag, lang)}<span class="n">{tagCount.get(tag) ?? 0}</span>
-      </button>
-    ))}
-  </div>
-</div>
-
-<p class="result-count" id="paper-count" aria-live="polite">
-  <span data-count>{papers.length}</span> {t.papers.shown}
-  · {t.papers.totalLabel} {papers.length}
-</p>
-
-<div class="paper-list" id="paper-list">
-  {
-    papers.map((p) => (
-      <article
-        class="paper"
-        data-pagefind-filter={`year:${p.year ?? ''}, venue:${facetVenue(p.venue)}`}
-        data-tier={p.venueTier ?? ''}
-        data-impact={p.impact?.tier ?? ''}
-        data-year={p.year ?? ''}
-        data-venue={p.venue}
-        data-task={p.task}
-        data-tag={(p.methodTags ?? []).join('|')}
-        data-sort-key={`${p.year ?? 0}|${p.venue}|${p.title.toLowerCase()}`}
-        data-rank={p.impact?.tier ?? 'standard'}
-        data-text={`${p.title} ${p.venue} ${p.shortName} ${(p.methodTags ?? []).join(' ')} ${p.task} ${(p.authors ?? []).join(' ')}`.toLowerCase()}
-      >
-        <div class="meta">
-          {p.year && <span class="pill year">{p.year}</span>}
-          <span class="pill">{p.venue}</span>
-          {p.venueTier === 'top' && <span class="pill tier-top">{t.papers.tierTop}</span>}
-          {p.venueTier === 'preprint' && <span class="pill tier-pre">{t.papers.tierPreprint}</span>}
-          {p.venueTier === 'low' && <span class="pill tier-pre">{t.papers.tierLow}</span>}
-          {p.impact?.tier === 'landmark' && <span class="pill landmark">{t.papers.landmark}</span>}
-          {(p.methodTags ?? []).slice(0, 4).map((tag) => (
-            <span class="pill">{tag}</span>
-          ))}
-          {p.codeUrl && <span class="pill code">code</span>}
-          {p.dataUrl && <span class="pill data">data</span>}
-          <span class="badges">
-            {p.paperUrl && (
-              <a class="badge" href={p.paperUrl} target="_blank" rel="noopener nofollow">{t.papers.pdf}</a>
-            )}
-            {p.codeUrl && (
-              <a class="badge code" href={p.codeUrl} target="_blank" rel="noopener nofollow">{t.papers.code}</a>
-            )}
-            {p.dataUrl && (
-              <a class="badge data" href={p.dataUrl} target="_blank" rel="noopener nofollow">{t.papers.data}</a>
-            )}
-            {p.reviewUrl && (
-              <a class="badge" href={p.reviewUrl} target="_blank" rel="noopener nofollow">{t.papers.review}</a>
-            )}
-          </span>
-        </div>
-        <div class="title">
-          <a href={withBase(`${detailBase}${p.id}/`)}>{lang === 'zh' ? (p.titleZh ?? p.title) : p.title}</a>
-        </div>
-      </article>
-    ))
-  }
-</div>
-
-<p class="result-count" id="paper-empty" hidden>{t.papers.empty}</p>
-
 <script>
+  import { taskGroup } from '../lib/i18n';
   interface State {
     q: string;
     years: Set<string>;
@@ -204,6 +200,10 @@ const topVenues = [...venueCount.entries()]
   const copyEl = document.getElementById('paper-copy');
   const copiedLabel = copyEl?.dataset.copied ?? '';
 
+  const panel = document.querySelector<HTMLDetailsElement>('#paper-filters');
+  const active = document.getElementById('active-filters');
+  if (panel) panel.open = window.matchMedia('(min-width: 721px)').matches;
+
   if (list) {
     const state: State = {
       q: '',
@@ -221,7 +221,7 @@ const topVenues = [...venueCount.entries()]
       state.q = (p.get('q') ?? '').toLowerCase();
       for (const v of p.getAll('y')) state.years.add(v);
       for (const v of p.getAll('v')) state.venues.add(v);
-      for (const v of p.getAll('t')) state.tasks.add(v);
+      for (const v of p.getAll('t')) state.tasks.add(taskGroup(v));
       for (const v of p.getAll('m')) state.tags.add(v);
       state.sort = p.get('s') ?? 'impact';
       if (searchEl) searchEl.value = state.q;
@@ -306,6 +306,8 @@ const topVenues = [...venueCount.entries()]
                   : state.tags;
           btn.setAttribute('aria-pressed', set.has(btn.dataset.value!) ? 'true' : 'false');
         }
+        const n = state.years.size + state.venues.size + state.tasks.size + state.tags.size;
+        if (active) active.textContent = n ? `(${n})` : '';
         writeUrl();
       });
     }
@@ -365,6 +367,9 @@ const topVenues = [...venueCount.entries()]
     });
 
     readUrl();
+    const more = document.querySelector<HTMLDetailsElement>('#other-venues');
+    if (more) more.open = Array.from(more.querySelectorAll<HTMLElement>('[data-value]'))
+      .some(el => state.venues.has(el.dataset.value!));
     applySort();
     render();
   }

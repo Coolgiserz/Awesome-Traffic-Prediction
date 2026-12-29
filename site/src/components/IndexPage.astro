@@ -1,179 +1,130 @@
 ---
-/**
- * IndexPage — shared body for `/` (en) and `/zh/` (zh).
- *
- * Kept as one component so the two locales cannot drift structurally; only the
- * dictionary differs.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TrendChart from '../components/TrendChart.astro';
-import { ui, type Lang } from '../lib/i18n';
+import { ui, pathFor, type Lang, type routes } from '../lib/i18n';
 import { withBase } from '../lib/url';
-import { papers, stats, byYear, byVenue, byTask, provenance, generatedUtc } from '../lib/papers';
+import { papers, stats, years, datasets, landmarksByTrack } from '../lib/papers';
 
-interface Props {
-  lang: Lang;
-}
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
-const l = (p: string) => withBase(lang === 'zh' ? `/zh${p}` : p);
-
-const yearSeries = byYear();
-const venueSeries = byVenue(10);
-const taskSeries = byTask();
-
-const yearChart = {
-  grid: { left: 40, right: 16, top: 16, bottom: 30 },
-  tooltip: { trigger: 'axis' },
-  xAxis: { type: 'category', data: yearSeries.map(([y]) => String(y)), axisLabel: { interval: 0, rotate: 45 } },
-  yAxis: { type: 'value', splitLine: { lineStyle: { opacity: 0.15 } } },
-  series: [
-    {
-      type: 'bar',
-      data: yearSeries.map(([, c]) => c),
-      itemStyle: { borderRadius: [3, 3, 0, 0] },
-      barMaxWidth: 26,
-    },
-  ],
-};
-
-const venueChart = {
-  grid: { left: 40, right: 16, top: 16, bottom: 60 },
-  tooltip: { trigger: 'axis' },
-  xAxis: { type: 'category', data: venueSeries.map(([v]) => v), axisLabel: { interval: 0, rotate: 40, fontSize: 10 } },
-  yAxis: { type: 'value', splitLine: { lineStyle: { opacity: 0.15 } } },
-  series: [{ type: 'bar', data: venueSeries.map(([, c]) => c), barMaxWidth: 22 }],
-};
-
-const taskChart = {
-  tooltip: { trigger: 'item' },
-  legend: { bottom: 0, type: 'scroll', textStyle: { fontSize: 11 } },
-  series: [
-    {
-      type: 'pie',
-      radius: ['38%', '62%'],
-      center: ['50%', '44%'],
-      data: taskSeries.map(([name, value]) => ({ name, value })),
-      label: { show: false },
-      itemStyle: { borderWidth: 1, borderColor: 'transparent' },
-    },
-  ],
-};
-
-// Front page shows the papers that matter, not the papers that are newest.
-// A newcomer needs an ordered entry path; recency is one click away in the
-// library. Landmarks first, then the most significant recent work.
-const landmarks = papers
-  .filter((p) => p.impact?.tier === 'landmark')
-  .sort((a, b) => (a.impact?.track ?? '').localeCompare(b.impact?.track ?? '') || (a.year ?? 0) - (b.year ?? 0))
-  .slice(0, 6);
-const recent = papers
-  .filter((p) => p.impact?.tier !== 'landmark' && (p.year ?? 0) >= stats.maxYear - 1)
-  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
-  .slice(0, 4);
+const zh = lang === 'zh';
+const href = (route: keyof typeof routes) => withBase(pathFor(lang, route));
+const paths = [
+  ['landmarks', zh ? '从经典模型入门' : 'Start with landmarks', zh ? '按研究方向读代表作' : 'Key ideas and their contributions'],
+  ['papers', zh ? '查找论文与代码' : 'Find papers and code', zh ? '按年份、任务与方法筛选' : 'Filter by year, target and method'],
+  ['datasets', zh ? '选择数据集' : 'Choose a dataset', zh ? '对照信号、区域与数据版本' : 'Compare signals, regions and releases'],
+  ['benchmark', zh ? '复现实验' : 'Reproduce results', zh ? '核对切分、预测步长与指标' : 'Check splits, horizons and metrics'],
+] as const;
+const tracks = landmarksByTrack();
+const recent = years.slice(0, 2).flatMap(year =>
+  papers.filter(p => p.year === year && p.note && p.noteZh)
+    .sort((a, b) => Number(!!b.codeUrl) - Number(!!a.codeUrl) || a.title.localeCompare(b.title))
+    .slice(0, 3)
+);
 ---
 
-<BaseLayout
-  lang={lang}
-  title={`${t.siteName} — ${t.siteTagline}`}
-  description={t.siteTagline}
-  route="home"
->
+<BaseLayout lang={lang} title={t.siteName} description={t.siteTagline} route="home">
   <div class="wrap">
     <div class="hero">
       <h1>{t.siteName}</h1>
       <p class="lead">{t.siteTagline}</p>
-      <div class="stats">
-        <div class="stat"><b>{stats.total}</b><span>{t.hero.total}</span></div>
-        <div class="stat"><b>{stats.minYear}–{stats.maxYear}</b><span>{t.hero.years}</span></div>
-        <div class="stat"><b>{stats.inTopVenue}</b><span>{t.hero.top}</span></div>
-        <div class="stat"><b>{stats.withCode}</b><span>{t.hero.code}</span></div>
+      <form role="search" action={href('search')} method="get">
+        <input type="search" name="q" aria-label={t.search.title} placeholder={zh ? '模型、论文、数据集或关键词' : 'Model, paper, dataset or keyword'} />
+        <button class="btn primary" type="submit">{t.search.open}</button>
+      </form>
+      <p class="examples" data-pagefind-ignore>
+        {zh ? '试试' : 'Try'}
+        {['DCRNN', 'METR-LA', zh ? '图卷积' : 'Graph convolution'].map(q => (
+          <a href={`${href('papers')}?q=${encodeURIComponent(q)}`}>{q}</a>
+        ))}
+      </p>
+      <div class="grid paths">
+        {paths.map(([route, label, description]) => (
+          <a href={href(route)} class="card">
+            <strong>{label} <span aria-hidden="true">→</span></strong>
+            <p>{description}</p>
+          </a>
+        ))}
       </div>
     </div>
 
     <section>
-      <h2>{t.trends.title}</h2>
-      <p class="section-lead">{t.trends.lead}</p>
-      <div class="chart-grid">
-        <TrendChart
-          id="home-year"
-          title={t.trends.byYear}
-          hint={`${stats.minYear}–${stats.maxYear}`}
-          spec={yearChart}
-          tableLabel={t.fallbackTable}
-          tableLabel={t.fallbackTable}
-        fallback={{ headers: [t.papers.year, 'n'], rows: yearSeries.map(([y, c]) => [y, c]) }}
-        />
-        <TrendChart
-          id="home-venue"
-          title={t.trends.byVenue}
-          spec={venueChart}
-          tableLabel={t.fallbackTable}
-          fallback={{ headers: [t.papers.venue, 'n'], rows: venueSeries.map(([v, c]) => [v, c]) }}
-        />
-        <TrendChart
-          id="home-task"
-          title={t.trends.byTask}
-          spec={taskChart}
-          tableLabel={t.fallbackTable}
-          tableLabel={t.fallbackTable}
-        fallback={{ headers: [t.papers.task, 'n'], rows: taskSeries.map(([k, c]) => [k, c]) }}
-        />
+      <div class="section-head">
+        <h2>{t.landmarks.title}</h2>
+        <a href={href('lineage')}>{t.lineage.title} →</a>
       </div>
-      <p class="result-count">
-        <a href={l('/trends/')}>{t.trends.title} →</a>
+      <div class="tracks">
+        {tracks.map(({ track, papers: works }) => (
+          <div>
+            <h3>{t.landmarks.track[track]}</h3>
+            {works.map(p => (
+              <a href={`${href('papers')}${p.id}/`} title={zh ? p.impact?.role_zh : p.impact?.role}>
+                {p.shortName || p.title} <small>{p.year}</small>
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>{zh ? '近期进展' : 'Recent work'}</h2>
+        <a href={`${href('papers')}?s=newest`}>{t.papers.title} →</a>
+      </div>
+      <div class="grid recent">
+        {recent.map(p => (
+          <a class="card" href={`${href('papers')}${p.id}/`}>
+            <p>{p.year} · {p.venue}</p>
+            <h3>{p.shortName || p.title}</h3>
+            <p>{zh ? p.noteZh : p.note}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="summary">
+      <h2>{zh ? '收录概况' : 'Collection overview'}</h2>
+      <p>
+        {stats.minYear}–{stats.maxYear} · {stats.total} {t.hero.total} · {stats.withCode} {t.hero.code} ·
+        {datasets.length} {zh ? '个数据集' : 'datasets'}
       </p>
-    </section>
-
-    <section>
-      <h2>{t.landmarks.title}</h2>
-      <p class="section-lead">{t.landmarks.lead}</p>
-      <div class="grid">
-        {
-          landmarks.map((p) => (
-            <a class="card landmark-card" href={l(`/papers/${p.id}/`)}>
-              <h3>{lang === 'zh' ? (p.titleZh ?? p.title) : p.title}</h3>
-              <p>
-                {p.year} · {p.venue}
-                {p.venueTier === 'top' && <span class="tier-badge"> {t.papers.tierTop}</span>}
-              </p>
-              <p class="why">{(lang === 'zh' ? (p.impact?.role_zh ?? p.impact?.role) : p.impact?.role) ?? ''}</p>
-            </a>
-          ))
-        }
-      </div>
-      <p class="result-count"><a href={l('/landmarks/')}>{t.landmarks.title} →</a></p>
-    </section>
-
-    <section>
-      <h2>{t.papers.title}</h2>
-      <p class="section-lead">{t.papers.lead}</p>
-      <div class="grid">
-        {
-          recent.map((p) => (
-            <a class="card" href={l(`/papers/${p.id}/`)}>
-              <h3>{p.shortName || p.title}</h3>
-              <p>
-                {p.year} · {p.venue}
-                {p.methodTags.length ? ` · ${p.methodTags.slice(0, 2).join(' / ')}` : ''}
-              </p>
-            </a>
-          ))
-        }
-      </div>
-      <p class="result-count"><a href={l('/papers/')}>{t.papers.title} →</a></p>
-    </section>
-
-    <section>
-      <h2>{t.nav.home}</h2>
-      <div class="grid">
-        <a class="card" href={l('/papers/')}><h3>{t.nav.papers}</h3><p>{t.papers.lead}</p></a>
-        <a class="card" href={l('/datasets/')}><h3>{t.nav.datasets}</h3><p>{t.datasets.lead}</p></a>
-        <a class="card" href={l('/toolkits/')}><h3>{t.nav.toolkits}</h3><p>{t.toolkits.lead}</p></a>
-        <a class="card" href={l('/benchmark/')}><h3>{t.nav.benchmark}</h3><p>{t.benchmark.lead}</p></a>
-        <a class="card" href={l('/lineage/')}><h3>{t.nav.lineage}</h3><p>{t.lineage.lead}</p></a>
-      </div>
+      <a href={href('trends')}>{t.trends.title} →</a>
     </section>
   </div>
-
 </BaseLayout>
+
+<style>
+  form { display: flex; max-width: 720px; gap: 8px; }
+  form input {
+    min-width: 0;
+    flex: 1;
+    font: inherit;
+    font-size: 16px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    color: var(--fg);
+  }
+  form button { padding-inline: 18px; font-size: 15px; }
+  .examples { margin: 10px 0 24px; font-size: 13px; color: var(--fg-muted); }
+  .examples a { margin-left: 12px; }
+  .paths strong { color: var(--accent); display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .section-head a { font-size: 14px; }
+  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 20px; }
+  .tracks > div { border-top: 2px solid var(--landmark-rail); padding-top: 12px; }
+  .tracks h3 { margin: 0 0 8px; font-size: 14px; }
+  .tracks a { display: block; font-size: 14px; padding-block: 3px; }
+  .tracks small { color: var(--fg-muted); }
+  .recent { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); }
+  .recent h3 { margin: 4px 0; }
+  .summary p { color: var(--fg-muted); margin: 4px 0; }
+  @media (max-width: 580px) {
+    .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .paths .card { padding: 10px; font-size: 14px; }
+    .paths p { font-size: 12px; }
+    .tracks a { display: inline-block; margin-right: 12px; }
+  }
+</style>

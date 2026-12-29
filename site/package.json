@@ -5,24 +5,30 @@
   "type": "module",
   "description": "Static documentation site for Awesome Traffic Prediction (Astro + Pagefind + ECharts)",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
+    "dev": "node scripts/prepare-data.mjs && astro dev",
+    "start": "node scripts/prepare-data.mjs && astro dev",
     "build": "node scripts/prepare-data.mjs && astro build && pagefind --site dist",
-    "build:fast": "astro build",
+    "build:fast": "node scripts/prepare-data.mjs && astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "node scripts/prepare-data.mjs && astro check",
     "sync-data": "node scripts/prepare-data.mjs --force",
-    "clean": "rm -rf dist .astro node_modules/.astro public/_data.json",
-    "data": "node scripts/prepare-data.mjs"
+    "clean": "rm -rf dist .astro node_modules/.astro public/_data.json src/data/papers.generated.json",
+    "data": "node scripts/prepare-data.mjs",
+    "test": "node scripts/test-data.mjs && node scripts/test-site.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "^22.20.8",
     "echarts": "^6.1.0",
-    "pagefind": "^1.6.0"
+    "pagefind": "^1.6.0",
+    "playwright": "1.66.1",
+    "typescript": "5.9.3"
   },
   "engines": {
     "node": ">=22.23.4"
-  }
+  },
+  "packageManager": "pnpm@10.34.10"
 }

@@ -1,240 +1,168 @@
 ---
-/**
- * SearchPage — Pagefind UI + facet sidebar (shared by /search/ and /zh/search/).
- *
- * Pagefind indexes dist/ AFTER `astro build` (`pagefind --site dist`). The index
- * needs no server, no API key and no Algolia account.
- *
- * The index carries two facets (`year`, `venue`) emitted by PaperList.astro via
- * `data-pagefind-filter`. Pagefind's stock UI does not render filter controls,
- * so the sidebar below is a thin layer over the same Pagefind JS API
- * (`pagefind.search()` with `{ filters }`, and `data.filters` for counts).
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ui, type Lang } from '../lib/i18n';
+import { ui, pathFor, type Lang } from '../lib/i18n';
 import { withBase } from '../lib/url';
+import { years, venues } from '../lib/papers';
 
-interface Props {
-  lang: Lang;
-}
-
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
-const pagefindBase = withBase('/pagefind/');
-const papersUrl = withBase(lang === 'zh' ? '/zh/papers/' : '/papers/');
+const zh = lang === 'zh';
+const papersUrl = withBase(pathFor(lang, 'papers'));
 ---
 
-<BaseLayout lang={lang} title={`${t.search.title} — ${t.siteName}`} description={t.search.placeholder} route="papers">
-  <div class="wrap search-wrap">
-    <h2>{t.search.title}</h2>
-    <p class="section-lead">{t.search.placeholder}</p>
-
-    <div class="search-layout">
-      <aside class="search-facets" id="search-facets" data-lang={lang} hidden>
-        <p class="facet-title">{t.papers.filters}</p>
-        <div class="facet-block" data-facet-block="year">
-          <p class="facet-label">{t.papers.year}</p>
-          <div class="facet-values" data-values></div>
-        </div>
-        <div class="facet-block" data-facet-block="venue">
-          <p class="facet-label">{t.papers.venue}</p>
-          <div class="facet-values" data-values></div>
-        </div>
-        <button class="btn" id="search-clear" type="button">{t.papers.reset}</button>
-      </aside>
-
-      <div class="search-main">
-        <div id="search" data-pf-base={pagefindBase} data-placeholder={t.search.placeholder}></div>
-        <p class="result-count" id="search-count" aria-live="polite"></p>
-      </div>
-    </div>
-
+<BaseLayout lang={lang} title={`${t.search.title} — ${t.siteName}`} description={t.search.placeholder} route="search">
+  <div class="wrap search-wrap" data-pagefind-ignore>
+    <h1>{t.search.title}</h1>
+    <p class="section-lead">
+      {zh ? '搜索论文、数据集和研究指南。选择年份或来源可将结果限定为论文。' :
+        'Search papers, datasets and guides. Select a year or venue to search papers only.'}
+    </p>
+    <form id="site-search" role="search" class="paper-toolbar" data-index={withBase('/pagefind/pagefind.js')}>
+      <input name="q" type="search" aria-label={t.search.title} placeholder={t.search.placeholder} autocomplete="off" />
+      <select name="year" aria-label={t.papers.year}>
+        <option value="">{zh ? '全部年份' : 'All years'}</option>
+        {years.map(year => <option>{year}</option>)}
+      </select>
+      <select name="venue" aria-label={t.papers.venue}>
+        <option value="">{zh ? '全部来源' : 'All venues'}</option>
+        {venues.map(venue => <option>{venue}</option>)}
+      </select>
+      <button type="reset" class="btn">{t.papers.reset}</button>
+    </form>
+    <p class="result-count" id="search-count" role="status" data-label={zh ? '条结果' : 'results'}></p>
+    <p class="notice" id="search-error" hidden>
+      {zh ? '未能加载搜索索引。请重试，或前往' : 'Search index unavailable. Try again or browse the '}
+      <a href={papersUrl}>{t.papers.title}</a>
+    </p>
     <noscript>
-      <p class="notice">
-        <slot name="noscript">
-          Search requires JavaScript. Browse the <a href={papersUrl}>paper library</a> instead.
-        </slot>
-      </p>
+      {zh ? '搜索需要 JavaScript。请前往' : 'Search requires JavaScript. Browse the '}
+      <a href={papersUrl}>{t.papers.title}</a>
     </noscript>
+    <ol id="search-results"></ol>
+    <button id="load-more" type="button" class="btn" hidden>{zh ? '显示更多' : 'Show more'}</button>
   </div>
 </BaseLayout>
 
-<style is:global>
-  /* Pagefind ships its own variables; align them with the site palette. */
-  :root {
-    --pagefind-ui-scale: 0.9;
-    --pagefind-ui-primary: var(--accent);
-    --pagefind-ui-text: var(--fg);
-    --pagefind-ui-background: var(--bg-card);
-    --pagefind-ui-border: var(--border);
-    --pagefind-ui-tag: var(--bg-soft);
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 6px;
-    --pagefind-ui-font: var(--font);
+<script>
+  // Pagefind is generated after Astro emits the site. Load its API once and
+  // use the same result set for the total, visible links and subsequent pages.
+  interface Hit {
+    data(): Promise<{ url: string; meta: { title?: string; summary?: string }; excerpt: string }>;
   }
-  .pagefind-ui__result-title { font-size: 15px; }
-  .pagefind-ui__result-excerpt { color: var(--fg-muted); font-size: 13.5px; }
-</style>
+  interface Index {
+    search(term: string | null, options: { filters: Record<string, string> }): Promise<{ results: Hit[] }>;
+  }
+  const form = document.querySelector<HTMLFormElement>('#site-search')!;
+  const input = form.querySelector('input')!;
+  const year = form.querySelector<HTMLSelectElement>('[name=year]')!;
+  const venue = form.querySelector<HTMLSelectElement>('[name=venue]')!;
+  const count = document.getElementById('search-count')!;
+  const results = document.getElementById('search-results')!;
+  const more = document.querySelector<HTMLButtonElement>('#load-more')!;
+  const error = document.getElementById('search-error')!;
+  const params = new URLSearchParams(location.search);
+  input.value = params.get('q') ?? '';
+  year.value = params.get('year') ?? '';
+  venue.value = params.get('venue') ?? '';
+
+  let request = 0;
+  let hits: Hit[] = [];
+  const index: Promise<Index> = import(/* @vite-ignore */ form.dataset.index!);
+
+  function showError(id: number) {
+    if (id !== request) return;
+    error.hidden = false;
+    count.textContent = '';
+    more.hidden = true;
+    results.replaceChildren();
+  }
+
+  async function appendPage(id: number) {
+    more.disabled = true;
+    const start = results.childElementCount;
+    const items = await Promise.all(hits.slice(start, start + 12).map(hit => hit.data()));
+    if (id !== request) return;
+    for (const item of items) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.textContent = item.meta.title ?? item.url;
+      row.append(link);
+      if (item.meta.summary || input.value.trim()) {
+        const excerpt = document.createElement('p');
+        // Only the index's highlight delimiters are markup. Keep titles and
+        // excerpts from third-party publications as text.
+        for (const part of (item.meta.summary ?? item.excerpt).split(/(<mark>.*?<\/mark>)/g)) {
+          if (part.startsWith('<mark>')) {
+            const mark = document.createElement('mark');
+            mark.textContent = part.slice(6, -7);
+            excerpt.append(mark);
+          } else excerpt.append(part);
+        }
+        row.append(excerpt);
+      }
+      results.append(row);
+    }
+    more.disabled = false;
+    more.hidden = results.childElementCount >= hits.length;
+  }
+
+  async function search() {
+    const id = ++request;
+    const filters: Record<string, string> = {};
+    if (year.value) filters.year = year.value;
+    if (venue.value) filters.venue = venue.value;
+    const term = input.value.trim();
+    const url = new URL(location.href);
+    url.search = new URLSearchParams({ ...(term && { q: term }), ...filters }).toString();
+    history.replaceState(null, '', url);
+    error.hidden = more.hidden = true;
+    results.replaceChildren();
+    count.textContent = '…';
+    try {
+      const response = await (await index).search(term || null, { filters });
+      if (id !== request) return;
+      hits = response.results;
+      await appendPage(id);
+      if (id === request) count.textContent = `${hits.length} ${count.dataset.label}`;
+    } catch {
+      showError(id);
+    }
+  }
+
+  let timer: number;
+  function refresh() {
+    clearTimeout(timer);
+    void search();
+  }
+  input.addEventListener('input', () => {
+    request++;
+    more.hidden = true;
+    clearTimeout(timer);
+    timer = window.setTimeout(refresh, 120);
+  });
+  for (const select of [year, venue]) select.addEventListener('change', refresh);
+  form.addEventListener('submit', event => { event.preventDefault(); refresh(); });
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    input.value = year.value = venue.value = '';
+    refresh();
+  });
+  more.addEventListener('click', () => {
+    const id = request;
+    void appendPage(id).catch(() => showError(id));
+  });
+  refresh();
+</script>
 
 <style>
-  .search-wrap {
-    padding: 28px 0 60px;
-  }
-  .search-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
-    gap: 26px;
-    align-items: start;
-  }
-  @media (max-width: 760px) {
-    .search-layout { grid-template-columns: 1fr; }
-  }
-  .search-facets {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    background: var(--bg-card);
-    font-size: 13px;
-    position: sticky;
-    top: 12px;
-  }
-  .facet-title { margin: 0 0 8px; font-weight: 600; }
-  .facet-block + .facet-block { margin-top: 12px; }
-  .facet-label {
-    margin: 0 0 6px;
-    color: var(--fg-muted);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .facet-values {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    max-height: 220px;
-    overflow: auto;
-  }
-  .facet-values button {
-    border: 1px solid var(--border);
-    background: transparent;
-    border-radius: 999px;
-    padding: 2px 8px;
-    font-size: 12px;
-    cursor: pointer;
-    color: var(--fg);
-  }
-  .facet-values button[aria-pressed='true'] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .facet-values button .n {
-    color: var(--fg-muted);
-    margin-left: 4px;
-    font-variant-numeric: tabular-nums;
-  }
-  .facet-values button[aria-pressed='true'] .n { color: rgba(255, 255, 255, 0.8); }
+  .search-wrap { padding-block: 30px 56px; max-width: 960px; }
+  .paper-toolbar select { max-width: min(100%, 220px); }
+  #search-results { padding: 0; list-style: none; }
+  #search-results :global(li) { padding: 16px 0; border-top: 1px solid var(--border); }
+  #search-results :global(a) { font-size: 17px; font-weight: 600; }
+  #search-results :global(p) { margin: 6px 0 0; color: var(--fg-muted); }
+  #search-results :global(mark) { color: var(--fg); background: var(--accent-soft); }
+  [hidden] { display: none; }
 </style>
-
-<script>
-  import { ui as strings } from '../lib/i18n';
-
-  type FacetMap = Record<string, Record<string, number>>;
-
-  const holder = document.getElementById('search');
-  const facetsEl = document.getElementById('search-facets');
-  const countEl = document.getElementById('search-count');
-  const clearEl = document.getElementById('search-clear');
-  const lang = (facetsEl?.dataset.lang ?? 'en') as 'en' | 'zh';
-  const labels = strings[lang];
-
-  if (holder) {
-    const base = holder.dataset.pfBase!;
-    const active: Record<string, Set<string>> = { year: new Set(), venue: new Set() };
-    let pagefind: any = null;
-    let pagefindUI: any = null;
-
-    const order = (map: Record<string, number>) =>
-      Object.entries(map).sort((a, b) =>
-        /^\d+$/.test(a[0])
-          ? Number(b[0]) - Number(a[0])
-          : b[1] - a[1] || a[0].localeCompare(b[0]),
-      );
-
-    function renderFacets(facets: FacetMap) {
-      if (!facetsEl) return;
-      facetsEl.hidden = false;
-      for (const [key, values] of Object.entries(facets)) {
-        const block = facetsEl.querySelector<HTMLElement>(`[data-facet-block="${key}"]`);
-        const list = block?.querySelector<HTMLElement>('[data-values]');
-        if (!list) continue;
-        // Keep a selected value visible even when the new result set drops it.
-        const merged: Record<string, number> = { ...values };
-        for (const v of active[key] ?? []) merged[v] ??= 0;
-        list.innerHTML = '';
-        for (const [value, count] of order(merged).slice(0, 40)) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.dataset.key = key;
-          btn.dataset.value = value;
-          btn.setAttribute('aria-pressed', active[key]?.has(value) ? 'true' : 'false');
-          btn.innerHTML = `${value}<span class="n">${count}</span>`;
-          list.appendChild(btn);
-        }
-      }
-    }
-
-    async function refresh() {
-      if (!pagefind) return;
-      const filters: Record<string, string[]> = {};
-      for (const [k, set] of Object.entries(active)) if (set.size) filters[k] = [...set];
-      const term = ((holder!.querySelector('input') as HTMLInputElement | null)?.value ?? '').trim();
-      const result = await pagefind.search(
-        term || null,
-        Object.keys(filters).length ? { filters } : undefined,
-      );
-      if (countEl) countEl.textContent = `${result.results.length} ${labels.papers.shown}`;
-      renderFacets(result.filters ?? {});
-    }
-
-    const load = async () => {
-      pagefind = await import(/* @vite-ignore */ `${base}pagefind.js`);
-      await pagefind.options?.({});
-      const { default: PagefindUI } = await import(/* @vite-ignore */ `${base}pagefind-ui.js`);
-      pagefindUI = new PagefindUI({
-        element: holder,
-        showSubResults: true,
-        showImages: false,
-        resetStyles: false,
-        translations: { placeholder: holder.dataset.placeholder || 'Search…' },
-      });
-      holder.querySelector('input')?.addEventListener('input', () => void refresh());
-      void refresh();
-    };
-
-    document.addEventListener('click', (ev) => {
-      const btn = (ev.target as HTMLElement).closest<HTMLElement>('[data-key]');
-      if (!btn) return;
-      const key = btn.dataset.key!;
-      const value = btn.dataset.value!;
-      const set = active[key];
-      if (!set) return;
-      if (set.has(value)) set.delete(value);
-      else set.add(value);
-      void refresh();
-    });
-
-    clearEl?.addEventListener('click', () => {
-      for (const set of Object.values(active)) set.clear();
-      const input = holder.querySelector('input') as HTMLInputElement | null;
-      if (input) {
-        input.value = '';
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-      void refresh();
-    });
-
-    holder.addEventListener('focusin', () => void load(), { once: true });
-    void load();
-  }
-</script>

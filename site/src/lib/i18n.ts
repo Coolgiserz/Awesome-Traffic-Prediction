@@ -34,8 +34,8 @@ const en = {
   },
   papers: {
     title: 'Paper library',
-    lead: 'Every paper in the collection, tagged by year, venue, task and method. Landmarks are marked, and the venue tier tells you how hard a paper was to get into.',
-    search: 'Search title, venue or tag…',
+    lead: 'Filter by year, venue, prediction target and method. Select multiple methods to require all of them.',
+    search: 'Model, title, dataset or DOI',
     filters: 'Filters',
     year: 'Year',
     venue: 'Venue',
@@ -51,7 +51,7 @@ const en = {
     empty: 'No paper matches the current filters.',
     code: 'code',
     data: 'data',
-    pdf: 'pdf',
+    pdf: 'paper',
     review: 'review',
     copyLink: 'Copy filter link',
     copied: 'Link copied',
@@ -100,7 +100,7 @@ const en = {
   },
   trends: {
     title: 'Trend overview',
-    lead: 'How the field moved: output per year, where it is published, and which terms dominate.',
+    lead: 'Annual counts, venues and keywords describe the papers in this collection. Coverage varies by year.',
     byYear: 'Papers per year',
     byVenue: 'Top venues',
     byTask: 'Task distribution',
@@ -108,7 +108,7 @@ const en = {
     wordcloud: 'Monthly title terms',
     noJs: 'Charts need JavaScript to draw. The same numbers are listed below.',
   },
-  lineage: { title: 'Research lineage', lead: 'The collection in chronological order, year by year.' },
+  lineage: { title: 'Research lineage', lead: 'Follow the evolution of methods, then explore the papers from each year.' },
   landmarks: {
     title: 'Landmarks',
     lead: 'The papers that defined how this field is done, in the order the ideas arrived. Start here.',
@@ -160,8 +160,8 @@ const zh: typeof en = {
   },
   papers: {
     title: '论文库',
-    lead: '收录的全部论文，按年份、会议/期刊、任务与方法标注。奠基论文另有标记，会议等级可以看出发表门槛。',
-    search: '搜索标题、期刊或标签…',
+    lead: '按年份、来源、预测目标和方法筛选。选择多个方法标签时，仅显示同时满足这些条件的论文。',
+    search: '模型、论文、数据集或 DOI',
     filters: '筛选',
     year: '年份',
     venue: '会议/期刊',
@@ -226,7 +226,7 @@ const zh: typeof en = {
   },
   trends: {
     title: '趋势总览',
-    lead: '领域是怎么走的：逐年产出、发表去向与高频术语。',
+    lead: '年度数量、发表来源与关键词仅反映本库收录的论文，各年收录范围有所不同。',
     byYear: '逐年论文数',
     byVenue: '高频期刊/会议',
     byTask: '任务分布',
@@ -234,7 +234,7 @@ const zh: typeof en = {
     wordcloud: '月度标题词频',
     noJs: '图表需要 JavaScript 绘制，同样的数据在下方以表格列出。',
   },
-  lineage: { title: '研究脉络', lead: '按年份排列的完整论文列表。' },
+  lineage: { title: '研究脉络', lead: '先了解方法演进，再按年份查阅论文。' },
   landmarks: {
     title: '奠基论文',
     lead: '定义了这一领域做法的那批论文，按思想出现的顺序排列。建议从这里读起。',
@@ -271,6 +271,13 @@ const zh: typeof en = {
  *  a new paper usually needs no new entry: only the head noun has to be known.
  */
 const taskZh: Record<string, string> = {
+  'urban flow prediction': '城市流量预测',
+  'od flow prediction': 'OD 流量预测',
+  'od demand prediction': 'OD 需求预测',
+  'temporal network embedding': '时序网络嵌入',
+  'general traffic forecasting': '综合交通预测',
+  'urban flow and demand': '城市流量与需求',
+  'od flow and demand': 'OD 流量与需求',
   'traffic forecasting': '交通预测',
   'traffic prediction': '交通预测',
   'traffic flow prediction': '交通流量预测',
@@ -295,6 +302,18 @@ const taskQualifierZh: Record<string, string> = {
   'real-time': '实时',
   'multi-step': '多步',
 };
+
+// Group by prediction target. Keep the original task (including horizon and
+// uncertainty qualifiers) on detail pages and in searchable text.
+export function taskGroup(task: string): string {
+  if (/^OD /i.test(task)) return 'OD flow and demand';
+  if (/traffic flow/i.test(task)) return 'Traffic flow prediction';
+  if (/urban flow|demand prediction/i.test(task)) return 'Urban flow and demand';
+  if (/traffic (forecasting|prediction)|urban spatio-temporal prediction/i.test(task)) {
+    return 'General traffic forecasting';
+  }
+  return task;
+}
 
 export function localizeTask(task: string | null, lang: Lang): string {
   if (!task) return '';
@@ -409,6 +428,7 @@ export function t(lang: Lang) {
 /** Route map: zh is prefixed, en is at root (see astro.config.mjs i18n). */
 export const routes = {
   home: '/',
+  search: '/search/',
   papers: '/papers/',
   datasets: '/datasets/',
   toolkits: '/toolkits/',

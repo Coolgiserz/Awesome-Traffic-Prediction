@@ -6,7 +6,7 @@
  * stay indexable as two translations of one document, not as duplicates.
  */
 import '../styles/global.css';
-import { BASE, withBase, altLocalePath } from '../lib/url';
+import { withBase, altLocalePath } from '../lib/url';
 import { ui, htmlLang, ogLocale, pathFor, type Lang } from '../lib/i18n';
 import { resolveCloudflareAnalytics } from '../lib/analytics';
 
@@ -22,14 +22,14 @@ export interface Props {
 const { lang, title, description = '', route, ogImage } = Astro.props;
 const t = ui[lang];
 const pathname = Astro.url.pathname;
-const canonical = new URL(withBase(pathname.replace(BASE, '') || '/'), Astro.site).href;
+const canonical = new URL(altLocalePath(pathname, lang), Astro.site).href;
 const altLang: Lang = lang === 'zh' ? 'en' : 'zh';
 const altPath = altLocalePath(pathname, altLang);
 const altUrl = new URL(altPath, Astro.site).href;
 // x-default must point at the canonical *English* URL of the same route, with
 // the deployment base intact — `new URL('/papers/', site)` would drop the
 // /Awesome-Traffic-Prediction/ prefix on Project Pages.
-const xDefaultUrl = new URL(withBase(pathFor('en', route)), Astro.site).href;
+const xDefaultUrl = new URL(altLocalePath(pathname, 'en'), Astro.site).href;
 
 const nav = [
   { key: 'home', label: t.nav.home, route: 'home' as const },
@@ -42,7 +42,7 @@ const nav = [
   { key: 'lineage', label: t.nav.lineage, route: 'lineage' as const },
 ];
 
-const currentPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const menu = lang === 'zh' ? '菜单' : 'Menu';
 
 // Optional Cloudflare Web Analytics: resolved at build time, zero output when unset.
 const rawCfToken =
@@ -82,31 +82,57 @@ const cf = resolveCloudflareAnalytics(rawCfToken);
     <header class="site">
       <div class="wrap">
         <a class="brand" href={withBase(pathFor(lang, 'home'))}>{t.siteName}</a>
-        <nav class="main" aria-label="Main">
-          {
-            nav.map((item) => {
-              const href = withBase(pathFor(lang, item.route));
-              const active = currentPath === href;
-              return (
-                <a href={href} aria-current={active ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              );
-            })
-          }
+        <nav class="main desktop" aria-label={menu}>
+          {nav.map(item => (
+            <a href={withBase(pathFor(lang, item.route))} aria-current={route === item.route ? 'page' : undefined}>{item.label}</a>
+          ))}
         </nav>
         <div class="header-tools">
-          <a class="btn" href={altPath} hreflang={htmlLang[altLang]} lang={htmlLang[altLang]}>
+          <details class="mobile-menu">
+            <summary class="btn" aria-label={menu}>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M2 5h16M2 10h16M2 15h16" />
+              </svg>
+              <span>{menu}</span>
+            </summary>
+            <nav class="main" aria-label={menu}>
+              {nav.map(item => (
+                <a href={withBase(pathFor(lang, item.route))} aria-current={route === item.route ? 'page' : undefined}>{item.label}</a>
+              ))}
+            </nav>
+          </details>
+          <a class="btn" href={altPath} data-language-switch hreflang={htmlLang[altLang]} lang={htmlLang[altLang]}>
             {t.langSwitch}
           </a>
-          <a class="btn primary" href={withBase('/search/')} data-search-trigger>
+          <a class="btn primary" href={withBase(pathFor(lang, 'search'))} aria-label={t.search.open} data-search-trigger>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="6" /><path d="m13 13 5 5" />
+            </svg>
             <span>{t.search.open}</span>
           </a>
         </div>
       </div>
     </header>
 
-    <main>
+    <script>
+      const language = document.querySelector<HTMLAnchorElement>('[data-language-switch]');
+      language?.addEventListener('click', () => {
+        language.search = location.search;
+        language.hash = location.hash;
+      });
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+      document.addEventListener('click', event => {
+        if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu?.open) {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+    </script>
+
+    <main data-pagefind-body>
       <slot />
     </main>
 
