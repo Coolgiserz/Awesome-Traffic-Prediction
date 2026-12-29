@@ -1,0 +1,65 @@
+name: Propose missing paper metadata
+
+on:
+  schedule:
+    - cron: "30 4 * * 2"
+  push:
+    branches: [main]
+    paths:
+      - "data/papers/**"
+      - "data/citations.json"
+      - "scripts/paperkit/**"
+      - "scripts/enrich_openalex.py"
+      - ".github/workflows/metadata-enrichment.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metadata-enrichment
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect evidence and validate proposed additions
+        run: |
+          python3 -m pip install "jsonschema>=4.18,<5"
+          python3 scripts/enrich_openalex.py --apply --report-json "$RUNNER_TEMP/evidence.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/render_curated_recent.py
+          python3 scripts/check_catalog.py --quality "$RUNNER_TEMP/coverage.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/check_venue_consistency.py --strict
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metadata-review
+          path: |
+            ${{ runner.temp }}/evidence.json
+            ${{ runner.temp }}/coverage.json
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: automation/paper-metadata
+          base: main
+          add-paths: data/papers/*.json
+          title: "chore: fill missing paper metadata"
+          commit-message: "chore: fill missing paper metadata"
+          body: |
+            Review the field evidence in this diff. Check unresolved work identities,
+            version changes and conflicting bylines in the
+            [metadata-review artifact](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+          delete-branch: true

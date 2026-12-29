@@ -8,6 +8,8 @@ on:
       - "README*.md"
       - "scripts/**"
       - "updates/curated/**"
+      - "updates/candidates/**"
+      - "updates/reviews/**"
       - ".github/workflows/data-check.yml"
   push:
     branches: [main]
@@ -17,6 +19,8 @@ on:
       - "README*.md"
       - "scripts/**"
       - "updates/curated/**"
+      - "updates/candidates/**"
+      - "updates/reviews/**"
       - ".github/workflows/data-check.yml"
 
 permissions:
@@ -44,9 +48,9 @@ jobs:
         run: |
           if [ -n "$BASE_SHA" ]; then
             git fetch --no-tags --depth=1 origin "$BASE_SHA"
-            python3 scripts/check_catalog.py --compare "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 scripts/check_catalog.py --quality "$RUNNER_TEMP/quality.json" --compare "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            python3 scripts/check_catalog.py
+            python3 scripts/check_catalog.py --quality "$RUNNER_TEMP/quality.json"
           fi
         shell: bash
 
@@ -55,3 +59,17 @@ jobs:
 
       - name: Run offline regression tests
         run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-quality
+          path: ${{ runner.temp }}/quality.json
+          if-no-files-found: error
+
+      - name: Test the standalone package outside the repository
+        run: |
+          python3 -m pip install ./scripts
+          cd "$RUNNER_TEMP"
+          paperkit discover --config "$GITHUB_WORKSPACE/scripts/examples/astronomy.json" \
+            --input "$GITHUB_WORKSPACE/scripts/examples/results.json" --candidates queue.json --out queue.md
+          python3 -c 'import json; assert len(json.load(open("queue.json"))) == 1'

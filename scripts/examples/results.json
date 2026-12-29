@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Transit observations in a synthetic star field",
+    "year": 2025, "venue": "Example", "url": "https://example.org/work/1",
+    "source": "fixture", "doi": "", "abstract": "Synthetic exoplanet light curves.",
+    "authors": ["Example Observer"]
+  },
+  {
+    "title": "Measurements of distant galaxies",
+    "year": 2025, "venue": "Example", "url": "https://example.org/work/2",
+    "source": "fixture", "doi": "", "abstract": "A separate topic."
+  }
+]

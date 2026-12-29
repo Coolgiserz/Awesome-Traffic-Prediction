@@ -48,6 +48,8 @@
             }
           }
         },
+        "seed_filter": {"type": "object", "additionalProperties": {"type": "string"}},
+        "citation_seeds": {"type": "integer", "minimum": 0, "maximum": 50},
         "limit_per_query": {
           "type": "integer",
           "minimum": 1
@@ -73,7 +75,7 @@
               },
               "field": {
                 "type": "string",
-                "enum": ["title", "venue", "source"]
+                "enum": ["title", "venue", "source", "text", "abstract"]
               },
               "op": {
                 "type": "string",
@@ -106,6 +108,7 @@
     "rank": {
       "type": "object",
       "properties": {
+        "citation_weight": {"type": "number"},
         "recency_weight": {
           "type": "number"
         },

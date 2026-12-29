@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "name": "astronomy-example",
+  "search": {
+    "queries": ["transiting exoplanets"],
+    "sources": ["openalex", "arxiv"],
+    "year_range": {"mode": "rolling", "lookback_years": 4},
+    "limit_per_query": 10,
+    "output_limit": 5
+  },
+  "post": {
+    "rules": [
+      {"id": "planet", "field": "text", "keywords": ["exoplanet"], "required": true},
+      {"id": "transit", "field": "title", "keywords": ["transit"], "weight": 1.5}
+    ]
+  },
+  "rank": {"recency_weight": 0.1}
+}
