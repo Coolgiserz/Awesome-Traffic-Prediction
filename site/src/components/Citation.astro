@@ -1,11 +1,13 @@
 ---
 import { ui, type Lang } from '../lib/i18n';
-import type { Paper } from '../lib/papers';
+import { citationsRetrievedOn, type Paper } from '../lib/papers';
 
-interface Props { lang: Lang; paper: Paper }
-const { lang, paper } = Astro.props;
+interface Props { lang: Lang; paper: Paper; detail?: boolean }
+const { lang, paper, detail = false } = Astro.props;
 const t = ui[lang];
 const value = paper.citations?.toLocaleString('en-US');
+// Lists already label the snapshot date. Retained older counts need their own date.
+const showDate = detail || paper.observedOn !== citationsRetrievedOn;
 const source = paper.openalexId ? `https://openalex.org/${paper.openalexId}` : 'https://openalex.org/';
 ---
 {paper.citations !== null ? (
@@ -13,11 +15,15 @@ const source = paper.openalexId ? `https://openalex.org/${paper.openalexId}` : '
     <a href={source} target="_blank" rel="noopener" title="OpenAlex">
       {lang === 'zh' ? `被引 ${value} 次` : paper.citations === 1 ? '1 citation' : `${value} citations`}
     </a>
-    <time datetime={paper.observedOn}>{paper.observedOn}</time>
+    {showDate && paper.observedOn && (
+      <small data-pagefind-ignore>
+        {lang === 'zh' ? '引用量查询于' : 'Count retrieved on'} <time datetime={paper.observedOn}>{paper.observedOn}</time>
+      </small>
+    )}
   </span>
 ) : <span class="unknown">{t.papers.noCitations}</span>}
 <style>
   .citation { display: inline-flex; gap: 6px; align-items: baseline; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
   .citation a { font-weight: 600; }
-  time, .unknown { color: var(--fg-muted); font-size: 12px; }
+  small, .unknown { color: var(--fg-muted); font-size: 12px; }
 </style>

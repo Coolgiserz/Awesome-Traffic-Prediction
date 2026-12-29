@@ -31,7 +31,7 @@ pnpm test
 ## 数据流
 
 - [prepare-data.mjs](scripts/prepare-data.mjs) 读取 `data/papers/*.json`、会议字典、引用快照、数据集、工具和研究团队。逐条比对两份 README 的年度目录，拦截空目录、部分年份、重复 ID、年份错放和标题或链接漂移。修复源数据后在仓库根目录运行 `python3 scripts/render_curated_recent.py`。
-- `src/data/papers.generated.json` 和 `public/_data.json` 为本地生成文件，均由 Git 忽略。引用量旁的日期优先取记录自身的 `retrieved_on`，其余使用 `data/citations.json` 的快照日期。详情页地址沿用论文 ID。
+- `src/data/papers.generated.json` 和 `public/_data.json` 为本地生成文件，均由 Git 忽略。论文发表年份取目录的 `year`。论文库和趋势页统一标注 OpenAlex 快照日期，只有查询日期不同的记录才在列表中单独注明。详情页的查询日期优先取记录自身的 `retrieved_on`，其余使用 `data/citations.json` 的快照日期。详情页地址沿用论文 ID。
 - 研究脉络页直接引用仓库根目录的两份 Markdown。数据集、工具库、研究团队及基准矩阵使用与 README 相同的资源目录。站点每次准备数据时调用 `python3 scripts/yearly_hotspots.py --json-stdout`，直接从目录计算年度标题词频。`updates/hotspots/` 供 README 展示，`updates/wordcloud/` 汇总月度候选。
 - 论文库按静态卡片过滤。`q` 是自由文本，`y`、`v`、`t`、`m` 和 `s` 依次表示年份、来源、任务、方法和排序。`a` 精确匹配作者全名，`k` 精确匹配原文关键词短语。年份或来源可多选，方法、作者和原文关键词需同时匹配。例如 `papers/?a=Junbo+Zhang&a=Yu+Zheng` 只返回两人共同署名的论文。
 - `s=citations` 按引用量降序排列，已知的零次排在未知值之前。`stage`、`org`、`type` 分别按研究阶段 ID、OpenAlex 机构 ID 和机构类型精确筛选。例子 `papers/?stage=graph&m=STGNN` 仅展示图结构阶段带有 STGNN 标签的论文。

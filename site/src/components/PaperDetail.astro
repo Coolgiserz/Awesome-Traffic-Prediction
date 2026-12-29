@@ -83,7 +83,7 @@ const verified = p.verification?.checked_at ?? null;
         {p.year && <span data-pagefind-filter="year" class="pill year">{p.year}</span>}
         <span data-pagefind-filter="venue" class="pill">{p.venue}</span>
         {p.layers.map((l) => <span class="pill layer">{localizeLayer(l, lang)}</span>)}
-        <Citation paper={p} lang={lang} />
+        <Citation paper={p} lang={lang} detail />
         {p.institutions.length > 0 && <a href="#institutions" class="byline-link">
           {lang === 'zh' ? `${p.institutions.length} 家署名机构`
             : p.institutions.length === 1 ? '1 institution' : `${p.institutions.length} institutions`} ↓
@@ -158,7 +158,8 @@ const verified = p.verification?.checked_at ?? null;
             ))}
           </ul>
           <small>
-            <a href={`https://openalex.org/${p.openalexId}`}>OpenAlex</a> · {p.observedOn} ·
+            <a href={`https://openalex.org/${p.openalexId}`}>OpenAlex</a>
+            {p.observedOn && <span> {lang === 'zh' ? '署名信息查询于' : 'affiliations retrieved on'} <time datetime={p.observedOn}>{p.observedOn}</time></span>} ·
             {lang === 'zh' ? ' 仅列出可匹配的署名，可能不完整。' : ' Only matched affiliations are shown. Coverage may be incomplete.'}
           </small>
         </> : <p class="detail-note">{t.papers.noInstitutions}</p>}
