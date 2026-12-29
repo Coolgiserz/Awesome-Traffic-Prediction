@@ -1,79 +1,48 @@
 # Contributing
 
-Thanks for helping improve this awesome list.
+This collection covers traffic prediction papers, datasets, tools and evaluation practices. Both README files and the static site share the same research catalog.
 
-## Scope
+## Before opening a pull request
 
-This is a documentation-first repository for traffic prediction resources.
+1. For major changes, open an issue to discuss the scope and organization.
+2. Work on a separate branch. Check the existing catalog for the title, DOI, arXiv identifier and model aliases.
+3. Verify the paper, year, venue and implementation against primary sources. Cite those sources in your pull request. State any checks that remained inconclusive.
+4. Keep English and Chinese navigation and descriptions aligned. Preserve the numbered `0x00` sections and update both resource badges for significant revisions.
 
-- Main content: `README.md`, `README.zh.md`, dataset/model markdown pages.
-- Automation helpers: lightweight scripts under `scripts/`.
-- Out of scope: application services, deployment stacks, complex build systems.
+## Adding or correcting a paper
 
-## Before You Open a PR
+Edit `data/papers/YYYY.json` using the [paper schema](data/schema/paper.schema.json). Each publication has one stable ID. Preserve it across title and year corrections because the site uses it in both permanent detail URLs. Prefer the conference proceedings or journal issue year. For preprints use the first submission year and keep alternative years in `alt_years` when a formal version appears.
 
-1. For major reorganization, open an issue first to discuss structure and scope.
-2. Check for duplicates before adding papers/datasets/tools.
-3. Verify links and citation metadata (venue, year, title).
-4. If you update `README.md`, update `README.zh.md` in the same PR.
+- Register new venues in [the venue directory](data/venues.json). Use the same short label, ID and venue type in the paper.
+- Prefer a publisher, DOI or arXiv URL for `paper_url`. Use `code_url` for the main implementation and list implementations in `code_links`. Mark confirmed author code as `official` and reproductions as `reimplementation`. Leave unavailable links empty.
+- Use `short_name` for the model name and `aliases` for common variants. Link confirmed datasets by ID. An empty dataset list means the information has not been annotated.
+- For landmark papers, give a research track and a one-sentence contribution in both `impact.role` and `impact.role_zh`. Include the model name and confirmed datasets. Recent highlights use bilingual `note_en` and `note_zh`.
+- `verification.checked_at` dates a metadata check. Record the result of testing the primary paper URL under `link_ok` and `link_checked_at`. Use `null` for inconclusive results such as publisher bot checks. A working URL alone cannot establish implementation ownership.
 
-## Content Conventions
+## Maintaining resources
 
-### Paper Entries
+Use [datasets](data/datasets.json), [toolkits](data/toolkits.json) and [research groups](data/research-groups.json) for shared listings. A dataset with `local_doc` also appears in the benchmark matrix. Include the source, version, time range, units, split boundaries, horizons and masking policy where known. Cite the processing code or paper and describe which choices vary by release. Keep local links relative to the guide in `datasets/`.
 
-- Recommended format: `[Conference/Journal Year] Title [[paper]](https://example.com/paper) [[code]](https://github.com/org/repo)`
-- Keep yearly sections in chronological order.
-- Prefer official paper links (publisher/arXiv/DOI) and official code repos.
+The site also reads `research-lineage.md` and `research-lineage.zh.md`. Update them together. Monthly candidates are suggestions for manual review. See [maintenance scripts](scripts/README.md) for metadata, citation snapshots and charts.
 
-### Dataset Pages
+## Render and verify
 
-- Put dataset docs in `datasets/`.
-- Include a brief English description and Chinese explanation when applicable.
-- Keep image/resource links valid.
+Use a Python 3.12 virtual environment from the repository root. The renderer uses the standard library. Schema checks require `jsonschema`.
 
-### Bilingual Consistency
-
-- Keep section structure aligned between `README.md` and `README.zh.md`.
-- Run:
-
-```bash
-python3 scripts/check_readme_sync.py --en README.md --zh README.zh.md
-```
-
-The script checks yearly paper-count alignment, digest row-count alignment, and benchmark matrix row alignment.
-
-### Structured Recent Papers
-
-- Source of truth: `data/papers/*.json` (see `docs/evolution/01-data-model.md`)
-- Do not manually edit auto blocks in README files:
-  - `<!-- START AUTO RECENT PAPERS --> ... <!-- END AUTO RECENT PAPERS -->`
-  - `<!-- START AUTO CURATED DIGEST TABLE --> ... <!-- END AUTO CURATED DIGEST TABLE -->`
-- After JSON edits, render **all years and papers** with the same options used by CI:
-
-```bash
-python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0
-python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check
-python3 scripts/check_readme_sync.py --en README.md --zh README.zh.md
+```sh
+python3 -m pip install "jsonschema>=4.18,<5"
+python3 scripts/render_curated_recent.py
+python3 scripts/render_curated_recent.py --check
+python3 scripts/check_catalog.py
+python3 scripts/check_readme_sync.py
 python3 scripts/check_venue_consistency.py --strict
-python3 scripts/migrate_readme_to_json.py --all --check
+python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 ```
 
-- The renderer without options is a limited preview (latest 3 years, 12 papers per year), not the CI configuration. Do not commit a preview over the full README.
-- When introducing a new venue, register its ID, name, type and tier in `data/venues.json` before rendering.
+The renderer writes the complete bilingual annual lists, classic and recent selections, topic index and resource blocks. Keep manual edits outside `START AUTO` and `END AUTO`. Run `python3 scripts/check_catalog.py --compare origin/main` to review added and removed IDs. When adding papers or changing titles or years, refresh the [annual charts](scripts/README.md#yearly_hotspotspy).
 
-## Pull Request Checklist
+For changes to the site or its inputs, run the [static site checks](site/README.md). Include the test results in the PR. Check both languages and test the affected route with the GitHub Pages prefix.
 
-1. Update relevant markdown files and keep formatting consistent.
-2. Run the README sync check script.
-3. If you touched automation output logic, update `scripts/README.md`.
-4. Include a concise PR description of what changed and why.
+## Review and releases
 
-## Merge Policy
-
-- Do not push directly to `main`.
-- Use pull requests and at least one reviewer for content-affecting updates.
-
-## Versioning & Releases
-
-- Repository releases follow Semantic Versioning driven by Conventional Commits (`feat:`, `fix:`, `feat!:` / `BREAKING CHANGE`) via [release-please.yml](.github/workflows/release-please.yml).
-- Merging commits to `main` automatically opens or updates a Release PR (`CHANGELOG.md`, `.release-please-manifest.json`, and `site/package.json`); merging that PR creates the `vX.Y.Z` Git tag and GitHub Release.
+Use pull requests to `main` with at least one reviewer for content changes. Follow Conventional Commits (`feat:`, `fix:`, `feat!:` or `BREAKING CHANGE`). [Release Please](.github/workflows/release-please.yml) maintains the semantic version, changelog, release manifest and site package version. Merging the release PR publishes the tag and GitHub release.

@@ -1,6 +1,28 @@
-# Paper Search Tool
+# Catalog maintenance and paper search
 
-This folder contains lightweight maintenance scripts for documentation updates.
+Run these commands from the repository root. The [contribution guide](../CONTRIBUTION.md) describes the catalog and review process.
+
+## `check_catalog.py`
+
+Install `jsonschema` in your Python environment. The validator checks paper and resource schemas, foreign keys, citation references, implementation URLs, duplicate identifiers, landmark annotations and complete yearly lists in both languages. It runs offline. Pass a local Git ref to see changes to the set of published IDs.
+
+```sh
+python3 scripts/check_catalog.py
+python3 scripts/check_catalog.py --compare origin/main
+```
+
+## `yearly_hotspots.py`
+
+The monthly workflow reads the paper catalog by stable ID. Each paper contributes its title once. The output describes this collection. The separate monthly word cloud uses candidate papers. The optional legacy Markdown reader deduplicates normalized titles within a year.
+
+```sh
+python3 -m pip install matplotlib
+MPLBACKEND=Agg python3 scripts/yearly_hotspots.py \
+  --input data/papers --out-dir updates/hotspots --topk 12 \
+  --extra-noise "paper,traffic,forecasting,prediction,method,model,framework"
+```
+
+Review the JSON, Markdown and three charts together after changes to the paper titles or publication years.
 
 ## `paper_search.py`
 
@@ -114,7 +136,7 @@ python3 scripts/paper_wordcloud.py \
 
 Checks structural consistency between `README.md` and `README.zh.md`:
 
-- Yearly paper-list counts in deep-learning sections
+- Yearly counts in the full paper catalog
 - Curated digest table row counts
 - Benchmark matrix row counts
 
@@ -126,51 +148,22 @@ python3 scripts/check_readme_sync.py --en README.md --zh README.zh.md
 
 ## `render_curated_recent.py`
 
-Renders the README auto-blocks from `data/papers/*.json` — the structured data is
-now the source of truth, and the README is a rendered view of it.
+The renderer reads `data/papers/*.json` and `data/venues.json`. Its default output includes every year and section. It also writes the topic index, a digest of landmark and notable papers, and up to three annotated papers per year from the newest two years. `render_resources.py` builds shared datasets, toolkits, research groups and benchmark sections from `data/*.json`.
 
-Two blocks are controlled:
-
-- `AUTO RECENT PAPERS`: the latest N years, capped per year.
-- `AUTO CURATED DIGEST TABLE`: landmark papers in chronological order (they tell
-  the story of the field), then notable recent work.
-
-Ordering is significance first, then venue tier, then recency. Without the venue
-tier step a freshly-posted arXiv preprint outranks an AAAI paper of the same
-significance, which is exactly the failure this ordering exists to prevent.
-
-### Full render and CI check
-
-```bash
-# Write both README auto-blocks using the repository's full-view configuration.
-python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0
-
-# Check without writing (the exact CI gate).
-python3 scripts/render_curated_recent.py --recent-window-years 0 --per-year 0 --check
+```sh
+python3 scripts/render_curated_recent.py
+python3 scripts/render_curated_recent.py --check
 ```
 
-- Inputs: `data/papers/*.json` (`--data-dir data/papers`) and
-  `data/venues.json` (`--venues data/venues.json`).
-- Output targets: `README.md` and `README.zh.md`; only the two marked auto-blocks
-  are replaced.
-- Without options the recent papers view is limited to the latest 3 years,
-  up to 12 entries per year. The digest cap defaults to 20 rows.
-  Passing 0 for both recent-year and per-year options renders all years and
-  all qualifying paper entries.
-- For a limited preview, render into temporary copies of both READMEs using
-  `--readme-en` and `--readme-zh`, e.g. with `--recent-window-years 5`.
-  Do not commit the limited preview over the full README files.
+Both commands default to `--recent-window-years 0 --per-year 0`. Positive limits are useful only for previewing temporary copies via `--readme-en` and `--readme-zh`. A limited annual list will fail the site build.
 
-### Migration regression checks
+### Offline regression tests
 
-```bash
+```sh
 python3 -m unittest discover -s scripts/tests -p 'test_*.py'
-python3 scripts/migrate_readme_to_json.py --all --check
 ```
 
-The migration must keep unchanged records byte-identical across dates; a new
-or changed record receives a new `updated_at`. The regression tests use
-isolated temporary data and do not modify the paper catalog.
+These tests use temporary inputs for migration dates, field validation, annual coverage, metadata checks and counting. They leave the catalog untouched.
 
 ## Monthly GitHub Action
 
@@ -201,35 +194,14 @@ isolated temporary data and do not modify the paper catalog.
 
 ## `migrate_readme_to_json.py`
 
-One-way bridge from the README paper lists to the structured data source under
-`data/papers/YYYY.json` (Phase 1 of `docs/evolution/01-data-model.md`).
+This legacy importer handles manually numbered lists in older README files. It skips all generated blocks. A current README can have zero manual entries. Use `check_catalog.py` and the renderer for coverage checks.
 
-- Source of truth during the grey release: README stays human-editable, JSON is generated.
-- Idempotent: re-running over migrated years keeps ids, human-filled fields, and every
-  value a later stage (enrichment) established. A field is only *added*, never erased.
-- Reversible: `--check` exits non-zero when `data/papers` drifts from the README, which
-  is what the CI gate should run.
-- `URL_FIXES` in the script encodes verified link corrections (for example: papers with
-  code pages that redirect away are replaced by the real repository or dropped).
-
-```bash
-# dry run: show what would change
-python3 scripts/migrate_readme_to_json.py --all --dry-run
-
-# migrate or refresh every year found in the README
-python3 scripts/migrate_readme_to_json.py --all
-
-# CI gate
-python3 scripts/migrate_readme_to_json.py --all --check
+```sh
+python3 scripts/migrate_readme_to_json.py --readme /tmp/legacy.md --all --dry-run
+python3 scripts/migrate_readme_to_json.py --readme /tmp/legacy.md --all --check
 ```
 
-Notes:
-
-- Entries inside the auto-rendered blocks (`AUTO RECENT PAPERS`) are skipped: they come
-  from `updates/curated/recent-papers.json` and are merged by provenance, not by line.
-- Legacy `[Venue Year] [Title](url)` entries (title in markdown-link form) are unwrapped,
-  and titles broken across two README lines are joined by the item regex.
-- `provenance.readme_line` records the source line so drift can be audited line by line.
+Review the proposed changes and the `URL_FIXES` mapping before writing any records.
 
 ## `enrich_openalex.py`
 
@@ -240,8 +212,7 @@ OpenAlex rate-limits (HTTP 429), which happens often on shared CI IPs.
 - Only metadata fields are written. Notes, tags, layers and featured flags are untouched.
 - `verification.metadata_source` records which provider answered, so a later run can
   skip already-verified records.
-- The original README link is preserved as `alt_urls.paper-original` when the primary
-  link is upgraded to a DOI.
+- Existing primary links are preserved. A new DOI may fill an empty URL. A metadata match updates `checked_at`. Only a separate paper URL check should set `link_ok` and `link_checked_at`.
 
 ```bash
 # coverage report, no network
@@ -255,8 +226,7 @@ python3 scripts/enrich_openalex.py --apply
 python3 scripts/enrich_openalex.py --apply --refresh --year 2026
 ```
 
-Both scripts are standard-library only, except the optional `jsonschema` package used for
-schema validation (`pip install jsonschema`).
+The importer and metadata enrichment scripts use the Python standard library.
 
 ## `check_venue_consistency.py`
 
@@ -278,14 +248,7 @@ python3 scripts/check_venue_consistency.py --strict  # CI: non-zero on findings
 Takes a **dated** citation snapshot for the papers the collection highlights
 (`impact.tier` = landmark or notable) and writes `data/citations.json`.
 
-Deliberately a snapshot, not a live lookup:
-
-- A build that calls OpenAlex makes the site depend on a third party being up,
-  and silently changes its content whenever the index is refreshed.
-- A citation count without an "as of" date is not evidence. The file records
-  `retrieved_on`, and the site prints it next to every number.
-- Only 15 records are queried. Citations on a 2026 preprint are noise, and
-  fetching all 191 would spend the request budget on numbers nobody would act on.
+The site reads this committed snapshot at build time and displays `retrieved_on` beside the counts. Only landmark and notable papers are queried. The build does not query OpenAlex.
 
 ```bash
 python3 scripts/snapshot_citations.py            # fetch and write
