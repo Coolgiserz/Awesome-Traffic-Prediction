@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.3.2...v1.4.0) (2026-12-29)
+
+
+### Features
+
+* explore paper trends and refresh catalog analyses in CI ([1a18aa1](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/1a18aa1b4ed7e0c5796202a0adf629da4c77b4a1))
+* **site:** explore method pairs, coauthorship and author keywords ([e505bfa](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/e505bfa6a1d43cc0d12303bf14d2440b4bb387a4))
+* trace method tags by year and audit OpenAlex citation and affiliation coverage ([47743d2](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/47743d2d58fb6ac6ace51b46e30a6c73ea1e56df))
+
 ## [1.3.2](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.3.1...v1.3.2) (2026-12-29)
 
 
