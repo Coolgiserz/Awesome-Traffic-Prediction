@@ -12,7 +12,9 @@
  */
 import { ui, pathFor, taskGroup, localizeTask, localizeMethodTag, institutionType, type Lang } from '../lib/i18n';
 import { libraryPath, withBase } from '../lib/url';
-import { institutions, institutionTypes, stages, paperKeywords, type Paper } from '../lib/papers';
+import InstitutionExplorer from './InstitutionExplorer.astro';
+import { institutionTypes } from '../lib/institutions';
+import { stages, paperKeywords, type Paper } from '../lib/papers';
 import { stageTitle } from '../lib/lineage';
 import Citation from './Citation.astro';
 
@@ -76,10 +78,7 @@ const leading = 12;
       <option value="">{lang === 'zh' ? '全部机构类型' : 'All institution types'}</option>
       {institutionTypes.map(type => <option value={type}>{institutionType(type, lang)}</option>)}
     </select>
-    <select data-field="org" aria-label={t.papers.institution}>
-      <option value="">{lang === 'zh' ? '全部署名机构' : 'All institutions'}</option>
-      {institutions.map(org => <option value={org.id} data-type={org.type}>{org.name}</option>)}
-    </select>
+    <InstitutionExplorer lang={lang} />
   </div>
 
   <div id="exact-filters" class="facets" data-a={t.detail.authors} data-k={t.detail.keywords}
@@ -221,13 +220,13 @@ const leading = 12;
 <style>
   #selected-facets:empty, #exact-filters:empty { display: none; }
   .browse select { min-width: 0; flex: 1 1 170px; }
-  .browse select:last-child { flex-grow: 2; }
   .evidence { display: flex; flex-wrap: wrap; gap: 5px 18px; align-items: baseline; font-size: 13px; margin-top: 7px; }
   .org a { color: var(--fg-muted); }
   .org small { padding: 2px 5px; color: var(--fg-muted); background: var(--bg-soft); margin-left: 6px; border-radius: 4px; white-space: nowrap; }
 </style>
 <script>
   import { taskGroup } from '../lib/i18n';
+  import { setupInstitutionExplorer } from '../lib/institution-explorer';
   interface State {
     q: string;
     years: Set<string>;
@@ -252,16 +251,8 @@ const leading = 12;
   const exactFilters = document.getElementById('exact-filters')!;
   const exact = { a: new Set<string>(), k: new Set<string>() };
   const fields = ['a', 'k'] as const;
-  const menus = Array.from(document.querySelectorAll<HTMLSelectElement>('select[data-field]'));
-  const institution = document.querySelector<HTMLSelectElement>('[data-field=org]')!;
-  const type = document.querySelector<HTMLSelectElement>('[data-field=type]')!;
-
-  function syncInstitutions() {
-    for (const option of institution.options) {
-      option.hidden = !!(type.value && option.value && option.dataset.type !== type.value);
-      if (option.hidden && option.selected) institution.value = '';
-    }
-  }
+  const menus = Array.from(document.querySelectorAll<HTMLSelectElement | HTMLInputElement>('.browse [data-field]'));
+  const syncInstitutions = setupInstitutionExplorer();
 
   if (list) {
     const state: State = {
@@ -336,7 +327,8 @@ const leading = 12;
 
     function matches(el: HTMLElement): boolean {
       for (const menu of menus) {
-        if (menu.value && !el.dataset[menu.dataset.field!]!.split('|').includes(menu.value)) return false;
+        const field = menu.dataset.field === 'co' ? 'org' : menu.dataset.field!;
+        if (menu.value && !el.dataset[field]!.split('|').includes(menu.value)) return false;
       }
       if (state.q && !el.dataset.text!.includes(state.q)) return false;
       if (state.years.size && !state.years.has(el.dataset.year ?? '')) return false;

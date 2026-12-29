@@ -199,6 +199,80 @@ async function checkInsights(page, prefix) {
   await expectPapers(expected);
 }
 
+async function institutionActivity(page, go, checkResults) {
+  const ids = paper => new Set(byPaper.get(paper.id)?.authorships?.flatMap(a => a.institutions));
+  const works = id => papers.filter(p => ids(p).has(id));
+  const param = key => new URL(page.url()).searchParams.get(key);
+  const picker = page.locator('#org-picker');
+  const query = picker.locator('input[type=search]');
+  const options = picker.locator('.org-results button');
+  const activity = page.locator('#org-activity');
+  await go('trends/');
+  await page.locator('#publication-stats .activity').first().click();
+  await activity.waitFor();
+  const leader = param('org');
+  await checkResults(works(leader));
+  assert.equal(await activity.locator('h2').textContent(), snapshot.institutions[leader].name);
+
+  await go('trends/');
+  await page.locator('#publication-stats .range a').click();
+  await query.waitFor();
+  assert.equal(await options.count(), 5);
+  assert.equal(await options.first().getAttribute('data-id'), leader);
+  await picker.locator('[data-next]').click();
+  assert.notEqual(await options.first().getAttribute('data-id'), leader);
+  await picker.locator('[data-prev]').click();
+  await query.fill('no such institution xyz');
+  assert.equal(await options.count(), 0);
+  const id = 'I139660479'; // Central South University spans several years and shared papers.
+  for (const text of ['中南大学', 'central south', id, 'csu']) {
+    await query.fill(text);
+    assert.equal(await options.first().getAttribute('data-id'), id);
+  }
+  await query.press('Enter');
+  await page.waitForURL(url => url.searchParams.get('org') === id);
+  const expected = works(id);
+  await checkResults(expected);
+  const years = await activity.locator('.org-years a[href]').evaluateAll(nodes =>
+    nodes.map(a => [Number(a.dataset.year), Number(a.querySelector('b').textContent)]));
+  assert.deepEqual(years, [...new Set(expected.map(p => p.year))].sort().map(year =>
+    [year, expected.filter(p => p.year === year).length]));
+  await activity.locator('.org-years a[href]').first().click();
+  await checkResults(expected.filter(p => p.year === years[0][0]));
+  await activity.locator('[data-methods] a').first().click();
+  assert(param('m'));
+  await checkResults(expected.filter(p => p.method_tags?.includes(param('m'))));
+  const partners = new Set(expected.flatMap(p => [...ids(p)]));
+  partners.delete(id);
+  assert.equal(await activity.locator('[data-partners] a').count(), partners.size);
+  await activity.locator('[data-more-partners] summary').click();
+  await activity.locator('[data-partners] a').last().click();
+  const co = param('co');
+  assert(partners.has(co));
+  await page.reload();
+  await checkResults(expected.filter(p => ids(p).has(co)));
+  await activity.locator('[data-co-clear]').click();
+  await page.waitForURL(url => !url.searchParams.has('co'));
+  await checkResults(expected);
+  await page.selectOption('[data-field=type]', Object.values(snapshot.institutions)
+    .find(org => org.type !== snapshot.institutions[id].type).type);
+  await page.waitForURL(url => !url.searchParams.has('org'));
+  assert(await activity.isHidden());
+
+  const single = Object.keys(snapshot.institutions).find(id => works(id).length === 1);
+  await go(`papers/?org=${single}&co=invalid`);
+  await checkResults(works(single));
+  assert.equal(param('co'), null);
+  assert(await activity.locator('.org-years').isHidden());
+  assert((await activity.locator('.org-single').getAttribute('href')).endsWith(`/${works(single)[0].id}/`));
+  await page.click('#paper-reset');
+  await page.waitForURL(url => !url.search);
+  assert(await activity.isHidden());
+  await checkResults(papers);
+  await go('papers/?q=中南大学');
+  await checkResults(expected);
+}
+
 async function research(page, prefix) {
   const go = route => page.goto(absolute(prefix + route));
   const cards = page.locator('.paper:not([hidden])');
@@ -226,6 +300,8 @@ async function research(page, prefix) {
     await page.locator(`.institutions li[data-org="${id}"] a.chip`).click();
     await checkResults(hasOrg(value => snapshot.institutions[value].type === snapshot.institutions[id].type));
   }
+
+  await institutionActivity(page, go, checkResults);
 
   await go('lineage/');
   const current = page.locator('[data-stage-panel]:visible');
@@ -363,6 +439,17 @@ async function mobile(page, prefix) {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.click('.mobile-menu summary');
     await page.click('.mobile-menu a[href$="/papers/"]');
+    await page.click('#org-picker summary');
+    await page.locator('#org-query').press('Escape');
+    assert(await page.locator('#org-query').isHidden());
+    await page.click('#org-picker summary');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator('.org-results button').first().click();
+    await page.locator('#org-activity').waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert(await page.locator('.org-years span').evaluateAll(labels => labels.every(label =>
+      getComputedStyle(label).visibility === 'visible' && label.clientHeight <= parseFloat(getComputedStyle(label).lineHeight) + 1)));
+    await page.click('#org-clear');
     await page.click('#paper-filters summary');
     const last = page.locator('[data-facet=tag]').last();
     await last.click();
@@ -395,7 +482,7 @@ try {
   for (const prefix of ['', 'zh/']) await research(page, prefix);
   for (const prefix of ['', 'zh/']) await mobile(page, prefix);
   assert.deepEqual(errors, []);
-  console.log('Search, filters, datasets, related papers, insights, heatmap and mobile navigation passed in both languages.');
+  console.log('Search, filters, institution activity, datasets, related papers, insights, heatmap and mobile navigation passed in both languages.');
 } finally {
   await browser.close();
 }

@@ -1,0 +1,148 @@
+---
+import { ui, type Lang } from '../lib/i18n';
+import { calendar, institutions } from '../lib/institutions';
+import { citationsRetrievedOn } from '../lib/papers';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const title = zh ? '查找署名机构' : 'Find an institution';
+---
+
+<div id="org-picker" data-profiles={JSON.stringify(institutions)}>
+  <input type="hidden" data-field="org" />
+  <input type="hidden" data-field="co" />
+  <details>
+    <summary class="btn" aria-label={title}>
+      <span>{title}</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+    </summary>
+    <div class="org-popover">
+      <input id="org-query" type="search" aria-label={title} autocomplete="off"
+        placeholder={zh ? '名称、简称或 OpenAlex ID' : 'Name, alias or OpenAlex ID'} />
+      <div class="org-results"></div>
+      <div class="org-pages">
+        <small role="status"></small>
+        <button class="btn" data-prev type="button">{zh ? '上一页' : 'Previous'}</button>
+        <button class="btn" data-next type="button">{zh ? '下一页' : 'Next'}</button>
+      </div>
+    </div>
+  </details>
+  <button type="button" class="btn" id="org-clear" hidden aria-label={zh ? '清除机构筛选' : 'Clear institution'}>×</button>
+</div>
+
+<section id="org-activity" hidden aria-labelledby="org-title">
+  <div class="org-heading">
+    <div>
+      <small>{zh ? '机构研究活动' : 'Institution activity'}<span data-local-name></span></small>
+      <h2 id="org-title" aria-live="polite"></h2>
+    </div>
+    <a data-overview></a>
+  </div>
+  <div class="org-summary">
+    <div class="org-history">
+      <h3 data-yearly>{zh ? '年度发文' : 'Papers by year'}</h3>
+      <h3 data-only>{zh ? '唯一收录论文' : 'Sole paper in this collection'}</h3>
+      <div class="org-years">
+        {calendar.map(year => (
+          <a data-year={year}><b></b><i></i><span>{year}</span></a>
+        ))}
+      </div>
+      <a class="org-single"></a>
+    </div>
+    <div>
+      <h3>{ui[lang].papers.method}</h3>
+      <div class="org-links" data-methods></div>
+      <h3>{zh ? '该机构署名作者' : 'Authors affiliated on these papers'}</h3>
+      <div data-authors></div>
+    </div>
+    <div>
+      <h3>{zh ? '共同署名机构' : 'Institutions on the same papers'}</h3>
+      <div data-partners></div>
+      <details data-more-partners>
+        <summary></summary>
+        <div data-partners></div>
+      </details>
+    </div>
+  </div>
+  <p>
+    OpenAlex · {citationsRetrievedOn} · {zh
+      ? '统计本库中该机构全部署名论文，每篇计一次。方法和作者各列前四项，作者可能重名。共同署名含一人多单位。'
+      : 'All papers in this collection credited to this institution, counted once each. Up to four methods and authors shown. Names may overlap. Shared papers include dual affiliations.'}
+  </p>
+  <button class="facet" type="button" data-co-clear hidden></button>
+</section>
+
+<style is:global>
+  #org-picker { display: flex; gap: 6px; position: relative; min-width: 0; flex: 2 1 310px; }
+  #org-picker details { min-width: 0; flex: 1; }
+  #org-picker summary { width: 100%; justify-content: space-between; min-height: 36px; font-size: 14px; }
+  #org-picker summary::-webkit-details-marker { display: none; }
+  #org-picker summary span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #org-picker svg { flex-shrink: 0; }
+  #org-picker [open] summary { border-color: var(--accent); }
+  #org-picker [open] svg { transform: rotate(180deg); }
+  #org-picker [hidden], #org-activity [hidden] { display: none; }
+  #org-clear { justify-content: center; width: 40px; font-size: 18px; line-height: 1; }
+  .org-popover {
+    position: absolute; top: calc(100% + 5px); right: 0; z-index: 12;
+    width: 100%; padding: 10px; border-radius: var(--radius); border: 1px solid var(--border);
+    background: var(--bg); box-shadow: 0 10px 30px #0002;
+  }
+  #org-query { width: 100%; min-width: 0; }
+  .org-results { max-height: 38vh; overflow: auto; margin: 6px 0; }
+  .org-results button {
+    display: flex; justify-content: space-between; gap: 10px; align-items: center;
+    background: none; color: var(--fg); border: 0; width: 100%; border-radius: 5px;
+    font: inherit; font-size: 14px; padding: 7px; min-height: 44px; text-align: left; cursor: pointer;
+  }
+  .org-results button:hover, .org-results button:focus-visible, .org-results button[aria-pressed=true] {
+    background: var(--accent-soft); outline-offset: -2px;
+  }
+  .org-results small { display: block; color: var(--fg-muted); }
+  .org-results b { flex-shrink: 0; font-size: 12px; color: var(--accent); }
+  .org-pages { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--border); padding-top: 8px; }
+  .org-pages small { margin-right: auto; color: var(--fg-muted); }
+  .org-pages button:disabled { opacity: 0.5; cursor: default; }
+  #org-activity {
+    flex: 1 1 100%; min-width: 0; padding: 14px 18px; font-size: 13px;
+    border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card);
+  }
+  .org-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+  .org-heading small { color: var(--fg-muted); font-size: 12px; }
+  #org-title { line-height: 1.35; font-size: 19px; margin: 2px 0; }
+  .org-summary { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; }
+  .org-summary > div { min-width: 0; }
+  .org-summary h3 { font-size: 13px; margin: 12px 0 6px; }
+  .org-history { container-type: inline-size; }
+  .org-years { display: flex; gap: 2px; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .org-years a { flex: 1; min-width: 0; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: end; height: 94px; }
+  .org-years a:not([href]) { color: var(--fg-muted); text-decoration: none; }
+  .org-years a[href]:hover { background: var(--accent-soft); }
+  .org-years i { width: 68%; background: var(--accent); border-radius: 3px 3px 0 0; margin: 2px 0; }
+  .org-years a:not([href]) i { background: var(--border); }
+  @container (max-width: 345px) {
+    .org-years { margin-bottom: 1.4em; }
+    .org-years a:nth-child(even) span { transform: translateY(1.4em); }
+  }
+  .org-links { display: flex; gap: 5px; flex-wrap: wrap; }
+  .org-links a { background: var(--accent-soft); padding: 3px 8px; border-radius: 5px; }
+  [data-partners] a { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding: 4px 0; gap: 6px; }
+  [data-more-partners] summary { color: var(--accent); cursor: pointer; padding-top: 7px; }
+  [data-partners] b { color: var(--fg-muted); }
+  #org-activity p { color: var(--fg-muted); margin: 12px 0 0; font-size: 12px; }
+  #org-activity [data-co-clear] { margin-top: 8px; }
+  @media (max-width: 1000px) {
+    .org-summary { grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .org-history { grid-column: 1/-1; }
+  }
+  @media (max-width: 720px) {
+    #org-picker { flex-basis: 100%; }
+    #org-picker summary { min-height: 40px; }
+    #org-activity { padding: 12px; }
+    .org-summary { grid-template-columns: 1fr; }
+    .org-years { font-size: 10px; gap: 0; }
+  }
+</style>
