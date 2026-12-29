@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.6.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.5.0...v1.6.0) (2026-12-29)
+
+
+### Features
+
+* add a reusable paper toolkit and automate metadata and candidate review ([bde3459](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/bde3459f5f37ad09da8f8c08395eb21d59953bff))
+* package paper parsing, enrichment and discovery for reuse across disciplines ([b4d1d6f](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/b4d1d6f972df9482aa23ddf81891d5aeb82e1c61))
+
+
+### Bug Fixes
+
+* **data:** complete paper bylines and verify publication years and venues ([ce1d3d2](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/commit/ce1d3d2aee7fb6789efdf68903b77088eccc1a2c))
+
 ## [1.5.0](https://github.com/Coolgiserz/Awesome-Traffic-Prediction/compare/v1.4.0...v1.5.0) (2026-12-29)
 
 
