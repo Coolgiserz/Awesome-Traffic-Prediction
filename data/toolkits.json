@@ -1,0 +1,66 @@
+[
+  {
+    "id": "libcity",
+    "name": "LibCity",
+    "url": "https://libcity.ai",
+    "kind": "library",
+    "description_en": "Unified platform: 60+ traffic prediction models, data + evaluation",
+    "description_zh": "统一平台：60+ 交通预测模型、数据与评测"
+  },
+  {
+    "id": "pyg-temporal",
+    "name": "PyTorch Geometric Temporal",
+    "url": "https://pytorch-geometric-temporal.readthedocs.io/en/latest/",
+    "kind": "library",
+    "description_en": "Spatio-temporal GNN layers on PyG",
+    "description_zh": "基于 PyG 的时空图网络层"
+  },
+  {
+    "id": "traffic-benchmark",
+    "name": "Traffic-Benchmark",
+    "url": "https://github.com/tsinghua-fib-lab/Traffic-Benchmark",
+    "kind": "benchmark_suite",
+    "description_en": "KDD 2021 benchmark + reproducible pipelines",
+    "description_zh": "KDD 2021 基准与可复现流水线"
+  },
+  {
+    "id": "basicts",
+    "name": "BasicTS",
+    "url": "https://github.com/GestaltCogTeam/BasicTS",
+    "kind": "benchmark_suite",
+    "description_en": "Standard time-series forecasting benchmark suite",
+    "description_zh": "时序预测标准评测套件"
+  },
+  {
+    "id": "openstl",
+    "name": "OpenSTL",
+    "url": "https://github.com/chengtan9907/OpenSTL",
+    "kind": "benchmark_suite",
+    "description_en": "Spatio-temporal predictive learning benchmark",
+    "description_zh": "时空预测学习基准"
+  },
+  {
+    "id": "osrm",
+    "name": "Open Source Routing Machine",
+    "url": "http://project-osrm.org",
+    "kind": "routing_engine",
+    "description_en": "Routing / ETA backend for road networks",
+    "description_zh": "路网寻路 / ETA 后端"
+  },
+  {
+    "id": "urbanpy",
+    "name": "UrbanPy",
+    "url": "https://github.com/EL-BID/urbanpy",
+    "kind": "library",
+    "description_en": "Urban data download + accessibility analysis",
+    "description_zh": "城市数据下载与可达性分析"
+  },
+  {
+    "id": "transdim",
+    "name": "transdim",
+    "url": "https://github.com/xinychen/transdim",
+    "kind": "library",
+    "description_en": "Spatio-temporal imputation + prediction baselines",
+    "description_zh": "时空插补与预测基线"
+  }
+]

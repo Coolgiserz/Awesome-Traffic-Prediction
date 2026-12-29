@@ -119,6 +119,11 @@
               "code-not-official"
             ]
           },
+          "kind": {
+            "type": "string",
+            "enum": ["official", "reimplementation"],
+            "description": "Authorship checked against the paper or repository. Omit when unknown."
+          },
           "url": {
             "type": "string",
             "pattern": "^https?://"
@@ -161,6 +166,11 @@
         "null"
       ],
       "pattern": "^W[0-9]+$"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
     },
     "short_name": {
       "type": [
@@ -281,7 +291,9 @@
           ],
           "format": "date"
         },
+        "link_checked_at": {"type": ["string", "null"], "format": "date"},
         "link_ok": {
+          "description": "Reachability of paper_url at link_checked_at. Null means untested or inconclusive.",
           "type": [
             "boolean",
             "null"

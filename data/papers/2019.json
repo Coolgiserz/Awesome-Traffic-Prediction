@@ -52,7 +52,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -63,7 +63,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -120,7 +120,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -131,7 +131,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -195,7 +195,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -206,7 +206,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -261,7 +261,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -272,7 +272,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -298,7 +298,8 @@
     "code_links": [
       {
         "label": "code",
-        "url": "https://github.com/nnzhan/Graph-WaveNet"
+        "url": "https://github.com/nnzhan/Graph-WaveNet",
+        "kind": "official"
       }
     ],
     "data_url": null,
@@ -306,7 +307,7 @@
     "doi": "10.24963/ijcai.2019/264",
     "arxiv_id": null,
     "openalex_id": "W2965341826",
-    "short_name": null,
+    "short_name": "Graph WaveNet",
     "authors": [
       "Zonghan Wu",
       "Shirui Pan",
@@ -315,8 +316,8 @@
       "Chengqi Zhang"
     ],
     "affiliations": [],
-    "task_en": "Traffic forecasting",
-    "task_zh": null,
+    "task_en": "Traffic speed prediction",
+    "task_zh": "交通速度预测",
     "method_tags": [
       "Graph Convolution",
       "Temporal Convolution",
@@ -325,7 +326,10 @@
     ],
     "note_en": null,
     "note_zh": null,
-    "datasets": [],
+    "datasets": [
+      "metr-la",
+      "pems-bay"
+    ],
     "layers": [
       "classic_baseline"
     ],
@@ -337,7 +341,8 @@
       "checked_at": "2026-11-24",
       "link_ok": true,
       "metadata_source": "openalex",
-      "confidence": "high"
+      "confidence": "high",
+      "link_checked_at": "2026-12-29"
     },
     "provenance": {
       "source": "readme_migration",
@@ -346,13 +351,17 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "landmark",
-      "role": "Graph WaveNet: dilated causal convolutions plus a learned adaptive adjacency; long the default baseline.",
-      "role_zh": "Graph WaveNet：膨胀因果卷积 + 可学习的自适应邻接矩阵，长期是默认对比基线。",
+      "role": "Learns an adaptive adjacency matrix and uses dilated causal convolutions to model long histories.",
+      "role_zh": "学习自适应邻接矩阵，用膨胀因果卷积处理较长的历史序列。",
       "track": "graph_basics"
-    }
+    },
+    "aliases": [
+      "GraphWaveNet",
+      "GWNet"
+    ]
   },
   {
     "id": "gstnet-2019",
@@ -402,7 +411,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -413,7 +422,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -471,7 +480,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -482,7 +491,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -504,11 +513,11 @@
     "alt_urls": {
       "paper-original": "https://ojs.aaai.org//index.php/AAAI/article/view/3892"
     },
-    "code_url": "https://github.com/FIBLAB/DeepSTN",
+    "code_url": "https://github.com/vonfeng/DeepSTN",
     "code_links": [
       {
         "label": "code",
-        "url": "https://github.com/FIBLAB/DeepSTN"
+        "url": "https://github.com/vonfeng/DeepSTN"
       }
     ],
     "data_url": null,
@@ -543,7 +552,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -554,7 +563,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -576,19 +585,20 @@
     "alt_urls": {
       "paper-original": "https://aaai.org/ojs/index.php/AAAI/article/view/3881"
     },
-    "code_url": "https://github.com/guoshnBJTU/ASTGCN-r-pytorch",
+    "code_url": "https://github.com/guoshnBJTU/ASTGCN-2019-pytorch",
     "code_links": [
       {
-        "label": "code-pytorch",
-        "url": "https://github.com/guoshnBJTU/ASTGCN-r-pytorch"
+        "label": "code",
+        "url": "https://github.com/guoshnBJTU/ASTGCN-2019-pytorch",
+        "kind": "official"
       }
     ],
     "data_url": null,
     "project_url": null,
     "doi": "10.1609/aaai.v33i01.3301922",
     "arxiv_id": null,
-    "openalex_id": null,
-    "short_name": null,
+    "openalex_id": "W2903871660",
+    "short_name": "ASTGCN",
     "authors": [
       "Shengnan Guo",
       "Youfang Lin",
@@ -598,15 +608,18 @@
     ],
     "affiliations": [],
     "task_en": "Traffic flow prediction",
-    "task_zh": null,
+    "task_zh": "交通流量预测",
     "method_tags": [
       "Graph Convolution",
       "Graph Attention",
-      "Transformer"
+      "STGNN"
     ],
-    "note_en": null,
-    "note_zh": null,
-    "datasets": [],
+    "note_en": "The linked PyTorch implementation covers the recent component (ASTGCN-r).",
+    "note_zh": "所链接的 PyTorch 实现覆盖近期分支（ASTGCN-r）。",
+    "datasets": [
+      "pems04",
+      "pems08"
+    ],
     "layers": [
       "classic_baseline"
     ],
@@ -618,7 +631,8 @@
       "checked_at": "2026-11-24",
       "link_ok": true,
       "metadata_source": "crossref",
-      "confidence": "high"
+      "confidence": "high",
+      "link_checked_at": "2026-12-29"
     },
     "provenance": {
       "source": "readme_migration",
@@ -627,11 +641,11 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "landmark",
-      "role": "ASTGCN: brought spatial and temporal attention into graph-based forecasting.",
-      "role_zh": "ASTGCN：把空间与时间注意力引入图结构预测。",
+      "role": "Combines spatial and temporal attention with graph convolution to model changing traffic flows.",
+      "role_zh": "结合空间注意力、时间注意力和图卷积，刻画交通流随时间变化的相关性。",
       "track": "graph_basics"
     }
   },
@@ -681,7 +695,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -692,10 +706,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2019
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -752,7 +763,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -763,7 +774,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -815,7 +826,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -826,7 +837,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -889,7 +900,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -900,7 +911,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -926,15 +937,16 @@
     "code_links": [
       {
         "label": "code",
-        "url": "https://github.com/panzheyi/ST-MetaNet"
+        "url": "https://github.com/panzheyi/ST-MetaNet",
+        "kind": "official"
       }
     ],
     "data_url": null,
     "project_url": null,
     "doi": "10.1145/3292500.3330884",
     "arxiv_id": null,
-    "openalex_id": null,
-    "short_name": null,
+    "openalex_id": "W2950817888",
+    "short_name": "ST-MetaNet",
     "authors": [
       "Zheyi Pan",
       "Yuxuan Liang",
@@ -945,7 +957,7 @@
     ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
-    "task_zh": null,
+    "task_zh": "交通预测",
     "method_tags": [
       "Meta-Learning",
       "STGNN",
@@ -953,7 +965,10 @@
     ],
     "note_en": null,
     "note_zh": null,
-    "datasets": [],
+    "datasets": [
+      "metr-la",
+      "bj-flow"
+    ],
     "layers": [
       "classic_baseline"
     ],
@@ -963,9 +978,10 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
-      "confidence": "high"
+      "confidence": "high",
+      "link_checked_at": "2026-12-29"
     },
     "provenance": {
       "source": "readme_migration",
@@ -974,13 +990,16 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "landmark",
-      "role": "ST-MetaNet: meta-learning over graphs, removing the need for a hand-crafted adjacency.",
-      "role_zh": "ST-MetaNet：用元学习生成图结构，摆脱人工邻接矩阵。",
+      "role": "Uses geographic attributes to generate location-specific parameters for traffic prediction.",
+      "role_zh": "利用地理属性生成因地点而异的模型参数，刻画交通模式的空间差异。",
       "track": "adaptive_graph"
-    }
+    },
+    "aliases": [
+      "STMetaNet"
+    ]
   },
   {
     "id": "matrix-factorization-for-spatio-temporal-neural-2019",
@@ -1030,7 +1049,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -1041,7 +1060,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1095,7 +1114,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -1106,7 +1125,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1161,7 +1180,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -1172,7 +1191,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1226,7 +1245,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -1237,7 +1256,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1289,7 +1308,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1300,10 +1319,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2019
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1357,7 +1373,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1368,10 +1384,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2019
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1425,7 +1438,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -1436,7 +1449,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,

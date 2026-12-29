@@ -5,7 +5,7 @@
   "description": "Conference / journal / preprint server used as a paper venue tag (README 0x04).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "short_name", "type"],
+  "required": ["id", "short_name", "type", "tier"],
   "properties": {
     "id": {
       "type": "string",
@@ -13,6 +13,7 @@
       "description": "e.g. tits, kdd, ijcai, neurips, arxiv, tr-part-c."
     },
     "name": {"type": "string"},
+    "tier": {"enum": ["top", "mid", "low", "preprint"]},
     "short_name": {
       "type": "string",
       "description": "Exactly the string that appears inside the README tag, e.g. TITS, IJCAI, Arxiv."

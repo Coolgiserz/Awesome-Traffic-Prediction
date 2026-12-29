@@ -49,7 +49,7 @@ jobs:
             echo
             echo "Generated on: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
             echo
-            echo "These are auto-collected candidates after README dedup (title + DOI keys). Please manually verify relevance and quality before merging into README files."
+            echo "These are auto-collected candidates after README dedup (title + DOI keys). Please manually verify relevance and quality before adding them to data/papers."
             echo
             cat /tmp/monthly_papers_dedup.md
             echo
@@ -66,7 +66,7 @@ jobs:
       - name: Generate yearly hotspots
         run: |
           python3 scripts/yearly_hotspots.py \
-            --input README.md \
+            --input data/papers \
             --out-dir updates/hotspots \
             --topk 12 \
             --extra-noise "paper,traffic,forecasting,prediction,method,model,framework"

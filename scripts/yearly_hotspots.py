@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract yearly hotspots from markdown paper lists.
+"""Extract yearly hotspots from the structured paper catalog or a legacy list.
 
 Outputs:
 - yearly-hotspots.json
@@ -18,7 +18,6 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 
 DEFAULT_STOPWORDS = {
     "a",
@@ -105,6 +104,19 @@ PHRASE_MAP = {
 }
 
 
+def load_catalog(directory: Path) -> list[tuple[int, str]]:
+    """Count a stable paper ID exactly once. Refuse conflicting duplicates."""
+    unique: dict[str, tuple[int, str]] = {}
+    for path in sorted(directory.glob("*.json")):
+        for record in json.loads(path.read_text(encoding="utf-8")):
+            item = (int(record["year"]), record["title"])
+            if unique.setdefault(record["id"], item) != item:
+                raise ValueError(f"Conflicting records for {record['id']}")
+    if not unique:
+        raise ValueError(f"No papers found in {directory}")
+    return list(unique.values())
+
+
 def parse_candidates(md_path: Path) -> list[tuple[int, str]]:
     items: list[tuple[int, str]] = []
     text = md_path.read_text(encoding="utf-8")
@@ -122,8 +134,8 @@ def parse_candidates(md_path: Path) -> list[tuple[int, str]]:
         y = re.search(r"(19|20)\d{2}", venue_year)
         if not y:
             continue
-        items.append((int(y.group(0)), title))
-    return items
+        items.append((int(y.group(0)), " ".join(title.split())))
+    return list(dict.fromkeys(items))
 
 
 def tokenize(title: str) -> list[str]:
@@ -201,6 +213,8 @@ def write_json(year_counters: dict[int, Counter], out_json: Path, topk: int) -> 
 
 
 def write_png(year_counters: dict[int, Counter], out_png: Path, topk: int) -> None:
+    import matplotlib.pyplot as plt
+
     years = sorted(year_counters)
     if not years:
         return
@@ -221,6 +235,8 @@ def write_png(year_counters: dict[int, Counter], out_png: Path, topk: int) -> No
 
 
 def write_trend_heatmap(year_counters: dict[int, Counter], out_png: Path, topk: int) -> None:
+    import matplotlib.pyplot as plt
+
     years = sorted(year_counters)
     if not years:
         return
@@ -269,6 +285,8 @@ def detect_themes(title: str) -> set[str]:
 
 
 def write_theme_trends(items: list[tuple[int, str]], out_png: Path) -> None:
+    import matplotlib.pyplot as plt
+
     years = sorted({y for y, _ in items})
     if not years:
         return
@@ -282,8 +300,7 @@ def write_theme_trends(items: list[tuple[int, str]], out_png: Path) -> None:
     # Keep most frequent themes for readability.
     ranked = sorted(
         theme_counts.keys(),
-        key=lambda th: sum(theme_counts[th].values()),
-        reverse=True,
+        key=lambda th: (-sum(theme_counts[th].values()), th),
     )[:8]
 
     plt.figure(figsize=(12, 6))
@@ -301,8 +318,8 @@ def write_theme_trends(items: list[tuple[int, str]], out_png: Path) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="Extract yearly hotspots from paper markdown list.")
-    ap.add_argument("--input", required=True, help="Path to markdown list source (README.md or monthly candidates)")
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--input", default="data/papers", help="Catalog directory (default) or legacy Markdown file")
     ap.add_argument("--out-dir", required=True, help="Output directory")
     ap.add_argument("--topk", type=int, default=12, help="Top terms per year")
     ap.add_argument("--extra-noise", default="", help="Comma separated extra noise words")
@@ -316,7 +333,8 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     extra_noise = {x.strip().lower() for x in args.extra_noise.split(",") if x.strip()}
 
-    items = parse_candidates(in_path)
+    items = load_catalog(in_path) if in_path.is_dir() else parse_candidates(in_path)
+    print(f"Unique papers: {len(items)}")
     year_counters = build_year_counters(items, extra_noise)
 
     out_md = out_dir / "yearly-hotspots.md"

@@ -6,8 +6,8 @@ on:
       - "README.md"
       - "README.zh.md"
       - "scripts/render_curated_recent.py"
-      - "data/papers/**"
-      - "data/venues.json"
+      - "scripts/render_resources.py"
+      - "data/**"
       - ".github/workflows/curated-render-check.yml"
   push:
     branches:
@@ -16,8 +16,8 @@ on:
       - "README.md"
       - "README.zh.md"
       - "scripts/render_curated_recent.py"
-      - "data/papers/**"
-      - "data/venues.json"
+      - "scripts/render_resources.py"
+      - "data/**"
 
 jobs:
   check-curated-render:

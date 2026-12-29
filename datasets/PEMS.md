@@ -1,14 +1,15 @@
-## Bay Area (PEMS-BAY)
+# PEMS-BAY · 旧金山湾区
 
-加利福尼亚圣克拉拉城的主要道路交通传感器收集的数据集。PEMS-BAY包含湾区**325个传感器**上**6个月**的交通速度信息。
+[Data and graph / 数据与图](https://github.com/liyaguang/DCRNN) · [DCRNN paper / 论文](https://arxiv.org/abs/1707.01926) · [Caltrans PeMS](https://pems.dot.ca.gov/)
 
->通常的文章会将数据聚合，5分钟作为一个时间步，通过高斯核方法计算节点距离构建网络。（这种构图方式可能有问题，这一距离信息不一定对预测有帮助，或者还可提高）
+The DCRNN benchmark uses `pems-bay.h5`, five-minute speeds from 325 Bay Area sensors in 2017. The [paper](https://arxiv.org/pdf/1707.01926#page=5) calls the period six months but gives January 1 through May 31. Record the actual first and last timestamps of your copy. The [STEP paper, Table 1](https://arxiv.org/pdf/2206.09113) describes a release with 52,116 time steps. Separate this benchmark from PEMS04/08 flow and PEMS-SF occupancy.
 
-### PeMS-M
+该基准使用 2017 年湾区 325 个传感器的车速，每 5 分钟一次。DCRNN 论文称数据覆盖六个月，但列出的日期为 1 月 1 日至 5 月 31 日。请从实际文件读取起止时间并记录总步数。STEP 论文列出的版本为 52,116 步。PEMS04/08 常用于流量预测，PEMS-SF 则记录占有率，不能直接比较误差。
 
-Additional PEMS dataset variant with extended time periods and sensor coverage.
+## Reproduction / 复现
 
-## Leaderboard
+- Match the sensor IDs to the graph. The [DCRNN generator](https://github.com/liyaguang/DCRNN/blob/master/scripts/generate_training_data.py) takes 12 input steps and 12 targets and splits ordered windows approximately 70/10/20 for training, validation and testing.
+- Report MAE, RMSE and MAPE separately at 15, 30 and 60 minutes. Document [missing and zero-value masks](https://github.com/liyaguang/DCRNN/blob/master/lib/metrics.py).
+- 对齐传感器 ID 与邻接矩阵。按时间顺序将 12 步输入、12 步目标的样本窗口约按 70%、10%、20% 划分。分别报告三个步长的指标与掩码规则。
 
-[SOTA Leaderboard](https://paperswithcode.com/sota/traffic-prediction-on-pems-bay)
-
+The [local PeMS-M archive](resources/PeMS-M.zip) is a separate resource. 本地 PeMS-M 压缩包需与 PEMS-BAY 区分。

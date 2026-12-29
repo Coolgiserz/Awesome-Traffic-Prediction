@@ -27,14 +27,14 @@ def get_section_block(lines: list[str], start_idx: int) -> list[str]:
     out: list[str] = []
     for i in range(start_idx + 1, len(lines)):
         line = lines[i]
-        if line.startswith("### "):
+        if re.match(r"^#{1,3}\s", line):
             break
         out.append(line)
     return out
 
 
-def parse_year_counts(lines: list[str], deep_learning_headings: tuple[str, ...]) -> dict[int, int]:
-    start_idx = find_section(lines, deep_learning_headings)
+def parse_year_counts(lines: list[str], year_headings: tuple[str, ...]) -> dict[int, int]:
+    start_idx = find_section(lines, year_headings)
     if start_idx < 0:
         return {}
 
@@ -43,7 +43,7 @@ def parse_year_counts(lines: list[str], deep_learning_headings: tuple[str, ...])
 
     for i in range(start_idx + 1, len(lines)):
         line = lines[i].strip()
-        if line.startswith("### ") and not line.startswith("#### "):
+        if re.match(r"^#{1,3}\s", line):
             break
 
         m_year = re.match(r"^####\s+(20\d{2})\s*$", line)
@@ -99,23 +99,23 @@ def main() -> int:
 
     errors: list[str] = []
 
-    en_years = parse_year_counts(en_lines, ("### Deep Learning Based Traffic Prediction Methods",))
-    zh_years = parse_year_counts(zh_lines, ("### 基于深度学习的交通预测方法",))
+    en_years = parse_year_counts(en_lines, ("### All papers by year",))
+    zh_years = parse_year_counts(zh_lines, ("### 全部论文（按年）",))
     if not en_years or not zh_years:
-        errors.append("Missing deep-learning yearly sections in one of the README files.")
+        errors.append("Missing yearly catalog in one of the README files.")
     else:
         errors.extend(report_year_diffs(en_years, zh_years))
 
-    en_digest_rows = count_table_rows(en_lines, ("### Curated Digest",))
-    zh_digest_rows = count_table_rows(zh_lines, ("### 重点整理",))
-    if en_digest_rows != zh_digest_rows:
+    en_digest_rows = count_table_rows(en_lines, ("### Landmark and notable papers",))
+    zh_digest_rows = count_table_rows(zh_lines, ("### 经典与代表作",))
+    if not en_digest_rows or en_digest_rows != zh_digest_rows:
         errors.append(
             f"Curated digest row mismatch: README.md={en_digest_rows}, README.zh.md={zh_digest_rows}"
         )
 
     en_bench_rows = count_table_rows(en_lines, ("### Benchmark Matrix",))
     zh_bench_rows = count_table_rows(zh_lines, ("### 基准矩阵",))
-    if en_bench_rows != zh_bench_rows:
+    if not en_bench_rows or en_bench_rows != zh_bench_rows:
         errors.append(
             f"Benchmark matrix row mismatch: README.md={en_bench_rows}, README.zh.md={zh_bench_rows}"
         )

@@ -108,7 +108,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -119,7 +119,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -172,7 +172,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -183,7 +183,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -238,7 +238,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -249,10 +249,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2025
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -306,7 +303,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -317,10 +314,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2025
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -376,7 +370,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -387,10 +381,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2025
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -445,7 +436,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -456,7 +447,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -507,7 +498,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -518,7 +509,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -573,7 +564,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -584,7 +575,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -700,7 +691,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -711,7 +702,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -765,7 +756,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -776,7 +767,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -808,7 +799,7 @@
     "doi": "10.1016/j.neunet.2024.106900",
     "arxiv_id": null,
     "openalex_id": null,
-    "short_name": "MR-UFP",
+    "short_name": "MR-UPF",
     "authors": [
       "Xu Zhang",
       "Mengxin Cao",
@@ -828,8 +819,8 @@
     "note_en": "Multi-scale regional auxiliary task",
     "note_zh": "多尺度区域辅助任务",
     "datasets": [
-      "TaxiBJ",
-      "BikeNYC"
+      "taxibj",
+      "nyc-bike"
     ],
     "layers": [
       "sota_core"
@@ -840,7 +831,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-12-18",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -851,7 +842,7 @@
       "migrated_at": "2026-12-18"
     },
     "created_at": "2026-12-18",
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -904,8 +895,8 @@
     "note_en": "Handles delayed OD observations",
     "note_zh": "处理 OD 数据延迟",
     "datasets": [
-      "HZMetro",
-      "NYC-TOD2018"
+      "hzmetro",
+      "nyc-tod2018"
     ],
     "layers": [
       "sota_core"
@@ -916,7 +907,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-12-18",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -927,7 +918,7 @@
       "migrated_at": "2026-12-18"
     },
     "created_at": "2026-12-18",
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,

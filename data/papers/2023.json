@@ -50,7 +50,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -61,7 +61,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -117,7 +117,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -128,7 +128,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -182,7 +182,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -193,7 +193,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -245,7 +245,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -256,10 +256,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2023
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -317,7 +314,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -328,10 +325,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2023
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -383,7 +377,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -394,7 +388,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -447,7 +441,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -458,7 +452,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -514,7 +508,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -525,7 +519,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -637,7 +631,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -648,10 +642,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2023
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -705,7 +696,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -716,10 +707,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
-    "alt_years": [
-      2023
-    ],
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -776,7 +764,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -787,7 +775,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -843,7 +831,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -854,7 +842,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -968,7 +956,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -979,7 +967,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -992,47 +980,69 @@
     "year": 2023,
     "order": 16,
     "section": "deep_learning",
-    "title": "STAEformer: Spatio-Temporal Adaptive Embedding Makes Vanilla Transformer SOTA for Traffic Forecasting",
+    "title": "Spatio-Temporal Adaptive Embedding Makes Vanilla Transformer SOTA for Traffic Forecasting",
     "title_zh": null,
-    "venue": "arXiv",
-    "venue_id": "arxiv",
-    "venue_type": "preprint",
-    "paper_url": "http://arxiv.org/abs/2308.10425v5",
-    "alt_urls": {},
-    "code_url": null,
-    "code_links": [],
+    "venue": "CIKM",
+    "venue_id": "cikm",
+    "venue_type": "conference",
+    "paper_url": "https://doi.org/10.1145/3583780.3615160",
+    "alt_urls": {
+      "paper-original": "https://arxiv.org/abs/2308.10425v5"
+    },
+    "code_url": "https://github.com/XDZhelheim/STAEformer",
+    "code_links": [
+      {
+        "label": "code",
+        "url": "https://github.com/XDZhelheim/STAEformer",
+        "kind": "official"
+      }
+    ],
     "data_url": null,
     "project_url": null,
-    "doi": null,
+    "doi": "10.1145/3583780.3615160",
     "arxiv_id": "2308.10425v5",
-    "openalex_id": null,
-    "short_name": null,
-    "authors": [],
+    "openalex_id": "W4387846860",
+    "short_name": "STAEformer",
+    "authors": [
+      "Hangchen Liu",
+      "Zheng Dong",
+      "Renhe Jiang",
+      "Jiewen Deng",
+      "Jinliang Deng",
+      "Quanjun Chen",
+      "Xuan Song"
+    ],
     "affiliations": [],
     "task_en": "Traffic forecasting",
-    "task_zh": null,
+    "task_zh": "交通预测",
     "method_tags": [
-      "Adaptive Graph",
       "Transformer"
     ],
     "note_en": null,
     "note_zh": null,
-    "datasets": [],
+    "datasets": [
+      "metr-la",
+      "pems-bay",
+      "pems04",
+      "pems07",
+      "pems08"
+    ],
     "layers": [
       "sota_core"
     ],
     "direction_tags": [
-      "dynamic_graph_learning",
       "long_horizon_transformer"
     ],
     "featured": false,
     "in_digest": false,
     "status": "active",
     "verification": {
-      "checked_at": null,
+      "checked_at": "2026-12-29",
       "link_ok": null,
-      "metadata_source": "arxiv",
-      "confidence": "medium"
+      "metadata_source": "manual",
+      "confidence": "high",
+      "note": "The proceedings report five datasets. The extended arXiv version also reports PEMS03.",
+      "link_checked_at": "2026-12-29"
     },
     "provenance": {
       "source": "search_pipeline",
@@ -1041,11 +1051,11 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "landmark",
-      "role": "STAEformer: showed a plain Transformer with spatio-temporal adaptive embeddings beats complex STGNNs.",
-      "role_zh": "STAEformer：证明配好时空自适应嵌入的朴素 Transformer 就能超过复杂 STGNN。",
+      "role": "Studies how adaptive spatio-temporal embeddings affect a standard Transformer on speed and flow benchmarks.",
+      "role_zh": "通过速度与流量基准评估时空自适应嵌入对标准 Transformer 的影响。",
       "track": "transformer"
     }
   },
@@ -1094,7 +1104,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1105,7 +1115,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1161,7 +1171,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-11-24",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "openalex",
       "confidence": "high"
     },
@@ -1172,7 +1182,7 @@
       "migrated_at": "2026-11-24"
     },
     "created_at": "2026-11-24",
-    "updated_at": "2026-11-24",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1223,8 +1233,8 @@
     "note_en": "Self-supervised pre-training",
     "note_zh": "自监督预训练",
     "datasets": [
-      "TaxiBJ",
-      "BikeNYC"
+      "taxibj",
+      "nyc-bike"
     ],
     "layers": [
       "sota_core"
@@ -1235,7 +1245,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-12-18",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -1246,7 +1256,7 @@
       "migrated_at": "2026-12-18"
     },
     "created_at": "2026-12-18",
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,
@@ -1298,8 +1308,8 @@
     "note_en": "Multi-view contrastive learning",
     "note_zh": "多视角对比学习",
     "datasets": [
-      "TaxiBJ",
-      "BikeNYC"
+      "taxibj",
+      "nyc-bike"
     ],
     "layers": [
       "sota_core"
@@ -1310,7 +1320,7 @@
     "status": "active",
     "verification": {
       "checked_at": "2026-12-18",
-      "link_ok": true,
+      "link_ok": null,
       "metadata_source": "crossref",
       "confidence": "high"
     },
@@ -1321,7 +1331,7 @@
       "migrated_at": "2026-12-18"
     },
     "created_at": "2026-12-18",
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-29",
     "impact": {
       "tier": "standard",
       "role": null,

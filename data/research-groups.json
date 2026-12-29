@@ -1,0 +1,138 @@
+[
+  {
+    "id": "urban-computing",
+    "name": "Urban Computing",
+    "name_zh": "城市计算",
+    "url": "http://urban-computing.com/yuzheng",
+    "org_type": "company"
+  },
+  {
+    "id": "deepmind",
+    "name": "Google DeepMind",
+    "name_zh": "Google DeepMind",
+    "url": "https://deepmind.google/",
+    "org_type": "company"
+  },
+  {
+    "id": "waymo",
+    "name": "Waymo Research",
+    "name_zh": "Waymo Research",
+    "url": "https://waymo.com/research/",
+    "org_type": "company"
+  },
+  {
+    "id": "apollo",
+    "name": "Baidu Apollo",
+    "name_zh": "百度 Apollo",
+    "url": "https://apollo.auto/",
+    "org_type": "company"
+  },
+  {
+    "id": "bjtu-wan",
+    "name": "Beijing Jiaotong University - Dr. Huaiyu Wan's group",
+    "name_zh": "北京交通大学 万怀宇老师团队",
+    "url": "http://faculty.bjtu.edu.cn/8793/",
+    "org_type": "college",
+    "description_en": "Data mining and information extraction. e.g. Spatio-temporal data mining, social network mining, text information extraction and application of knowledge graph.",
+    "description_zh": "时空数据挖掘、社交网络分析、信息抽取与知识图谱。"
+  },
+  {
+    "id": "fib-tsinghua",
+    "name": "Tsinghua University - Future Intelligence Lab (FIB)",
+    "name_zh": "清华大学 未来智能实验室 (FIB)",
+    "url": "https://fi.ee.tsinghua.edu.cn/",
+    "org_type": "college",
+    "description_en": "urban science, spatio-temporal modeling, and large-scale AI systems.",
+    "description_zh": "城市科学、时空建模与大规模 AI 系统。"
+  },
+  {
+    "id": "tongji-its",
+    "name": "Tongji University - ITS Research Center (Prof. Xiaoguang Yang)",
+    "name_zh": "同济大学 ITS 研究中心（杨晓光团队）",
+    "url": "https://itscenter.tongji.edu.cn/",
+    "org_type": "college",
+    "description_en": "traffic system engineering, traffic control, public transportation systems, and ITS.",
+    "description_zh": "交通系统工程、交通控制、公共交通系统与智能交通。"
+  },
+  {
+    "id": "tongji-step",
+    "name": "Tongji University - STEP Lab (Prof. Yuchuan Du)",
+    "name_zh": "同济大学 STEP Lab（杜豫川团队）",
+    "url": "https://steps.tongji.edu.cn/",
+    "org_type": "college",
+    "description_en": "traffic sensing, transport infrastructure intelligence, and AI for transportation systems.",
+    "description_zh": "交通感知、交通基础设施智能化与交通 AI。"
+  },
+  {
+    "id": "csu-imcit",
+    "name": "Central South University - Institute of Intelligent Measurement, Control and Information Technology",
+    "name_zh": "中南大学 智能测控与信息技术研究所",
+    "url": "https://stte.csu.edu.cn/info/1031/5767.htm",
+    "org_type": "college",
+    "description_en": "sensing, diagnosis, and intelligent collaboration for transportation systems.",
+    "description_zh": "交通系统感知、诊断与智能协同。"
+  },
+  {
+    "id": "csu-simulation",
+    "name": "Central South University - Institute of Intelligent Simulation and Decision for Integrated Transport",
+    "name_zh": "中南大学 综合运输智能仿真与决策研究所",
+    "url": "https://stte.csu.edu.cn/info/1031/5764.htm",
+    "org_type": "college",
+    "description_en": "transport optimization, simulation, and data-driven decision support.",
+    "description_zh": "交通优化、仿真与数据驱动决策。"
+  },
+  {
+    "id": "swjtu-idctslab",
+    "name": "Southwest Jiaotong University - Intelligent Design Lab for Complex Transportation Systems",
+    "name_zh": "西南交通大学 复杂交通系统智能设计实验室",
+    "url": "https://idctslab.swjtu.edu.cn/",
+    "org_type": "college",
+    "description_en": "data-driven and AI-based methods for complex transportation system design.",
+    "description_zh": "复杂交通系统的数据驱动与人工智能方法。"
+  },
+  {
+    "id": "berkeley-its",
+    "name": "UC Berkeley - Institute of Transportation Studies (ITS)",
+    "name_zh": "加州大学伯克利分校 交通研究所 (ITS)",
+    "url": "https://its.berkeley.edu/",
+    "org_type": "college",
+    "description_en": "transportation systems analysis, ITS, traffic operations, and mobility research.",
+    "description_zh": "交通系统分析、智能交通系统、交通运行与出行研究。"
+  },
+  {
+    "id": "berkeley-path",
+    "name": "UC Berkeley - PATH",
+    "name_zh": "加州大学伯克利分校 PATH",
+    "url": "https://its.berkeley.edu/research-centers/path",
+    "org_type": "college",
+    "description_en": "intelligent transportation systems, connected/autonomous mobility, and corridor management.",
+    "description_zh": "智能交通、车路协同与自动驾驶相关交通系统研究。"
+  },
+  {
+    "id": "mit-senseable",
+    "name": "MIT - Senseable City Lab",
+    "name_zh": "麻省理工学院 Senseable City Lab",
+    "url": "https://senseable.mit.edu/",
+    "org_type": "college",
+    "description_en": "data-driven urban science, mobility analytics, and real-time city sensing.",
+    "description_zh": "数据驱动城市计算、出行行为分析与实时城市感知。"
+  },
+  {
+    "id": "ucl-casa",
+    "name": "UCL - Centre for Advanced Spatial Analysis (CASA)",
+    "name_zh": "伦敦大学学院 CASA",
+    "url": "https://www.ucl.ac.uk/casa",
+    "org_type": "college",
+    "description_en": "urban analytics, spatial-temporal modeling, and computational city science.",
+    "description_zh": "城市分析、时空建模与计算城市科学。"
+  },
+  {
+    "id": "ntu-trc",
+    "name": "NTU Singapore - Transport Research Centre (TRC)",
+    "name_zh": "新加坡南洋理工大学 TRC",
+    "url": "https://www.ntu.edu.sg/trc",
+    "org_type": "college",
+    "description_en": "land transport systems, public transport, and data-driven mobility research.",
+    "description_zh": "陆路交通系统、公共交通与数据驱动出行研究。"
+  }
+]

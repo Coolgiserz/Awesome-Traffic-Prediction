@@ -9,7 +9,7 @@ the site whenever OpenAlex re-indexes. What a reader needs is "as of when", so
 this writes a dated file that is committed and reviewed like any other data.
 
 It deliberately covers only `impact.tier == landmark` and `notable`: a citation
-count on a 2026 preprint is noise, and fetching all 191 records would burn the
+count on a 2026 preprint is noise, and fetching every record would burn the
 OpenAlex budget for numbers nobody will act on.
 
     python3 scripts/snapshot_citations.py            # fetch and write
@@ -140,7 +140,7 @@ def main() -> int:
     entries.sort(key=lambda e: (-(e["cited_by_count"] or 0), e["year"] or 0))
 
     payload = {
-        "_comment": "Dated citation snapshot. Not used at build time; committed so a "
+        "_comment": "Dated citation snapshot. The site displays the retrieval date so a "
                     "number always carries the date it was true.",
         "source": "OpenAlex",
         "retrieved_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
