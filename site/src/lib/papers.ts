@@ -7,6 +7,7 @@
  * bundle a second copy per page.
  */
 import { taskGroup, localizeTask, localizeMethodTag, localizeDirection } from './i18n';
+import { institutionAliases } from './institution-aliases';
 import generated from '../data/papers.generated.json';
 
 export interface CodeLink {
@@ -133,7 +134,7 @@ export function paperKeywords(p: Paper): string {
     ...p.methodTags.flatMap(tag => [tag, localizeMethodTag(tag, 'zh')]),
     ...p.directionTags.flatMap(tag => [localizeDirection(tag, 'en'), localizeDirection(tag, 'zh')]),
     ...datasetTerms(p.datasets),
-    ...p.institutions.flatMap(org => [org.name, ...org.authors]),
+    ...p.institutions.flatMap(org => [org.name, institutionAliases[org.id], ...org.authors]),
   ].filter(Boolean).join(' ');
 }
 
@@ -151,10 +152,6 @@ export const venues = [...new Set(papers.map((p) => p.venue))].sort();
 export const tasks = [...new Set(papers.map((p) => taskGroup(p.task)))].sort();
 
 export const methodTags = [...new Set(papers.flatMap((p) => p.methodTags))].sort();
-
-export const institutions = [...new Map(papers.flatMap(p => p.institutions)
-  .map(({ id, name, type }) => [id, { id, name, type }])).values()].sort((a, b) => a.name.localeCompare(b.name));
-export const institutionTypes = [...new Set(institutions.map(org => org.type))].sort();
 
 export const directionTags = [...new Set(papers.flatMap((p) => p.directionTags))].sort();
 

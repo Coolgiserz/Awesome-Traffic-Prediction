@@ -3,9 +3,14 @@ import type { Paper } from './papers';
 type Field = 'authors' | 'methodTags' | 'keywords';
 
 export function frequencies(papers: Paper[], field: Field) {
+  return ranked(papers.map(paper => paper[field]));
+}
+
+/** Count a value at most once per paper, then break ties by label. */
+export function ranked(rows: string[][]) {
   const counts = new Map<string, number>();
-  for (const paper of papers) {
-    for (const item of new Set(paper[field].filter(Boolean))) {
+  for (const row of rows) {
+    for (const item of new Set(row.filter(Boolean))) {
       counts.set(item, (counts.get(item) ?? 0) + 1);
     }
   }
