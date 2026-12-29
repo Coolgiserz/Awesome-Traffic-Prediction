@@ -98,6 +98,33 @@ async function checkInsights(page, prefix) {
     await page.waitForFunction(n => document.querySelectorAll('.paper:not([hidden])').length === n, expected.length);
     assert.deepEqual(await visibleIds(), expected.map(p => p.id).sort());
   };
+  await go('trends/');
+  const timeline = page.locator('#method-timeline');
+  const allMethods = new Set(papers.flatMap(p => p.method_tags ?? []));
+  const visibleRows = timeline.locator('tbody tr:visible');
+  assert.equal(await visibleRows.count(), Math.min(8, allMethods.size));
+  await timeline.locator('#method-all').check();
+  assert.equal(await visibleRows.count(), allMethods.size);
+  const cells = await timeline.locator('td a').evaluateAll(links => links.map(a => [
+    a.href, a.querySelector('.count').textContent, a.querySelector('.share').textContent,
+  ]));
+  const combinations = new Set(papers.flatMap(p => p.method_tags.map(tag => JSON.stringify([p.year, tag]))));
+  for (const [href, count, share] of cells) {
+    const params = new URL(href).searchParams;
+    const year = Number(params.get('y'));
+    const tag = params.get('m');
+    assert(combinations.delete(JSON.stringify([year, tag])), href);
+    const group = papers.filter(p => p.year === year);
+    const n = group.filter(p => p.method_tags.includes(tag)).length;
+    assert.equal(Number(count), n);
+    assert.equal(share, Math.round(1000 * n / group.length) / 10 + '%');
+  }
+  assert.equal(combinations.size, 0);
+  await timeline.locator('#method-share').check();
+  const cell = timeline.locator('td a[href*="m=Transformer&y=2022"]');
+  assert(await cell.locator('.share').isVisible());
+  await cell.click();
+  await expectPapers(papers.filter(p => p.year === 2022 && p.method_tags.includes('Transformer')));
   for (const [field, key] of [['method_tags', 'm'], ['authors', 'a']]) {
     await go('trends/');
     const panel = page.locator(key === 'm' ? '[data-insight="methodTags"]' : '[data-insight="authors"]');

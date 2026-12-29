@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrendChart from './TrendChart.astro';
 import PaperInsights from './PaperInsights.astro';
+import MethodTimeline from './MethodTimeline.astro';
 import { ui, localizeTask, type Lang } from '../lib/i18n';
 import { byYear, byTask, byVenue } from '../lib/papers';
 import { localePath } from '../lib/url';
@@ -83,6 +84,7 @@ const table = {
         tableLabel={t.fallbackTable} fallback={{ headers: [t.papers.task, quantity], rows: tasks }} />
     </div>
 
+    <MethodTimeline lang={lang} />
     <PaperInsights lang={lang} />
 
     <TrendChart id="trend-hotspots" title={t.trends.hotspots}

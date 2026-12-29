@@ -243,6 +243,17 @@ python3 scripts/check_venue_consistency.py           # report
 python3 scripts/check_venue_consistency.py --strict  # CI: non-zero on findings
 ```
 
+## `audit_openalex.py`
+
+Check the catalog against the public [OpenAlex API](https://help.openalex.org/api/) without editing the site snapshot. Python 3.12 batches up to 25 identifiers per request. A network error stops the run.
+
+```sh
+mkdir -p .cache
+python3 scripts/audit_openalex.py > .cache/openalex-audit.json
+```
+
+Each record uses its first available identifier in priority order (OpenAlex work ID, DOI, then a DOI derived from arXiv). A unique result must also match the normalized title. Review unresolved IDs separately. Zero citations count as a known value. The report keeps each [authorship](https://help.openalex.org/data/authorships/) with its institutions on that work, including multiple or missing affiliations. Author IDs may be missing. These associations do not establish current employment. Treat the report as a review aid and keep it out of the static build.
+
 ## `snapshot_citations.py`
 
 Takes a **dated** citation snapshot for the papers the collection highlights
