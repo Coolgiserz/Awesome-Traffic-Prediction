@@ -255,15 +255,11 @@ Each record uses its first available identifier in priority order (OpenAlex work
 
 ## `snapshot_citations.py`
 
-Takes a **dated** citation snapshot for the papers the collection highlights
-(`impact.tier` = landmark or notable) and writes `data/citations.json`.
+Builds `data/citations.json` from uniquely matched catalog works. Each observation links a paper ID to an OpenAlex work ID, citation count and available byline affiliations. The institution dictionary preserves OpenAlex IDs, names and types. A missed lookup or incomplete response retains a compatible previous record with its original retrieval date. The generator rejects empty or outdated reports, mismatched catalog IDs and conflicting work identities.
 
-The site reads this committed snapshot at build time and displays `retrieved_on` beside the counts. Only landmark and notable papers are queried. The build does not query OpenAlex.
-
-```bash
-python3 scripts/snapshot_citations.py            # fetch and write
-python3 scripts/snapshot_citations.py --dry-run  # print, do not write
+```sh
+python3 scripts/snapshot_citations.py --report .cache/openalex-audit.json
+python3 scripts/check_catalog.py
 ```
 
-Run it by hand when the numbers matter (e.g. before publishing a release). The
-output is reviewed like any other data file; nothing in CI fetches it.
+Omit `--report` to query OpenAlex directly. Use `--dry-run` to see coverage without writing. The refresh workflow proposes the snapshot in a separate PR on catalog changes, monthly and on manual runs. Review the unmatched works and institution assignments before merging. Changes limited to the snapshot trigger a Pages rebuild and skip another lookup.

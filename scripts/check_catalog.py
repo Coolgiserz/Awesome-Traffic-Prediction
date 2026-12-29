@@ -127,9 +127,24 @@ def main() -> None:
     for p in papers.values():
         check_paper(p, resources["venue"], resources["dataset"])
     snapshot = read(data / "citations.json")
+    jsonschema.Draft202012Validator(read(data / "schema/citations.schema.json"),
+                                   format_checker=jsonschema.FormatChecker()).validate(snapshot)
     cited = {entry["id"] for entry in snapshot["entries"]}
     if len(cited) != len(snapshot["entries"]) or cited - papers.keys() or not snapshot["retrieved_on"]:
         raise ValueError("Invalid citation snapshot date or paper references")
+    if snapshot["count"] != len(cited):
+        raise ValueError("Incorrect citation snapshot size")
+    if len({entry["openalex_id"] for entry in snapshot["entries"]}) != len(cited):
+        raise ValueError("Duplicate OpenAlex work in citation snapshot")
+    for entry in snapshot["entries"]:
+        paper = papers[entry["id"]]
+        if paper.get("openalex_id") and paper["openalex_id"] != entry["openalex_id"]:
+            raise ValueError(f"Different OpenAlex work for {paper['id']}")
+        if entry.get("retrieved_on", snapshot["retrieved_on"]) > snapshot["retrieved_on"]:
+            raise ValueError(f"Observation newer than snapshot for {paper['id']}")
+        for author in entry["authorships"]:
+            if set(author["institutions"]) - snapshot["institutions"].keys():
+                raise ValueError(f"Unknown institution for {paper['id']}")
     for field in ("doi", "arxiv_id", "openalex_id"):
         values = set()
         for p in papers.values():

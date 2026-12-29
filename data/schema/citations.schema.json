@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenAlex citation and publication affiliation snapshot",
+  "type": "object",
+  "required": ["source", "retrieved_on", "count", "institutions", "entries"],
+  "properties": {
+    "source": {"const": "OpenAlex"},
+    "retrieved_on": {"type": "string", "format": "date"},
+    "count": {"type": "integer", "minimum": 0},
+    "institutions": {
+      "type": "object",
+      "propertyNames": {"pattern": "^I[0-9]+$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "type": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "openalex_id", "cited_by_count", "authorships"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "openalex_id": {"type": "string", "pattern": "^W[0-9]+$"},
+          "cited_by_count": {"type": ["integer", "null"], "minimum": 0},
+          "retrieved_on": {"type": "string", "format": "date"},
+          "authorships": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "institutions"],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "author_id": {"type": ["string", "null"], "pattern": "^A[0-9]+$"},
+                "institutions": {
+                  "type": "array", "minItems": 1, "uniqueItems": true,
+                  "items": {"type": "string", "pattern": "^I[0-9]+$"}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
