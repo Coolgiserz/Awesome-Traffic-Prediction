@@ -1,68 +1,151 @@
 ---
-/**
- * LineagePage — chronological research lineage view.
- * Full year list (no truncation) with links, 1 column on mobile.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ui, type Lang } from '../lib/i18n';
-import { lineage, stats } from '../lib/papers';
-import { localePath } from '../lib/url';
-import { Content as English } from '../../../research-lineage.md';
-import { Content as Chinese } from '../../../research-lineage.zh.md';
+import { ui, localizeMethodTag, type Lang } from '../lib/i18n';
+import { researchStages } from '../lib/lineage';
+import { byYear, stats } from '../lib/papers';
+import { libraryPath, localePath } from '../lib/url';
 
-interface Props {
-  lang: Lang;
-}
+interface Props { lang: Lang }
 const { lang } = Astro.props;
+const zh = lang === 'zh';
 const t = ui[lang];
-const timeline = lineage();
+const stages = researchStages(lang);
+const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
-
-<BaseLayout
-  lang={lang}
-  title={`${t.lineage.title} — ${t.siteName}`}
-  description={t.lineage.lead}
-  route="lineage"
->
-  <div class="wrap" style="padding-top:28px">
-    <div class="guide">
-      {lang === 'zh' ? <Chinese /> : <English />}
+<BaseLayout lang={lang} title={`${t.lineage.title} — ${t.siteName}`} description={t.lineage.lead} route="lineage">
+  <div class="wrap lineage">
+    <h1>{t.lineage.title}</h1>
+    <p class="intro">
+      {zh ? '按研究问题选读代表论文。各阶段可以重叠，标签和篇数来自当前论文库。'
+          : 'Choose a research theme to find starting papers. Stages overlap and counts reflect the current collection.'}
+      <a href={localePath(lang, '/trends/#method-timeline')}>{zh ? '查看逐年变化' : 'Explore methods by year'} →</a>
+    </p>
+    <div class="explorer" id="explorer">
+      <nav aria-label={t.papers.stage} data-pagefind-ignore>
+        {stages.map((stage, i) => (
+          <a href={`#${stage.id}`} data-stage-link={stage.id}>
+            <span>{number(i)}</span>{stage.title}<small>{stage.count}</small>
+          </a>
+        ))}
+      </nav>
+      <select id="stage-menu" aria-label={t.papers.stage}>
+        {stages.map((stage, i) => <option value={stage.id}>{number(i)} · {stage.title} ({stage.count})</option>)}
+      </select>
+      <div class="panels">
+        {stages.map((stage, i) => (
+          <article id={stage.id} data-stage-panel>
+            <div class="eyebrow">
+              <span>{zh ? '阶段' : 'Stage'} {number(i)} / {number(stages.length - 1)}</span>
+              {stage.recentYears && <span>{stats.maxYear - stage.recentYears + 1}–{stats.maxYear}</span>}
+            </div>
+            <h2>{stage.title}</h2>
+            <ul>{stage.points.map(text => <li>{text}</li>)}</ul>
+            <div class="tags">
+              {stage.methods.slice(0, 6).map(({ tag, count }) => (
+                <a href={`${libraryPath(lang, 'stage', stage.id)}&${new URLSearchParams({ m: tag })}`}>
+                  {localizeMethodTag(tag, lang)} <b>{count}</b>
+                </a>
+              ))}
+            </div>
+            <div class="reading">
+              <h3>{zh ? '从这些论文读起' : 'Start with these papers'}</h3>
+              {stage.count > 0 && <a href={libraryPath(lang, 'stage', stage.id)} data-stage-all>
+                {zh ? `查看全部 ${stage.count} 篇` : `All papers (${stage.count})`} →
+              </a>}
+            </div>
+            <div data-pagefind-ignore>
+              {stage.highlights.map(p => (
+                <div class="pick">
+                  <div class="year">{p.year}<small>{p.venue}</small></div>
+                  <div>
+                    <a href={localePath(lang, `/papers/${p.id}/`)}>{p.shortName || (zh && p.titleZh) || p.title}</a>
+                    <p>{(zh ? p.impact?.role_zh || p.noteZh : p.impact?.role || p.note)
+                      || (p.shortName ? p.title : p.methodTags.map(tag => localizeMethodTag(tag, lang)).join(' · '))}</p>
+                  </div>
+                </div>
+              ))}
+              {!stage.count && <p>{zh ? '当前目录暂无匹配记录。' : 'No matching papers in the current catalog.'}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+    <div class="by-year" data-pagefind-ignore>
+      <h3>{zh ? '按年浏览' : 'Browse by year'}</h3>
+      {byYear().reverse().map(([year, n]) => <a href={libraryPath(lang, 'y', String(year))}>{year} <small>{n}</small></a>)}
       <a href={localePath(lang, '/landmarks/')}>{t.landmarks.title} →</a>
     </div>
-    <h2>{lang === 'zh' ? '按年阅读' : 'Browse by year'}</h2>
-    <p class="section-lead">{t.lineage.lead} · {stats.minYear}–{stats.maxYear}</p>
-
-    <ol class="timeline" data-pagefind-ignore>
-      {
-        timeline.map((bucket) => (
-          <li>
-            <div class="year">
-              <a href={localePath(lang, `/papers/?y=${bucket.year}`)}>{bucket.year}</a> <span class="pill">{bucket.papers.length}</span>
-            </div>
-            <ul>
-              {bucket.papers.map((p) => (
-                <li>
-                  <a href={localePath(lang, `/papers/${p.id}/`)}>
-                    {p.shortName || (lang === 'zh' ? p.titleZh ?? p.title : p.title)}
-                  </a>{' '}
-                  <span class="pill">{p.venue}</span>
-                  {p.codeUrl && (
-                    <a class="badge code" href={p.codeUrl} target="_blank" rel="noopener nofollow">
-                      {t.papers.code}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ol>
   </div>
 </BaseLayout>
 
+<script>
+  const explorer = document.querySelector<HTMLElement>('#explorer')!;
+  const menu = explorer.querySelector<HTMLSelectElement>('#stage-menu')!;
+  const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-stage-panel]'));
+  const links = explorer.querySelectorAll<HTMLAnchorElement>('[data-stage-link]');
+  function selectStage() {
+    const current = panels.find(p => p.id === location.hash.slice(1)) ?? panels[0];
+    for (const panel of panels) panel.hidden = panel !== current;
+    for (const link of links) {
+      if (link.dataset.stageLink === current.id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    }
+    menu.value = current.id;
+  }
+  function navigate(id: string) {
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    selectStage();
+  }
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(link.dataset.stageLink!);
+  }));
+  menu.addEventListener('change', () => navigate(menu.value));
+  window.addEventListener('hashchange', selectStage);
+  selectStage();
+  explorer.classList.add('ready');
+</script>
+
 <style>
-  .guide { max-width: 84ch; margin-bottom: 36px; }
-  .guide :global(h2) { margin-top: 24px; font-size: 18px; }
-  .guide :global(ul) { padding-inline-start: 22px; }
+  .lineage { padding-block: 28px; }
+  .intro { color: var(--fg-muted); margin: 0 0 22px; }
+  .intro a { display: inline-block; margin-left: 5px; }
+  .explorer { display: grid; grid-template-columns: minmax(245px, 29%) minmax(0, 1fr); gap: 26px; align-items: start; }
+  nav { display: grid; gap: 4px; }
+  nav a { display: grid; align-items: center; grid-template-columns: 32px 1fr auto; gap: 10px; min-height: 59px;
+    padding: 10px 12px; border-radius: 8px; color: var(--fg); font-size: 14px; font-weight: 550; line-height: 1.4; }
+  nav a:hover { background: var(--bg-soft); text-decoration: none; }
+  nav a[aria-current] { background: var(--accent-soft); color: var(--accent); }
+  nav span { display: grid; place-items: center; height: 32px; border-radius: 50%; background: var(--bg-soft); color: var(--fg-muted); font: 13px var(--mono); }
+  nav a[aria-current] span { background: var(--accent); color: var(--bg); }
+  small { font-size: 12px; font-weight: 400; color: var(--fg-muted); }
+  select { display: none; width: 100%; padding: 11px; border-radius: var(--radius); color: var(--fg); background: var(--bg-card); border: 1px solid var(--border); font: inherit; }
+  article { scroll-margin-top: 115px; border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px 12px; margin-bottom: 12px; }
+  .eyebrow, .reading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--accent); margin-bottom: 3px; }
+  h2 { margin: 0; font-size: 22px; }
+  h3 { margin: 0; font-size: 15px; }
+  ul { margin: 10px 0 14px; padding-left: 18px; font-size: 14px; }
+  li + li { margin-top: 4px; }
+  .tags, .by-year { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tags a, .by-year a { padding: 5px 10px; border-radius: 6px; font-size: 13px; background: var(--bg-soft); }
+  .tags b { color: var(--fg-muted); font-size: 12px; margin-left: 4px; }
+  .reading { margin: 22px 0 6px; font-size: 14px; }
+  .pick { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid var(--border); font-size: 14px; }
+  .pick a, .year { font-weight: 600; }
+  .year small { display: block; }
+  .pick p { margin: 2px 0 0; color: var(--fg-muted); font-size: 13px; }
+  .by-year { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 12px; }
+  .by-year h3 { margin-right: 8px; }
+  @media (max-width: 760px) {
+    .explorer { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ready nav { display: none; }
+    .ready select { display: block; }
+    article { scroll-margin-top: 64px; padding: 14px 14px 6px; }
+    h2 { font-size: 19px; }
+    .pick { grid-template-columns: 1fr; gap: 3px; }
+    .year, .year small { display: inline; font-size: 12px; color: var(--fg-muted); margin-right: 8px; }
+    .year small { margin-left: 6px; }
+  }
 </style>

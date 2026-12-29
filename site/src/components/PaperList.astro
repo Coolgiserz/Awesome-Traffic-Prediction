@@ -10,9 +10,11 @@
  *   - Filter state is mirrored into the URL query string (?y=&v=&t=&m=&a=&k=&q=),
  *     which makes every view shareable and restorable on reload.
  */
-import { ui, pathFor, taskGroup, localizeTask, localizeMethodTag, type Lang } from '../lib/i18n';
-import { withBase } from '../lib/url';
-import { paperKeywords, type Paper } from '../lib/papers';
+import { ui, pathFor, taskGroup, localizeTask, localizeMethodTag, institutionType, type Lang } from '../lib/i18n';
+import { libraryPath, withBase } from '../lib/url';
+import { institutions, institutionTypes, stages, paperKeywords, type Paper } from '../lib/papers';
+import { stageTitle } from '../lib/lineage';
+import Citation from './Citation.astro';
 
 interface Props {
   lang: Lang;
@@ -56,6 +58,7 @@ const leading = 12;
     />
     <select id="paper-sort" aria-label={t.papers.sort}>
       <option value="impact">{t.papers.sortImpact}</option>
+      <option value="citations">{t.papers.sortCitations}</option>
       <option value="newest">{t.papers.sortNewest}</option>
       <option value="oldest">{t.papers.sortOldest}</option>
       <option value="venue">{t.papers.sortVenue}</option>
@@ -64,8 +67,24 @@ const leading = 12;
     <button class="btn" id="paper-copy" data-copied={t.papers.copied} type="button">{t.papers.copyLink}</button>
   </div>
 
+  <div class="paper-toolbar browse">
+    <select data-field="stage" aria-label={t.papers.stage}>
+      <option value="">{lang === 'zh' ? '全部研究阶段' : 'All research stages'}</option>
+      {stages.map(stage => <option value={stage.id}>{stageTitle(stage.id, lang)}</option>)}
+    </select>
+    <select data-field="type" aria-label={t.papers.type}>
+      <option value="">{lang === 'zh' ? '全部机构类型' : 'All institution types'}</option>
+      {institutionTypes.map(type => <option value={type}>{institutionType(type, lang)}</option>)}
+    </select>
+    <select data-field="org" aria-label={t.papers.institution}>
+      <option value="">{lang === 'zh' ? '全部署名机构' : 'All institutions'}</option>
+      {institutions.map(org => <option value={org.id} data-type={org.type}>{org.name}</option>)}
+    </select>
+  </div>
+
   <div id="exact-filters" class="facets" data-a={t.detail.authors} data-k={t.detail.keywords}
     data-remove={lang === 'zh' ? '移除' : 'Remove'}></div>
+  <div id="selected-facets" class="facets"></div>
   <details id="paper-filters" class="filter-panel">
     <summary>{t.papers.filters} <span id="active-filters"></span></summary>
     <div class="facet-group">
@@ -143,6 +162,10 @@ const leading = 12;
           data-tag={(p.methodTags ?? []).join('|')}
           data-a={JSON.stringify(p.authors)}
           data-k={JSON.stringify(p.keywords)}
+          data-stage={p.stages.join('|')}
+          data-org={p.institutions.map(org => org.id).join('|')}
+          data-type={p.institutions.map(org => org.type).join('|')}
+          data-citations={p.citations}
           data-sort-key={`${p.year ?? 0}|${p.venue}|${p.title.toLowerCase()}`}
           data-rank={p.impact?.tier ?? 'standard'}
           data-text={paperKeywords(p).toLowerCase()}
@@ -176,6 +199,18 @@ const leading = 12;
             {p.shortName && !p.title.toLowerCase().startsWith(p.shortName.toLowerCase()) && <strong>{p.shortName} · </strong>}
             <a href={withBase(`${detailBase}${p.id}/`)}>{lang === 'zh' ? (p.titleZh ?? p.title) : p.title}</a>
           </div>
+          <div class="evidence">
+            <Citation paper={p} lang={lang} />
+            {p.institutions.slice(0, 2).map(org => (
+              <span class="org">
+                <a href={libraryPath(lang, 'org', org.id)}>{org.name}</a>
+                <small>{institutionType(org.type, lang)}</small>
+              </span>
+            ))}
+            {p.institutions.length > 2 && <a href={withBase(`${detailBase}${p.id}/#institutions`)}>
+              +{p.institutions.length - 2} {lang === 'zh' ? '家机构' : 'more'}
+            </a>}
+          </div>
         </article>
       ))
     }
@@ -184,7 +219,12 @@ const leading = 12;
   <p class="result-count" id="paper-empty" hidden>{t.papers.empty}</p>
 </div>
 <style>
-  #exact-filters:empty { display: none; }
+  #selected-facets:empty, #exact-filters:empty { display: none; }
+  .browse select { min-width: 0; flex: 1 1 170px; }
+  .browse select:last-child { flex-grow: 2; }
+  .evidence { display: flex; flex-wrap: wrap; gap: 5px 18px; align-items: baseline; font-size: 13px; margin-top: 7px; }
+  .org a { color: var(--fg-muted); }
+  .org small { padding: 2px 5px; color: var(--fg-muted); background: var(--bg-soft); margin-left: 6px; border-radius: 4px; white-space: nowrap; }
 </style>
 <script>
   import { taskGroup } from '../lib/i18n';
@@ -207,12 +247,21 @@ const leading = 12;
   const copyEl = document.getElementById('paper-copy');
   const copiedLabel = copyEl?.dataset.copied ?? '';
 
-  const panel = document.querySelector<HTMLDetailsElement>('#paper-filters');
+  const selected = document.getElementById('selected-facets')!;
   const active = document.getElementById('active-filters');
   const exactFilters = document.getElementById('exact-filters')!;
   const exact = { a: new Set<string>(), k: new Set<string>() };
   const fields = ['a', 'k'] as const;
-  if (panel) panel.open = window.matchMedia('(min-width: 721px)').matches;
+  const menus = Array.from(document.querySelectorAll<HTMLSelectElement>('select[data-field]'));
+  const institution = document.querySelector<HTMLSelectElement>('[data-field=org]')!;
+  const type = document.querySelector<HTMLSelectElement>('[data-field=type]')!;
+
+  function syncInstitutions() {
+    for (const option of institution.options) {
+      option.hidden = !!(type.value && option.value && option.dataset.type !== type.value);
+      if (option.hidden && option.selected) institution.value = '';
+    }
+  }
 
   if (list) {
     const state: State = {
@@ -233,6 +282,8 @@ const leading = 12;
       for (const v of p.getAll('v')) state.venues.add(v);
       for (const v of p.getAll('t')) state.tasks.add(taskGroup(v));
       for (const v of p.getAll('m')) state.tags.add(v);
+      for (const menu of menus) menu.value = p.get(menu.dataset.field!) ?? '';
+      syncInstitutions();
       for (const key of fields) {
         for (const value of new Set(p.getAll(key))) {
           exact[key].add(value);
@@ -274,11 +325,19 @@ const leading = 12;
         for (const value of exact[key]) p.append(key, value);
       }
       if (state.sort !== 'impact') p.set('s', state.sort);
+      for (const menu of menus) {
+        const key = menu.dataset.field!;
+        if (menu.value) p.set(key, menu.value);
+        else p.delete(key);
+      }
       const qs = p.toString();
       history.replaceState(null, '', qs ? `?${qs}` : u.pathname);
     }
 
     function matches(el: HTMLElement): boolean {
+      for (const menu of menus) {
+        if (menu.value && !el.dataset[menu.dataset.field!]!.split('|').includes(menu.value)) return false;
+      }
       if (state.q && !el.dataset.text!.includes(state.q)) return false;
       if (state.years.size && !state.years.has(el.dataset.year ?? '')) return false;
       if (state.venues.size && !state.venues.has(el.dataset.venue ?? '')) return false;
@@ -300,6 +359,10 @@ const leading = 12;
       const sorted = [...cards].sort((a, b) => {
         const [ay, av, at] = a.dataset.sortKey!.split('|');
         const [by, bv, bt] = b.dataset.sortKey!.split('|');
+        if (state.sort === 'citations') {
+          return Number(b.dataset.citations ?? -1) - Number(a.dataset.citations ?? -1)
+            || Number(by) - Number(ay) || at.localeCompare(bt);
+        }
         if (state.sort === 'impact') {
           const rank = a.dataset.rank ?? 'standard';
           const rankB = b.dataset.rank ?? 'standard';
@@ -331,7 +394,8 @@ const leading = 12;
         }
         if (countEl) countEl.textContent = String(shown);
         if (emptyEl) emptyEl.hidden = shown !== 0;
-        for (const btn of document.querySelectorAll<HTMLElement>('[data-facet]')) {
+        selected.replaceChildren();
+        for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-facet]')) {
           const set =
             btn.dataset.facet === 'year'
               ? state.years
@@ -340,11 +404,23 @@ const leading = 12;
                 : btn.dataset.facet === 'task'
                   ? state.tasks
                   : state.tags;
-          btn.setAttribute('aria-pressed', set.has(btn.dataset.value!) ? 'true' : 'false');
+          const pressed = set.has(btn.dataset.value!);
+          btn.setAttribute('aria-pressed', String(pressed));
+          if (pressed) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'facet';
+            const label = btn.firstChild?.textContent ?? btn.dataset.value;
+            chip.textContent = label + ' ×';
+            chip.setAttribute('aria-label', exactFilters.dataset.remove + ' ' + label);
+            chip.onclick = () => btn.click();
+            selected.append(chip);
+          }
         }
         const n = state.years.size + state.venues.size + state.tasks.size + state.tags.size;
         if (active) active.textContent = n ? `(${n})` : '';
         writeUrl();
+        list!.dataset.ready = '';
       });
     }
 
@@ -365,6 +441,11 @@ const leading = 12;
       render();
     });
 
+    for (const menu of menus) menu.addEventListener('change', () => {
+      syncInstitutions();
+      render();
+    });
+
     searchEl?.addEventListener('input', () => {
       state.q = searchEl.value.trim().toLowerCase();
       render();
@@ -382,6 +463,8 @@ const leading = 12;
       state.venues.clear();
       state.tasks.clear();
       state.tags.clear();
+      for (const menu of menus) menu.value = '';
+      syncInstitutions();
       for (const key of fields) exact[key].clear();
       exactFilters.replaceChildren();
       state.sort = 'impact';

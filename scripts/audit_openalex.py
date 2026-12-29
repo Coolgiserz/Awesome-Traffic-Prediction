@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from itertools import batched
 import json
 from pathlib import Path
+import time
 import re
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -22,7 +23,7 @@ def lookup_key(paper):
     return None
 
 
-def fetch_works(keys):
+def fetch_works(keys, interval=0.6):
     matches = defaultdict(list)
     for field in ("openalex", "doi"):
         for batch in batched(sorted(value for kind, value in keys if kind == field), 25):
@@ -30,6 +31,8 @@ def fetch_works(keys):
                 "filter": field + ":" + "|".join(batch), "per_page": 100,
                 "select": "id,doi,title,cited_by_count,authorships",
             })
+            if matches:
+                time.sleep(interval)
             with urlopen("https://api.openalex.org/works?" + query, timeout=30) as response:
                 page = json.load(response)
             if page["meta"]["count"] > len(page["results"]):
@@ -58,17 +61,23 @@ def audit(papers, matches):
         if normalized(work.get("title")) != normalized(paper["title"]):
             unresolved[paper["id"]] = "title_mismatch"
             continue
+        # A partial response must not clear the previous byline or citation count.
+        # An empty list of authorships and an explicit count of zero are valid.
+        if not isinstance(work.get("authorships"), list) or work.get("cited_by_count") is None:
+            unresolved[paper["id"]] = "incomplete_record"
+            continue
         authors = []
-        for row in work.get("authorships") or []:
+        for row in work["authorships"]:
             author = row.get("author") or {}
             authors.append({
-                "name": row.get("raw_author_name") or author.get("display_name"),
+                "name": author.get("display_name") or row.get("raw_author_name"),
                 "id": author.get("id"),
-                "institutions": [{"id": i["id"], "name": i["display_name"]}
+                "institutions": [{"id": i["id"], "name": i["display_name"],
+                                  "type": i.get("type") or "unknown"}
                                  for i in row.get("institutions") or []],
             })
         entries.append({"id": paper["id"], "work": work["id"], "title": work["title"],
-                        "cited_by_count": work.get("cited_by_count"), "authorships": authors})
+                        "cited_by_count": work["cited_by_count"], "authorships": authors})
     return {
         "source": "OpenAlex", "retrieved_at": datetime.now(timezone.utc).isoformat(),
         "papers": len(papers), "matched": len(entries),

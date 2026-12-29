@@ -5,9 +5,11 @@
  * Each language has a canonical URL and independent Pagefind facets.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ui, pathFor, localizeTask, localizeLayer, localizeVenueType, localizeDirection, localizeMethodTag, type Lang } from '../lib/i18n';
-import { libraryPath, withBase } from '../lib/url';
-import { related, datasetById, paperKeywords, citationsRetrievedOn, type Paper } from '../lib/papers';
+import { ui, pathFor, localizeTask, localizeLayer, localizeVenueType, localizeDirection, localizeMethodTag, institutionType, type Lang } from '../lib/i18n';
+import { libraryPath, withBase, localePath } from '../lib/url';
+import { related, datasetById, paperKeywords, type Paper } from '../lib/papers';
+import { stageTitle } from '../lib/lineage';
+import Citation from './Citation.astro';
 
 interface Props {
   lang: Lang;
@@ -58,11 +60,6 @@ if (p.doi) facts.push([d.doi, p.doi, `https://doi.org/${p.doi}`]);
 if (p.arxivId) facts.push([d.arxiv, `arXiv:${p.arxivId}`, `https://arxiv.org/abs/${p.arxivId}`]);
 if (taskLabel) facts.push([t.papers.task, taskLabel]);
 if (p.layers.length) facts.push([d.layers, p.layers.map((x) => localizeLayer(x, lang)).join(', ')]);
-if (typeof p.citations === 'number') {
-  // Always show the snapshot date next to the number: a citation count without
-  // an "as of" date is not evidence.
-  facts.push([d.citations, `${p.citations.toLocaleString()}${citationsRetrievedOn ? ` (${citationsRetrievedOn})` : ''}`]);
-}
 
 const neighbours = related(p);
 const verified = p.verification?.checked_at ?? null;
@@ -86,6 +83,11 @@ const verified = p.verification?.checked_at ?? null;
         {p.year && <span data-pagefind-filter="year" class="pill year">{p.year}</span>}
         <span data-pagefind-filter="venue" class="pill">{p.venue}</span>
         {p.layers.map((l) => <span class="pill layer">{localizeLayer(l, lang)}</span>)}
+        <Citation paper={p} lang={lang} />
+        {p.institutions.length > 0 && <a href="#institutions" class="byline-link">
+          {lang === 'zh' ? `${p.institutions.length} 家署名机构`
+            : p.institutions.length === 1 ? '1 institution' : `${p.institutions.length} institutions`} ↓
+        </a>}
       </p>
       {p.authors.length > 0 && (
         <p class="detail-authors">
@@ -106,6 +108,10 @@ const verified = p.verification?.checked_at ?? null;
         <h2>{d.overview}</h2>
         <table class="facts">
           <tbody>
+            {p.stages.length > 0 && <tr>
+              <th>{t.papers.stage}</th>
+              <td>{p.stages.map(id => <a class="stage-link" href={localePath(lang, `/lineage/#${id}`)}>{stageTitle(id, lang)} →</a>)}</td>
+            </tr>}
             {facts.map(([k, v, href]) => (
               <tr>
                 <th>{k}</th>
@@ -139,6 +145,23 @@ const verified = p.verification?.checked_at ?? null;
             )}
           </div>
         )}
+
+        <h2 id="institutions">{lang === 'zh' ? '发表时的署名机构' : 'Affiliations at publication'}</h2>
+        {p.institutions.length ? <>
+          <ul class="institutions">
+            {p.institutions.map(org => (
+              <li data-org={org.id}>
+                <a href={libraryPath(lang, 'org', org.id)}>{org.name}</a>
+                <a class="chip" href={libraryPath(lang, 'type', org.type)}>{institutionType(org.type, lang)}</a>
+                <div>{org.authors.join(' · ')}</div>
+              </li>
+            ))}
+          </ul>
+          <small>
+            <a href={`https://openalex.org/${p.openalexId}`}>OpenAlex</a> · {p.observedOn} ·
+            {lang === 'zh' ? ' 仅列出可匹配的署名，可能不完整。' : ' Only matched affiliations are shown. Coverage may be incomplete.'}
+          </small>
+        </> : <p class="detail-note">{t.papers.noInstitutions}</p>}
 
         <h2>{d.datasets}</h2>
         {p.datasets.length ? (
@@ -193,6 +216,11 @@ const verified = p.verification?.checked_at ?? null;
 </BaseLayout>
 
 <style>
+  .stage-link { display: block; margin-bottom: 3px; }
+  .institutions { list-style: none; padding: 0; margin: 0; }
+  .institutions li { margin-bottom: 10px; font-size: 14px; }
+  .institutions div, small { color: var(--fg-muted); font-size: 13px; }
+  .institutions .chip { margin-left: 8px; }
   .detail-grid section { padding: 0; }
   .contribution {
     padding: 14px 18px;
@@ -214,9 +242,11 @@ const verified = p.verification?.checked_at ?? null;
   .detail-sub {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
     margin: 0 0 8px;
   }
+  .byline-link { margin-inline-start: 6px; font-size: 14px; }
   .pill.layer {
     background: var(--bg-soft);
     color: var(--fg-muted);
@@ -312,6 +342,7 @@ const verified = p.verification?.checked_at ?? null;
     color: var(--fg-muted);
   }
   .related .muted {
+    white-space: nowrap;
     color: var(--fg-muted);
     font-size: 12px;
   }

@@ -52,6 +52,7 @@ function normalizePaper(item, file, venues, citations) {
   const tags = item.method_tags ?? item.methodTags ?? item.tags ?? [];
   const codeLinks = Array.isArray(item.code_links) ? item.code_links : [];
   const altUrls = item.alt_urls && typeof item.alt_urls === 'object' ? item.alt_urls : {};
+  const observation = citations.get(item.id);
 
   return {
     id: item.id,
@@ -75,7 +76,7 @@ function normalizePaper(item, file, venues, citations) {
     projectUrl: item.project_url ?? null,
     doi: item.doi ?? null,
     arxivId: item.arxiv_id ?? null,
-    openalexId: item.openalex_id ?? null,
+    openalexId: observation?.openalex_id ?? item.openalex_id ?? null,
     authors: Array.isArray(item.authors) ? item.authors : [],
     keywords: item.keywords ?? [],
     datasets: Array.isArray(item.datasets) ? item.datasets : [],
@@ -93,7 +94,9 @@ function normalizePaper(item, file, venues, citations) {
     status: item.status ?? 'active',
     impact: item.impact ?? null,
     venueTier: venues.get(item.venue_id)?.tier ?? null,
-    citations: citations.get(item.id)?.cited_by_count ?? null,
+    citations: observation?.cited_by_count ?? null,
+    observedOn: observation?.observedOn ?? null,
+    institutions: observation?.institutions ?? [],
     verification: item.verification ?? null,
     provenance: item.provenance ?? null,
     source: `data/papers/${file}`,
@@ -183,18 +186,52 @@ async function buildChartData(papers) {
   };
 }
 
+function observations(snapshot) {
+  return new Map(snapshot.entries.map(entry => {
+    // Use the byline attached to each affiliation. Catalog names and order
+    // can differ from OpenAlex, so joining on positions would invent links.
+    const groups = new Map();
+    for (const row of entry.authorships ?? []) {
+      for (const id of row.institutions) {
+        const org = snapshot.institutions[id];
+        if (!org) throw new Error(`Unknown institution ${id} on ${entry.id}`);
+        if (!groups.has(id)) groups.set(id, { id, ...org, authors: [] });
+        groups.get(id).authors.push(row.name);
+      }
+    }
+    return [entry.id, {
+      ...entry, observedOn: entry.retrieved_on ?? snapshot.retrieved_on,
+      institutions: [...groups.values()].sort((a, b) => b.authors.length - a.authors.length),
+    }];
+  }));
+}
+
+function assignStages(papers, stages) {
+  const latest = Math.max(...papers.map(p => p.year));
+  for (const p of papers) {
+    p.stages = stages.filter(stage => {
+      if (stage.recentYears && p.year <= latest - stage.recentYears) return false;
+      return stage.sections?.includes(p.section) || stage.tracks?.includes(p.impact?.track)
+        || p.directionTags.some(tag => stage.directions?.includes(tag))
+        || p.methodTags.some(tag => stage.methods.includes(tag));
+    }).map(stage => stage.id);
+  }
+}
+
 /* ---------------------------------------------------------------- main */
 
 async function main() {
   const venues = new Map((await readJson('data/venues.json')).map(v => [v.id, v]));
   const snapshot = await readJson('data/citations.json');
-  const citations = new Map(snapshot.entries.map(entry => [entry.id, entry]));
-  const { papers, provenance } = await loadCatalog(venues, citations);
+  const { papers, provenance } = await loadCatalog(venues, observations(snapshot));
+  const stages = await readJson('data/lineage.json');
+  assignStages(papers, stages);
   const payload = {
     provenance,
     citationsRetrievedOn: snapshot.retrieved_on,
     count: papers.length,
     papers,
+    stages,
     datasets: await readJson('data/datasets.json'),
     toolkits: await readJson('data/toolkits.json'),
     groups: await readJson('data/research-groups.json'),

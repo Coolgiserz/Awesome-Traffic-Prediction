@@ -39,10 +39,11 @@ try {
   const charts = () => JSON.parse(read('site/public/_data.json'));
   const initial = catalog();
   const year = Math.max(...initial.papers.map(p => p.year)) + 1;
+  const recent = initial.stages.find(stage => stage.recentYears);
   const sample = {
     id: `catalog-test-${year}`, year, title: 'Fixtureword traffic forecasting',
     venue_id: initial.papers[0].venueId, paper_url: 'https://example.org/test',
-    method_tags: ['New tag'], authors: ['New name'], keywords: ['New phrase'],
+    method_tags: ['New tag', recent.methods[0]], authors: ['New name'], keywords: ['New phrase'],
   };
   const render = () => {
     const result = spawnSync('python3', ['scripts/render_curated_recent.py'], { cwd: root, encoding: 'utf8' });
@@ -54,6 +55,8 @@ try {
   prepare();
   const updated = catalog();
   assert.equal(updated.count, initial.count + 1);
+  assert(updated.papers.find(p => p.id === sample.id).stages.includes(recent.id));
+  assert(updated.papers.filter(p => p.stages.includes(recent.id)).every(p => p.year > year - recent.recentYears));
   assert.deepEqual(charts().papersByYear.at(-1), [year, 1]);
   assert.deepEqual(charts().hotspots.years[year], [{ term: 'fixtureword', count: 1 }]);
   for (const [field, value] of [['methodTags', 'New tag'], ['authors', 'New name'], ['keywords', 'New phrase']]) {
@@ -66,9 +69,21 @@ try {
   assert(!Object.hasOwn(charts().hotspots.years, year));
   const snapshot = JSON.parse(read('data/citations.json'));
   snapshot.retrieved_on = '2000-01-01';
+  const newer = snapshot.entries.find(e => e.authorships?.length && !e.retrieved_on);
+  newer.cited_by_count = 0;
+  const orgId = newer.authorships[0].institutions[0];
+  snapshot.institutions[orgId].type = 'company';
   writeFileSync(file('data/citations.json'), JSON.stringify(snapshot));
   prepare();
   assert.equal(JSON.parse(read('site/src/data/papers.generated.json')).citationsRetrievedOn, snapshot.retrieved_on);
+  const observed = catalog().papers.find(p => p.id === newer.id);
+  assert.equal(observed.observedOn, snapshot.retrieved_on);
+  assert.equal(observed.citations, 0);
+  assert.equal(observed.institutions.find(i => i.id === orgId).type, 'company');
+  delete snapshot.institutions[orgId];
+  writeFileSync(file('data/citations.json'), JSON.stringify(snapshot));
+  prepare(/Unknown institution/);
+  cpSync('../data/citations.json', file('data/citations.json'));
 
   const original = read('README.zh.md');
   const fixture = initial.provenance.files[0];

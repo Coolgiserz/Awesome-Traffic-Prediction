@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrendChart from './TrendChart.astro';
 import PaperInsights from './PaperInsights.astro';
+import PublicationStats from './PublicationStats.astro';
 import MethodTimeline from './MethodTimeline.astro';
 import { ui, localizeTask, type Lang } from '../lib/i18n';
 import { byYear, byTask, byVenue } from '../lib/papers';
@@ -74,6 +75,11 @@ const table = {
   <div class="wrap trends">
     <h1>{t.trends.title}</h1>
     <p class="section-lead">{t.trends.lead} <a href={localePath(lang, '/lineage/')}>{t.lineage.title} →</a></p>
+    <nav class="jumps">
+      <a href="#publication-stats">{zh ? '引用与机构' : 'Citations and affiliations'}</a>
+      <a href="#method-timeline">{zh ? '方法演变' : 'Methods over time'}</a>
+      <a href="#paper-insights">{zh ? '方法组合与合著' : 'Methods and authors'}</a>
+    </nav>
     <noscript><p class="notice">{t.trends.noJs}</p></noscript>
     <div class="chart-grid">
       <TrendChart id="trend-year" title={t.trends.byYear} spec={output} height={320}
@@ -84,6 +90,7 @@ const table = {
         tableLabel={t.fallbackTable} fallback={{ headers: [t.papers.task, quantity], rows: tasks }} />
     </div>
 
+    <PublicationStats lang={lang} />
     <MethodTimeline lang={lang} />
     <PaperInsights lang={lang} />
 
@@ -100,6 +107,7 @@ const table = {
 </BaseLayout>
 
 <style>
+  .jumps { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
   .trends { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 28px; }
   .trends h1, .trends p { margin-bottom: 0; }
   .trends :global([data-chart="trend-hotspots"] + details td) { white-space: nowrap; }

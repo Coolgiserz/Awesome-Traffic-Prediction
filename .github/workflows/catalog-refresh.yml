@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "data/**"
+      - "!data/citations.json"
       - "scripts/render_curated_recent.py"
       - "scripts/render_resources.py"
       - "scripts/yearly_hotspots.py"
       - "scripts/audit_openalex.py"
+      - "scripts/snapshot_citations.py"
       - ".github/workflows/catalog-refresh.yml"
   schedule:
     - cron: "15 3 1 * *"
@@ -68,18 +70,37 @@ jobs:
           delete-branch: true
 
   openalex:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Check citation and affiliation coverage
-        run: python3 scripts/audit_openalex.py > openalex-audit.json
+        run: python3 scripts/audit_openalex.py > "$RUNNER_TEMP/openalex-audit.json"
       - uses: actions/upload-artifact@v4
         with:
           name: openalex-audit
-          path: openalex-audit.json
+          path: ${{ runner.temp }}/openalex-audit.json
           if-no-files-found: error
+      - name: Prepare and validate the offline snapshot
+        run: |
+          python3 -m pip install "jsonschema>=4.18,<5"
+          python3 scripts/snapshot_citations.py --report "$RUNNER_TEMP/openalex-audit.json"
+          python3 scripts/render_curated_recent.py
+          python3 scripts/check_catalog.py
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: automation/openalex-snapshot
+          base: main
+          add-paths: data/citations.json
+          title: "chore: refresh citations and publication affiliations"
+          commit-message: "chore: refresh citations and publication affiliations"
+          body: "Review OpenAlex work matches, publication affiliations and older observations retained with their original dates."
+          delete-branch: true

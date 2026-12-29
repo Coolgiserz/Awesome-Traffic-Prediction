@@ -31,18 +31,27 @@ pnpm test
 ## 数据流
 
 - [prepare-data.mjs](scripts/prepare-data.mjs) 读取 `data/papers/*.json`、会议字典、引用快照、数据集、工具和研究团队。逐条比对两份 README 的年度目录，拦截空目录、部分年份、重复 ID、年份错放和标题或链接漂移。修复源数据后在仓库根目录运行 `python3 scripts/render_curated_recent.py`。
-- `src/data/papers.generated.json` 和 `public/_data.json` 为本地生成文件，均由 Git 忽略。引用量旁的日期来自 `data/citations.json` 的 `retrieved_on`。详情页地址沿用论文 ID。
+- `src/data/papers.generated.json` 和 `public/_data.json` 为本地生成文件，均由 Git 忽略。引用量旁的日期优先取记录自身的 `retrieved_on`，其余使用 `data/citations.json` 的快照日期。详情页地址沿用论文 ID。
 - 研究脉络页直接引用仓库根目录的两份 Markdown。数据集、工具库、研究团队及基准矩阵使用与 README 相同的资源目录。站点每次准备数据时调用 `python3 scripts/yearly_hotspots.py --json-stdout`，直接从目录计算年度标题词频。`updates/hotspots/` 供 README 展示，`updates/wordcloud/` 汇总月度候选。
 - 论文库按静态卡片过滤。`q` 是自由文本，`y`、`v`、`t`、`m` 和 `s` 依次表示年份、来源、任务、方法和排序。`a` 精确匹配作者全名，`k` 精确匹配原文关键词短语。年份或来源可多选，方法、作者和原文关键词需同时匹配。例如 `papers/?a=Junbo+Zhang&a=Yu+Zheng` 只返回两人共同署名的论文。
+- `s=citations` 按引用量降序排列，已知的零次排在未知值之前。`stage`、`org`、`type` 分别按研究阶段 ID、OpenAlex 机构 ID 和机构类型精确筛选。例子 `papers/?stage=graph&m=STGNN` 仅展示图结构阶段带有 STGNN 标签的论文。
 - 全站搜索使用 Pagefind 浏览器 API。详情页分别提供年份与来源，`q`、`year` 和 `venue` 驱动同一组结果和计数。开发模式和快速构建无索引，可使用论文库。搜索页自身不进入索引。
 
 ## CI 更新流程
 
 - [Pages](../.github/workflows/pages.yml) 在 PR 和主分支构建中先重新生成双语目录并校验源数据，再计算统计、生成双语页面和搜索索引。主分支通过浏览器测试后部署，发布无需等待图表 PR。
 - [目录更新](../.github/workflows/catalog-refresh.yml) 将有变化的 README 和年度图表集中到一个自动更新的 PR，合并后才会改变仓库内的文件。手动修改 README 时仍校验生成区。月度候选单独更新。
-- OpenAlex 查询作为独立任务运行，报告保留在 Actions 构件中。站点仅采用已审核入库的引用快照，快照变化会触发重新构建。站点构建和读者访问均无需请求 OpenAlex。
+- OpenAlex 查询作为独立任务运行，报告保留在 Actions 构件中，引用量与署名机构快照通过单独的 PR 更新。快照合并后触发站点构建，不会再次调用采集任务。站点构建和读者访问均无需请求 OpenAlex。
+
+## 研究阶段和代表作
+
+[阶段规则](../data/lineage.json) 的 `id` 对应两份研究脉络 Markdown 二级标题下的 `<!-- stage: ... -->` 标记。页面读取编号标题和项目符号，双语阶段顺序不一致会中止构建。各阶段按方法标签、研究方向、论文分类或研究主线中的任意一项匹配。`recentYears` 可将匹配范围限定在最新收录年份结束的连续若干年。论文可跨阶段，无匹配的论文仍可按年浏览。
+
+每阶段优先显示奠基论文和代表作，同级优先选择该阶段的第一条研究主线，再参考可用引用量。阶段内的标签链接保留阶段条件。前端未启用 JavaScript 时仍可阅读各阶段说明和代表作。
 
 ## 趋势页统计口径
+
+- [引用与机构](src/components/PublicationStats.astro) 按有可用快照的论文统计。每篇论文对同一家机构或同一种类型只计一次。详情页按 OpenAlex 署名记录关联作者与机构，不根据作者姓名或顺序推断当前任职单位。
 
 - [方法年度热力图](src/components/MethodTimeline.astro) 按论文主年份分列，默认展示总篇数最高的八个标签，可展开全部。数字可切换篇数和当年占比，颜色始终按占比着色。分母是当年收录论文总数，标签可重叠。单元格通过 `y` 和 `m` 联合筛选。小样本年份应结合篇数解读，最早出现的年份只代表本库记录。
 - [组合统计](src/lib/insights.ts) 在构建时读取同一批收录论文。每篇论文内去重，两两组合忽略先后顺序。方法标签可能来自人工标注或规则推断。合著按原始姓名匹配，不做身份消歧，也不推断作者贡献。两张图分别以本组最高篇数为满格。并列按原文名称排序。
