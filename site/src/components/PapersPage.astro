@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PaperList from '../components/PaperList.astro';
 import { ui, type Lang } from '../lib/i18n';
 import { localePath } from '../lib/url';
-import { stats, papers, years, venues, tasks, methodTags } from '../lib/papers';
+import { citationsRetrievedOn, stats, papers, years, venues, tasks, methodTags } from '../lib/papers';
 
 interface Props {
   lang: Lang;
@@ -23,7 +23,8 @@ const t = ui[lang];
 >
   <div class="wrap" style="padding-top:28px">
     <h1>{t.papers.title}</h1>
-    <p class="section-lead"><a href={localePath(lang, '/trends/#publication-stats')}>OpenAlex</a> · {lang === 'zh'
+    <p class="section-lead"><a href={localePath(lang, '/trends/#publication-stats')}>OpenAlex</a>
+      {citationsRetrievedOn && <span> {t.papers.snapshot} <time datetime={citationsRetrievedOn}>{citationsRetrievedOn}</time></span>} · {lang === 'zh'
       ? `${stats.withCitations} 篇有引用量，${stats.withInstitutions} 篇有署名机构。搜索或点击机构，查看逐年发文、研究方法和共同署名机构。`
       : `${stats.withCitations} papers with citation counts, ${stats.withInstitutions} with affiliations. Choose an institution to explore its publications by year, methods and co-affiliations.`}</p>
     <PaperList

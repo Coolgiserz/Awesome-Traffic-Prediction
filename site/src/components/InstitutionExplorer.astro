@@ -1,7 +1,6 @@
 ---
 import { ui, type Lang } from '../lib/i18n';
 import { calendar, institutions } from '../lib/institutions';
-import { citationsRetrievedOn } from '../lib/papers';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -68,7 +67,7 @@ const title = zh ? '查找署名机构' : 'Find an institution';
     </div>
   </div>
   <p>
-    OpenAlex · {citationsRetrievedOn} · {zh
+    {zh
       ? '统计本库中该机构全部署名论文，每篇计一次。方法和作者各列前四项，作者可能重名。共同署名含一人多单位。'
       : 'All papers in this collection credited to this institution, counted once each. Up to four methods and authors shown. Names may overlap. Shared papers include dual affiliations.'}
   </p>

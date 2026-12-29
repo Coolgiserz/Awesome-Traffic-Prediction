@@ -47,6 +47,8 @@ const output = {
 // Keep terms in the serialized cells. The browser installs the formatter.
 const ranks = Array.from({ length: hotspots.topk }, (_, i) => `#${i + 1}`);
 const years = Object.entries(hotspots.years);
+const yearRange = `${years[0][0]}–${years.at(-1)![0]}`;
+const wordcloudDate = wordcloud.generatedUtc.slice(0, 10);
 const cells = years.flatMap(([year, entries], x) => entries.slice(0, ranks.length)
   .map((e, rank) => [x, rank, e.count, e.term, year] as const));
 const heatmap = {
@@ -95,13 +97,13 @@ const table = {
     <PaperInsights lang={lang} />
 
     <TrendChart id="trend-hotspots" title={t.trends.hotspots}
-      hint={(zh ? `每年标题中频率最高的 ${hotspots.topk} 个词，按名次从上到下排列。` :
-                  `Top ${hotspots.topk} title terms per year, highest rank first.`) + ' · ' + hotspots.generatedUtc.slice(0, 10)}
+      hint={zh ? `按发表年份（${yearRange}）统计论文标题词频，每年从上到下列出前 ${hotspots.topk} 个词。` :
+                 `Top ${hotspots.topk} title terms per publication year (${yearRange}), highest rank first.`}
       spec={heatmap} height={410} tableLabel={t.fallbackTable} fallback={table} />
 
     <TrendChart id="trend-wordcloud" title={t.trends.wordcloud}
-      hint={(zh ? '月度候选论文的标题词频，含尚未收录的候选项。' : 'Monthly candidate titles, including papers pending review.') +
-        ' · ' + wordcloud.generatedUtc.slice(0, 10)}
+      hint={zh ? `月度候选论文的标题词频，含尚未收录的候选项。统计生成于 ${wordcloudDate}（UTC）。` :
+                 `Monthly candidate titles, including papers pending review. Counts generated on ${wordcloudDate} (UTC).`}
       spec={bars(words)} height={460} tableLabel={t.fallbackTable} fallback={{ headers: [term, count], rows: words }} />
   </div>
 </BaseLayout>

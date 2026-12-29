@@ -1,5 +1,5 @@
 ---
-import { institutionType, type Lang } from '../lib/i18n';
+import { institutionType, ui, type Lang } from '../lib/i18n';
 import { byCitations, citationsRetrievedOn, papers, stats } from '../lib/papers';
 import { calendar, institutions, institutionTypes } from '../lib/institutions';
 import { libraryPath, localePath } from '../lib/url';
@@ -18,7 +18,7 @@ const maxPerYear = Math.max(1, ...leading.flatMap(org => org.yearly));
 ---
 <section id="publication-stats">
   <h2>{zh ? '引用与署名机构' : 'Citations and affiliations'}</h2>
-  <p>OpenAlex · {citationsRetrievedOn} · {zh
+  <p>OpenAlex{citationsRetrievedOn && <span> {ui[lang].papers.snapshot} <time datetime={citationsRetrievedOn}>{citationsRetrievedOn}</time></span>} · {zh
     ? '按本库论文统计。发表时间会影响累计引用量。机构按论文署名统计，同一篇可计入多个机构和类型。'
     : 'Citation totals depend on publication age. Each paper can count toward several institutions and types, once per group.'}</p>
   <div class="chart-grid">

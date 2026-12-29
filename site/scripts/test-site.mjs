@@ -47,6 +47,8 @@ async function audit(page) {
         venue: filter('venue'),
         citations: doc.querySelector('.detail-head .citation')?.dataset.citations,
         observed: doc.querySelector('.detail-head .citation time')?.dateTime,
+        observedLabel: doc.querySelector('.detail-head .citation small')?.textContent.trim(),
+        affiliationDate: doc.querySelector('.institutions + small time')?.dateTime,
         institutions: Array.from(doc.querySelectorAll('.institutions li'), li => [
           li.dataset.org, li.querySelector('a').textContent, li.querySelector('a.chip').getAttribute('href'),
           li.querySelector('div').textContent,
@@ -90,7 +92,12 @@ async function audit(page) {
       assert.equal(page.venue, p.venue, p.id);
       const entry = byPaper.get(p.id);
       assert.equal(page.citations, entry?.cited_by_count?.toString(), p.id);
-      if (entry?.cited_by_count != null) assert.equal(page.observed, entry.retrieved_on ?? snapshot.retrieved_on);
+      const retrieved = entry?.retrieved_on ?? snapshot.retrieved_on;
+      if (entry?.cited_by_count != null) {
+        assert.equal(page.observed, retrieved, p.id);
+        assert.equal(page.observedLabel, `${prefix ? '引用量查询于' : 'Count retrieved on'} ${retrieved}`, p.id);
+      }
+      if (page.institutions.length) assert.equal(page.affiliationDate, retrieved, p.id);
       const authors = entry?.authorships ?? [];
       assert.equal(page.institutions.length, new Set(authors.flatMap(a => a.institutions)).size, p.id);
       for (const [id, name, href, names] of page.institutions) {
@@ -283,8 +290,24 @@ async function research(page, prefix) {
   }
 
   await go('trends/');
+  const snapshotLabel = `${prefix ? '数据快照日期' : 'data snapshot from'} ${snapshot.retrieved_on}`;
+  assert((await page.locator('#publication-stats > p').textContent()).includes(snapshotLabel));
+  assert.equal(await page.locator(`#publication-stats .citation time[datetime="${snapshot.retrieved_on}"]`).count(), 0);
   await page.locator('#publication-stats .more').click();
   await checkResults(papers);
+  assert((await page.locator('.section-lead').textContent()).includes(snapshotLabel));
+  const dates = await cards.evaluateAll(nodes => nodes.map(card => [
+    card.querySelector('.title a').pathname.split('/').at(-2),
+    card.querySelector('.pill.year').textContent,
+    card.querySelector('.citation time')?.dateTime,
+  ]));
+  const publicationYears = new Map(papers.map(p => [p.id, String(p.year)]));
+  for (const [id, year, observed] of dates) {
+    const entry = byPaper.get(id);
+    assert.equal(year, publicationYears.get(id), id);
+    const retrieved = entry?.cited_by_count != null ? entry.retrieved_on : undefined;
+    assert.equal(observed, retrieved === snapshot.retrieved_on ? undefined : retrieved, id);
+  }
   const sorted = await cards.evaluateAll(nodes => nodes.map(card => Number(card.dataset.citations ?? -1)));
   assert.deepEqual(sorted, papers.map(p => byPaper.get(p.id)?.cited_by_count ?? -1).sort((a, b) => b - a));
   assert.equal(await cards.locator('.citation').count(), snapshot.entries.filter(e => e.cited_by_count != null).length);
@@ -400,8 +423,12 @@ async function interactions(page, prefix) {
   await heat.locator('canvas').first().waitFor();
   const spec = JSON.parse(await heat.getAttribute('data-chart-spec'));
   assert.equal(spec.yAxis.inverse, true);
-  const source = JSON.parse(read('dist/_data.json')).hotspots;
+  const { hotspots: source, wordcloud } = JSON.parse(read('dist/_data.json'));
   const years = [...new Set(papers.map(p => String(p.year)))].sort();
+  const hint = id => page.locator(`figure:has([data-chart="${id}"]) .hint`).textContent();
+  assert((await hint('trend-hotspots')).includes(`${years[0]}–${years.at(-1)}`));
+  assert((await hint('trend-wordcloud')).includes(
+    `${prefix ? '统计生成于' : 'Counts generated on'} ${wordcloud.generatedUtc.slice(0, 10)}`));
   assert.deepEqual(Object.keys(source.years), years);
   assert.deepEqual(spec.xAxis.data, years);
   assert.deepEqual(spec.series[0].data, years.flatMap((y, x) =>
