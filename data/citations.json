@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "retrieved_on": "2026-12-29",
+  "retrieved_on": "2027-01-01",
   "count": 168,
   "institutions": {
     "I101407740": {
@@ -921,7 +921,7 @@
       "id": "traffic-flow-prediction-with-big-data-a-deep-lea-2015",
       "title": "Traffic Flow Prediction With Big Data: A Deep Learning Approach",
       "openalex_id": "W2036785686",
-      "cited_by_count": 3699,
+      "cited_by_count": 3709,
       "authorships": [
         {
           "name": "Yisheng Lv",
@@ -972,7 +972,7 @@
       "id": "convolutional-lstm-network-a-machine-learning-ap-2015",
       "title": "Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting",
       "openalex_id": "W1485009520",
-      "cited_by_count": 11962,
+      "cited_by_count": 12009,
       "authorships": [
         {
           "name": "Xingjian Shi",
@@ -1022,7 +1022,7 @@
       "id": "dnn-based-prediction-model-for-spatio-temporal-d-2016",
       "title": "DNN-Based Prediction Model for Spatio-Temporal Data",
       "openalex_id": "W2530386080",
-      "cited_by_count": 853,
+      "cited_by_count": 854,
       "authorships": [
         {
           "name": "Junbo Zhang",
@@ -1068,7 +1068,7 @@
       "id": "deep-spatio-temporal-residual-networks-for-cityw-2017",
       "title": "Deep Spatio-Temporal Residual Networks for Citywide Crowd Flows Prediction",
       "openalex_id": "W2528639018",
-      "cited_by_count": 2894,
+      "cited_by_count": 2901,
       "authorships": [
         {
           "name": "Junbo Zhang",
@@ -1226,7 +1226,7 @@
       "id": "stgcn-2018",
       "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
       "openalex_id": "W2756203131",
-      "cited_by_count": 7985,
+      "cited_by_count": 8026,
       "authorships": [
         {
           "name": "Bing Yu",
@@ -1256,7 +1256,7 @@
       "id": "lc-rnn-2018",
       "title": "LC-RNN: A Deep Learning Model for Traffic Speed Prediction",
       "openalex_id": "W2807894308",
-      "cited_by_count": 327,
+      "cited_by_count": 329,
       "authorships": [
         {
           "name": "Zhongjian Lv",
@@ -1308,7 +1308,7 @@
       "id": "geoman-2018",
       "title": "GeoMAN: Multi-level Attention Networks for Geo-sensory Time Series Prediction",
       "openalex_id": "W2808535700",
-      "cited_by_count": 665,
+      "cited_by_count": 667,
       "authorships": [
         {
           "name": "Yuxuan Liang",
@@ -1353,7 +1353,7 @@
       "id": "diffusion-convolutional-recurrent-neural-network-2018",
       "title": "Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting",
       "openalex_id": "W2768008502",
-      "cited_by_count": 6309,
+      "cited_by_count": 6337,
       "authorships": [
         {
           "name": "Yaguang Li",
@@ -1418,7 +1418,7 @@
       "id": "social-gan-2018",
       "title": "Social GAN: Socially Acceptable Trajectories with Generative Adversarial Networks",
       "openalex_id": "W2794787653",
-      "cited_by_count": 3288,
+      "cited_by_count": 3302,
       "authorships": [
         {
           "name": "Agrim Gupta",
@@ -1569,7 +1569,7 @@
       "id": "t-gcn-2019",
       "title": "T-GCN: A Temporal Graph Convolutional Network for Traffic Prediction",
       "openalex_id": "W2901504064",
-      "cited_by_count": 4147,
+      "cited_by_count": 4158,
       "authorships": [
         {
           "name": "Ling Di Zhao",
@@ -1633,7 +1633,7 @@
       "id": "trafficgan-2019",
       "title": "TrafficGAN: Network-Scale Deep Traffic Prediction With Generative Adversarial Nets",
       "openalex_id": "W2994901268",
-      "cited_by_count": 176,
+      "cited_by_count": 177,
       "authorships": [
         {
           "name": "Yuxuan Zhang",
@@ -1727,7 +1727,7 @@
       "id": "deep-spatial-temporal-3d-convolutional-neural-ne-2019",
       "title": "Deep Spatial-Temporal 3D Convolutional Neural Networks for Traffic Data Forecasting",
       "openalex_id": "W2945622688",
-      "cited_by_count": 503,
+      "cited_by_count": 505,
       "authorships": [
         {
           "name": "Shengnan Guo",
@@ -1770,7 +1770,7 @@
       "id": "graph-wavenet-for-deep-spatial-temporal-graph-mo-2019",
       "title": "Graph WaveNet for Deep Spatial-Temporal Graph Modeling",
       "openalex_id": "W2965341826",
-      "cited_by_count": 4943,
+      "cited_by_count": 4971,
       "authorships": [
         {
           "name": "Zonghan Wu",
@@ -1865,7 +1865,7 @@
       "id": "revisiting-spatial-temporal-similarity-a-deep-le-2019",
       "title": "Revisiting Spatial-Temporal Similarity: A Deep Learning Framework for Traffic Prediction",
       "openalex_id": "W2962790412",
-      "cited_by_count": 1181,
+      "cited_by_count": 1183,
       "authorships": [
         {
           "name": "Huaxiu Yao",
@@ -1951,7 +1951,7 @@
       "id": "attention-based-spatial-temporal-graph-convoluti-2019",
       "title": "Attention Based Spatial-Temporal Graph Convolutional Networks for Traffic Flow Forecasting",
       "openalex_id": "W2903871660",
-      "cited_by_count": 4359,
+      "cited_by_count": 4372,
       "authorships": [
         {
           "name": "Shengnan Guo",
@@ -1994,7 +1994,7 @@
       "id": "learning-from-multiple-cities-a-meta-learning-ap-2019",
       "title": "Learning from Multiple Cities: A Meta-Learning Approach for Spatial-Temporal Prediction",
       "openalex_id": "W2911752602",
-      "cited_by_count": 331,
+      "cited_by_count": 332,
       "authorships": [
         {
           "name": "Huaxiu Yao",
@@ -2037,7 +2037,7 @@
       "id": "spatio-temporal-clustering-of-traffic-data-with-2019",
       "title": "Spatio-Temporal Clustering of Traffic Data with Deep Embedded Clustering",
       "openalex_id": "W2981530887",
-      "cited_by_count": 36,
+      "cited_by_count": 37,
       "authorships": [
         {
           "name": "Reza Asadi",
@@ -2059,7 +2059,7 @@
       "id": "stgat-2019",
       "title": "STGAT: Modeling Spatial-Temporal Interactions for Human Trajectory Prediction",
       "openalex_id": "W2991653934",
-      "cited_by_count": 906,
+      "cited_by_count": 911,
       "authorships": [
         {
           "name": "Yingfan Huang",
@@ -2103,7 +2103,7 @@
       "id": "urban-traffic-prediction-from-spatio-temporal-da-2019",
       "title": "Urban Traffic Prediction from Spatio-Temporal Data Using Deep Meta Learning",
       "openalex_id": "W2950817888",
-      "cited_by_count": 752,
+      "cited_by_count": 754,
       "authorships": [
         {
           "name": "Zheyi Pan",
@@ -2203,7 +2203,7 @@
       "id": "flow-prediction-in-spatio-temporal-networks-base-2019",
       "title": "Flow prediction in spatio-temporal networks based on multitask deep learning",
       "openalex_id": "W2910892140",
-      "cited_by_count": 355,
+      "cited_by_count": 356,
       "authorships": [
         {
           "name": "Junbo Zhang",
@@ -2242,7 +2242,7 @@
       "id": "traffic-speed-prediction-for-intelligent-transpo-2019",
       "title": "Traffic speed prediction for intelligent transportation system based on a deep feature fusion model",
       "openalex_id": "W2923528232",
-      "cited_by_count": 76,
+      "cited_by_count": 77,
       "authorships": [
         {
           "name": "Linchao Li",
@@ -2287,7 +2287,7 @@
       "id": "spatial-temporal-graph-attention-networks-a-deep-2019",
       "title": "Spatial-Temporal Graph Attention Networks: A Deep Learning Approach for Traffic Forecasting",
       "openalex_id": "W2989567700",
-      "cited_by_count": 245,
+      "cited_by_count": 246,
       "authorships": [
         {
           "name": "Chenhan Zhang",
@@ -2338,7 +2338,7 @@
       "id": "temporal-fusion-transformers-for-interpretable-m-2019",
       "title": "Temporal fusion transformers for interpretable multi-horizon time series forecasting",
       "openalex_id": "W2996331899",
-      "cited_by_count": 5909,
+      "cited_by_count": 5984,
       "authorships": [
         {
           "name": "Bryan Y. Lim",
@@ -2468,7 +2468,7 @@
       "id": "spatial-temporal-transformer-networks-for-traffi-2020",
       "title": "Spatial-Temporal Transformer Networks for Traffic Flow Forecasting",
       "openalex_id": "W3000386982",
-      "cited_by_count": 855,
+      "cited_by_count": 858,
       "authorships": []
     },
     {
@@ -2504,7 +2504,7 @@
       "id": "traffic-transformer-2020",
       "title": "Traffic transformer: Capturing the continuity and periodicity of time series for traffic forecasting",
       "openalex_id": "W3034749137",
-      "cited_by_count": 481,
+      "cited_by_count": 482,
       "authorships": [
         {
           "name": "Ling Cai",
@@ -2590,7 +2590,7 @@
       "id": "spatio-temporal-graph-structure-learning-for-tra-2020",
       "title": "Spatio-Temporal Graph Structure Learning for Traffic Forecasting",
       "openalex_id": "W2998436408",
-      "cited_by_count": 373,
+      "cited_by_count": 374,
       "authorships": [
         {
           "name": "Qi Zhang",
@@ -2683,7 +2683,7 @@
       "id": "spatial-temporal-synchronous-graph-convolutional-2020",
       "title": "Spatial-Temporal Synchronous Graph Convolutional Networks: A New Framework for Spatial-Temporal Network Data Forecasting",
       "openalex_id": "W2996847713",
-      "cited_by_count": 2284,
+      "cited_by_count": 2291,
       "authorships": [
         {
           "name": "Chao Song",
@@ -2837,7 +2837,7 @@
       "id": "traffic-graph-convolutional-recurrent-neural-net-2020",
       "title": "Traffic Graph Convolutional Recurrent Neural Network: A Deep Learning Framework for Network-Scale Traffic Learning and Forecasting",
       "openalex_id": "W2996451395",
-      "cited_by_count": 1166,
+      "cited_by_count": 1168,
       "authorships": [
         {
           "name": "Zhiyong Cui",
@@ -2866,7 +2866,7 @@
       "id": "adaptive-graph-convolutional-recurrent-network-f-2020",
       "title": "Adaptive Graph Convolutional Recurrent Network for Traffic Forecasting",
       "openalex_id": "W3038981236",
-      "cited_by_count": 2570,
+      "cited_by_count": 2586,
       "authorships": [
         {
           "name": "Lei Bai",
@@ -2909,7 +2909,7 @@
       "id": "gman-2020",
       "title": "GMAN: A Graph Multi-Attention Network for Traffic Prediction",
       "openalex_id": "W2997848713",
-      "cited_by_count": 2635,
+      "cited_by_count": 2647,
       "authorships": [
         {
           "name": "Chuanpan Zheng",
@@ -3097,7 +3097,7 @@
       "id": "spatial-temporal-incidence-dynamic-graph-neural-2020",
       "title": "Spatial Temporal Incidence Dynamic Graph Neural Networks for Traffic Flow Forecasting",
       "openalex_id": "W3001437801",
-      "cited_by_count": 385,
+      "cited_by_count": 386,
       "authorships": [
         {
           "name": "Hao Ming Peng",
@@ -3303,7 +3303,7 @@
       "id": "temporal-multi-graph-convolutional-network-for-t-2020",
       "title": "Temporal Multi-Graph Convolutional Network for Traffic Flow Prediction",
       "openalex_id": "W3027664001",
-      "cited_by_count": 344,
+      "cited_by_count": 345,
       "authorships": [
         {
           "name": "Mingqi Lv",
@@ -3397,7 +3397,7 @@
       "id": "graph-attention-temporal-convolutional-network-f-2020",
       "title": "Graph attention temporal convolutional network for traffic speed forecasting on road networks",
       "openalex_id": "W3087813748",
-      "cited_by_count": 84,
+      "cited_by_count": 85,
       "authorships": [
         {
           "name": "Ke Zhang",
@@ -3516,7 +3516,7 @@
       "id": "discrete-time-temporal-network-embedding-via-imp-2021",
       "title": "Discrete-time Temporal Network Embedding via Implicit Hierarchical Learning in Hyperbolic Space",
       "openalex_id": "W3177564060",
-      "cited_by_count": 204,
+      "cited_by_count": 205,
       "authorships": [
         {
           "name": "Menglin Yang",
@@ -3559,7 +3559,7 @@
       "id": "spatial-temporal-fusion-graph-neural-networks-fo-2020",
       "title": "Spatial-Temporal Fusion Graph Neural Networks for Traffic Flow Forecasting",
       "openalex_id": "W3174022889",
-      "cited_by_count": 1296,
+      "cited_by_count": 1299,
       "authorships": [
         {
           "name": "Mengzhang Li",
@@ -3581,7 +3581,7 @@
       "id": "spatio-temporal-meta-learning-for-urban-traffic-2020",
       "title": "Spatio-Temporal Meta Learning for Urban Traffic Prediction",
       "openalex_id": "W3026400623",
-      "cited_by_count": 206,
+      "cited_by_count": 207,
       "authorships": [
         {
           "name": "Zheyi Pan",
@@ -3638,7 +3638,7 @@
       "id": "ts2vec-2021",
       "title": "TS2Vec: Towards Universal Representation of Time Series",
       "openalex_id": "W3199148273",
-      "cited_by_count": 1622,
+      "cited_by_count": 1629,
       "authorships": [
         {
           "name": "Zhihan Yue",
@@ -3695,7 +3695,7 @@
       "id": "spatial-temporal-graph-neural-network-for-traffi-2022",
       "title": "Spatial-temporal graph neural network for traffic forecasting: An overview and open research issues",
       "openalex_id": "W3175925542",
-      "cited_by_count": 352,
+      "cited_by_count": 353,
       "authorships": [
         {
           "name": "Ji-Ho Cho",
@@ -3880,7 +3880,7 @@
       "id": "a-graph-and-attentive-multi-path-convolu-2022",
       "title": "A Graph and Attentive Multi-Path Convolutional Network for Traffic Prediction",
       "openalex_id": "W4281763058",
-      "cited_by_count": 62,
+      "cited_by_count": 65,
       "authorships": [
         {
           "name": "Jianzhong Qi",
@@ -3980,7 +3980,7 @@
       "id": "automated-dilated-spatio-temporal-synchr-2022",
       "title": "Automated Dilated Spatio-Temporal Synchronous Graph Modeling for Traffic Prediction",
       "openalex_id": "W4291910343",
-      "cited_by_count": 140,
+      "cited_by_count": 141,
       "authorships": [
         {
           "name": "Guangyin Jin",
@@ -4186,7 +4186,7 @@
       "id": "graph-convolutional-networks-for-traffic-2022",
       "title": "Graph Convolutional Networks for Traffic Forecasting with Missing Values",
       "openalex_id": "W4313304560",
-      "cited_by_count": 104,
+      "cited_by_count": 106,
       "authorships": [
         {
           "name": "Jingwei Zuo",
@@ -4371,7 +4371,7 @@
       "id": "pgcn-progressive-graph-convolutional-net-2022",
       "title": "PGCN: Progressive Graph Convolutional Networks for Spatial-Temporal Traffic Forecasting",
       "openalex_id": "W4390905463",
-      "cited_by_count": 194,
+      "cited_by_count": 195,
       "authorships": [
         {
           "name": "Yuyol Shin",
@@ -4565,7 +4565,7 @@
       "id": "spatio-temporal-meta-graph-learning-for-2022",
       "title": "Spatio-Temporal Meta-Graph Learning for Traffic Forecasting",
       "openalex_id": "W4382449675",
-      "cited_by_count": 554,
+      "cited_by_count": 558,
       "authorships": [
         {
           "name": "Renhe Jiang",
@@ -4636,7 +4636,7 @@
       "id": "spatio-temporal-self-supervised-learning-2022",
       "title": "Spatio-Temporal Self-Supervised Learning for Traffic Flow Prediction",
       "openalex_id": "W4382240004",
-      "cited_by_count": 455,
+      "cited_by_count": 458,
       "authorships": [
         {
           "name": "Jiahao Ji",
@@ -4787,7 +4787,7 @@
       "id": "traffic-twitter-transformer-a-nature-lan-2022",
       "title": "Traffic-Twitter Transformer: A Nature Language Processing-joined Framework For Network-wide Traffic Forecasting",
       "openalex_id": "W4283377254",
-      "cited_by_count": 12,
+      "cited_by_count": 13,
       "authorships": []
     },
     {
@@ -4837,7 +4837,7 @@
       "id": "a-deep-learning-approach-for-network-wid-2022",
       "title": "A Deep Learning Approach for Network-wide Dynamic Traffic Prediction during Hurricane Evacuation",
       "openalex_id": "W4366818712",
-      "cited_by_count": 58,
+      "cited_by_count": 60,
       "authorships": [
         {
           "name": "Rezaur Rahman",
@@ -4939,7 +4939,7 @@
       "id": "dynamic-graph-convolutional-recurrent-network-fo-2021",
       "title": "Dynamic Graph Convolutional Recurrent Network for Traffic Prediction: Benchmark and Solution",
       "openalex_id": "W3158304688",
-      "cited_by_count": 992,
+      "cited_by_count": 995,
       "authorships": [
         {
           "name": "Fuxian Li",
@@ -5220,7 +5220,7 @@
       "id": "improving-traffic-density-forecasting-in-2023",
       "title": "Improving Traffic Density Forecasting in Intelligent Transportation Systems Using Gated Graph Neural Networks",
       "openalex_id": "W4390188199",
-      "cited_by_count": 32,
+      "cited_by_count": 33,
       "authorships": [
         {
           "name": "Razib Hayat Khan",
@@ -5464,7 +5464,7 @@
       "id": "staeformer-spatio-temporal-adaptive-embe-2023",
       "title": "Spatio-Temporal Adaptive Embedding Makes Vanilla Transformer SOTA for Traffic Forecasting",
       "openalex_id": "W4387846860",
-      "cited_by_count": 852,
+      "cited_by_count": 860,
       "authorships": [
         {
           "name": "Hangchen Liu",
@@ -5521,7 +5521,7 @@
       "id": "cross-city-few-shot-traffic-forecasting-2023",
       "title": "Cross-city Few-Shot Traffic Forecasting via Traffic Pattern Bank",
       "openalex_id": "W4387848913",
-      "cited_by_count": 94,
+      "cited_by_count": 95,
       "authorships": [
         {
           "name": "Zhanyu Liu",
@@ -5723,7 +5723,7 @@
       "id": "unist-2024",
       "title": "UniST: A Prompt-Empowered Universal Model for Urban Spatio-Temporal Prediction",
       "openalex_id": "W4391987728",
-      "cited_by_count": 280,
+      "cited_by_count": 282,
       "authorships": [
         {
           "name": "Yuan Yuan",
@@ -6049,7 +6049,7 @@
       "id": "lsttn-a-long-short-term-transformer-base-2024",
       "title": "LSTTN: A Long-Short Term Transformer-based Spatio-temporal Neural Network for Traffic Flow Forecasting",
       "openalex_id": "W4392883897",
-      "cited_by_count": 181,
+      "cited_by_count": 183,
       "authorships": [
         {
           "name": "Qinyao Luo",
@@ -6251,7 +6251,7 @@
       "id": "agc-lstm-2025",
       "title": "Short-term multi-step-ahead sector-based traffic flow prediction based on the attention-enhanced graph convolutional LSTM network (AGC-LSTM)",
       "openalex_id": "W4396699608",
-      "cited_by_count": 78,
+      "cited_by_count": 80,
       "authorships": [
         {
           "name": "Ying Zhang",
@@ -6374,7 +6374,7 @@
       "id": "efficient-traffic-prediction-through-spa-2025",
       "title": "Efficient Traffic Prediction Through Spatio-Temporal Distillation",
       "openalex_id": "W4409369336",
-      "cited_by_count": 64,
+      "cited_by_count": 65,
       "authorships": [
         {
           "name": "Qianru Zhang",
@@ -6863,7 +6863,7 @@
       "id": "feature-itransformer-2026",
       "title": "Feature-enhanced iTransformer: A two-stage framework for high-accuracy long-horizon traffic flow forecasting",
       "openalex_id": "W7119734635",
-      "cited_by_count": 5,
+      "cited_by_count": 6,
       "authorships": [
         {
           "name": "Yonghui Duan",
@@ -7102,7 +7102,7 @@
       "id": "admformer-an-adaptive-decomposition-tran-2026",
       "title": "ADMFormer: An Adaptive-Decomposition Transformer with Time-Varying Masked Spatial Attention for Traffic Forecasting",
       "openalex_id": "W7162400041",
-      "cited_by_count": 1,
+      "cited_by_count": 0,
       "authorships": [
         {
           "name": "Ruiwen Gu",
